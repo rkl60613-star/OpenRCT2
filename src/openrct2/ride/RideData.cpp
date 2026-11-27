@@ -35,6 +35,7 @@
 #include "rtd/coaster/ClassicWoodenTwisterRollerCoaster.h"
 #include "rtd/coaster/CompactInvertedCoaster.h"
 #include "rtd/coaster/CorkscrewRollerCoaster.h"
+#include "rtd/coaster/DoubleSpineCoaster.h"
 #include "rtd/coaster/FlyingRollerCoaster.h"
 #include "rtd/coaster/GigaCoaster.h"
 #include "rtd/coaster/HeartlineTwisterCoaster.h"
@@ -357,6 +358,7 @@ namespace OpenRCT2
         /* RIDE_TYPE_CLASSIC_STAND_UP_ROLLER_COASTER    */ kClassicStandUpRollerCoasterRTD,
         /* RIDE_TYPE_LSM_LAUNCHED_ROLLER_COASTER        */ kLSMLaunchedRollerCoasterRTD,
         /* RIDE_TYPE_CLASSIC_WOODEN_TWISTER_ROLLER_COASTER */ kClassicWoodenTwisterRollerCoasterRTD,
+        /* RIDE_TYPE_DOUBLE_SPINE_COASTER              */ kDoubleSpineCoasterRTD,
     };
 
     bool RideTypeDescriptor::SupportsTrackGroup(const TrackGroup trackGroup) const

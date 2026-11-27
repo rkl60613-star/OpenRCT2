@@ -1,0 +1,43 @@
+# Keeps this fork up to date with OpenRCT2 and rebuilds it.
+# Every day it merges the latest OpenRCT2 develop branch into this fork's develop branch,
+# then starts the normal CI build so a fresh Mac app appears under Actions.
+# If the merge conflicts with the double spine code, or OpenRCT2 changed its own workflow files
+# (which this job is not allowed to push), the run fails and the fork needs a manual "Sync fork".
+name: Sync with OpenRCT2
+on:
+  schedule:
+    - cron: '23 10 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+          fetch-depth: 0
+      - name: Merge OpenRCT2 develop
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/OpenRCT2/OpenRCT2.git
+          git fetch upstream develop
+          before=$(git rev-parse HEAD)
+          if ! git merge --no-edit upstream/develop; then
+            git merge --abort
+            echo "::error::OpenRCT2 changes conflict with the double spine code. Merge by hand."
+            exit 1
+          fi
+          if [ "$(git rev-parse HEAD)" != "$before" ]; then
+            git push origin develop
+            echo "CHANGED=1" >> "$GITHUB_ENV"
+          fi
+      - name: Build the updated game
+        if: env.CHANGED == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --ref develop -f sign=no

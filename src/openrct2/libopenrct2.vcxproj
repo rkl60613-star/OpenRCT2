@@ -439,6 +439,8 @@
     <ClInclude Include="paint\track\Segment.h" />
     <ClInclude Include="paint\track\Support.h" />
     <ClInclude Include="paint\track\TrackPaintGeneric.h" />
+    <ClInclude Include="paint\track\coaster\DoubleSpineCoasterData.h" />
+    <ClInclude Include="paint\track\coaster\DoubleSpineCoasterSpriteCount.h" />
     <ClInclude Include="paint\track_pieces\QuarterHelix.h" />
     <ClInclude Include="paint\vehicle\Vehicle.MiniGolf.h" />
     <ClInclude Include="paint\vehicle\VehiclePaint.h" />
@@ -501,6 +503,7 @@
     <ClInclude Include="ride\rtd\coaster\CompactInvertedCoaster.h" />
     <ClInclude Include="ride\rtd\coaster\CorkscrewRollerCoaster.h" />
     <ClInclude Include="ride\rtd\coaster\FlyingRollerCoaster.h" />
+    <ClInclude Include="ride\rtd\coaster\DoubleSpineCoaster.h" />
     <ClInclude Include="ride\rtd\coaster\GigaCoaster.h" />
     <ClInclude Include="ride\rtd\coaster\HeartlineTwisterCoaster.h" />
     <ClInclude Include="ride\rtd\coaster\HybridCoaster.h" />
@@ -1072,6 +1075,7 @@
     <ClCompile Include="paint\track\coaster\CorkscrewRollerCoaster.cpp" />
     <ClCompile Include="paint\track\coaster\FlyingRollerCoaster.cpp" />
     <ClCompile Include="paint\track\coaster\FlyingRollerCoasterInverted.cpp" />
+    <ClCompile Include="paint\track\coaster\DoubleSpineCoaster.cpp" />
     <ClCompile Include="paint\track\coaster\LatticeTriangleTrack.cpp" />
     <ClCompile Include="paint\track\coaster\LatticeTriangleTrackAlt.cpp" />
     <ClCompile Include="paint\track\coaster\HeartlineTwisterCoaster.cpp" />

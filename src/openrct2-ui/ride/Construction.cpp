@@ -276,10 +276,42 @@ namespace OpenRCT2
         TrackElemType::rightBankedDown25ToRightBankedDown60,
         TrackElemType::leftBankedDown60ToLeftBankedDown25,
         TrackElemType::rightBankedDown60ToRightBankedDown25,
+        TrackElemType::leftEighthBankToDiagLargeUp25,
+        TrackElemType::rightEighthBankToDiagLargeUp25,
+        TrackElemType::leftEighthBankToOrthogonalLargeUp25,
+        TrackElemType::rightEighthBankToOrthogonalLargeUp25,
+        TrackElemType::leftEighthBankToDiagXLUp25,
+        TrackElemType::rightEighthBankToDiagXLUp25,
+        TrackElemType::leftEighthBankToOrthogonalXLUp25,
+        TrackElemType::rightEighthBankToOrthogonalXLUp25,
+        TrackElemType::leftEighthToDiagLargeUp25,
+        TrackElemType::rightEighthToDiagLargeUp25,
+        TrackElemType::leftEighthToOrthogonalLargeUp25,
+        TrackElemType::rightEighthToOrthogonalLargeUp25,
+        TrackElemType::leftEighthToDiagXLUp25,
+        TrackElemType::rightEighthToDiagXLUp25,
+        TrackElemType::leftEighthToOrthogonalXLUp25,
+        TrackElemType::rightEighthToOrthogonalXLUp25,
+        TrackElemType::leftEighthBankToDiagLargeDown25,
+        TrackElemType::rightEighthBankToDiagLargeDown25,
+        TrackElemType::leftEighthBankToOrthogonalLargeDown25,
+        TrackElemType::rightEighthBankToOrthogonalLargeDown25,
+        TrackElemType::leftEighthBankToDiagXLDown25,
+        TrackElemType::rightEighthBankToDiagXLDown25,
+        TrackElemType::leftEighthBankToOrthogonalXLDown25,
+        TrackElemType::rightEighthBankToOrthogonalXLDown25,
+        TrackElemType::leftEighthToDiagLargeDown25,
+        TrackElemType::rightEighthToDiagLargeDown25,
+        TrackElemType::leftEighthToOrthogonalLargeDown25,
+        TrackElemType::rightEighthToOrthogonalLargeDown25,
+        TrackElemType::leftEighthToDiagXLDown25,
+        TrackElemType::rightEighthToDiagXLDown25,
+        TrackElemType::leftEighthToOrthogonalXLDown25,
+        TrackElemType::rightEighthToOrthogonalXLDown25,
     };
 
     // Update the magic number with the current number of track elements to silence
-    static_assert(EnumValue(TrackElemType::count) == 403, "Reminder to add new track element to special dropdown list");
+    static_assert(EnumValue(TrackElemType::count) == 435, "Reminder to add new track element to special dropdown list");
 
     /**
      *

@@ -14,5 +14,5 @@
 
 namespace OpenRCT2::DoubleSpineRC
 {
-    constexpr int32_t kDSSpriteCount = 7503;
+    constexpr int32_t kDSSpriteCount = 8575;
 } // namespace OpenRCT2::DoubleSpineRC

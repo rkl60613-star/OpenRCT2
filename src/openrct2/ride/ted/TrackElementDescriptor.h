@@ -74,9 +74,14 @@ namespace OpenRCT2::TrackMetadata
         rightLarge = 8,
         right = 2,
         rightSmall = 4,
-        rightVerySmall = 6
+        rightVerySmall = 6,
+        // double spine: its large and extra large turns to and from the diagonal
+        leftLargeL = 9,
+        rightLargeL = 10,
+        leftLargeXL = 11,
+        rightLargeXL = 12,
     };
-    constexpr uint8_t kHighestCurveValue = 8;
+    constexpr uint8_t kHighestCurveValue = 12;
 
     enum class SequenceFlag : uint8_t
     {

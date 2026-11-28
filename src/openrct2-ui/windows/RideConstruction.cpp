@@ -68,7 +68,7 @@
 constexpr int8_t kDefaultSpeedIncrement = 2;
 constexpr int8_t kDefaultMinimumSpeed = 2;
 
-constexpr uint8_t kVerticalDropButtonStart = 6;
+constexpr uint8_t kVerticalDropButtonStart = 50;
 
 using namespace OpenRCT2::Numerics;
 using namespace OpenRCT2::TrackMetadata;
@@ -91,7 +91,7 @@ namespace OpenRCT2::Ui::Windows
     static std::pair<bool, TrackElemType> WindowRideConstructionUpdateStateGetTrackElement();
 
     static constexpr StringId kWindowTitle = kStringIdNone;
-    static constexpr ScreenSize kWindowSize = { 210, 394 };
+    static constexpr ScreenSize kWindowSize = { 298, 394 };
 
     static constexpr uint16_t kArrowPulseDuration = 200;
     // Width of the group boxes, e.g. “Banking”
@@ -147,6 +147,11 @@ namespace OpenRCT2::Ui::Windows
         WIDX_SPEED_SETTING_SPINNER,
         WIDX_SPEED_SETTING_SPINNER_UP,
         WIDX_SPEED_SETTING_SPINNER_DOWN,
+        // double spine: large (L) and extra large (XL) turn buttons, kept last so the shared widget numbers stay put
+        WIDX_LEFT_CURVE_L,
+        WIDX_LEFT_CURVE_XL,
+        WIDX_RIGHT_CURVE_XL,
+        WIDX_RIGHT_CURVE_L,
     };
 
     VALIDATE_GLOBAL_WIDX(WC_RIDE_CONSTRUCTION, WIDX_CONSTRUCT);
@@ -164,42 +169,62 @@ namespace OpenRCT2::Ui::Windows
         makeWidget        ({ 28,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_G2_ICON_MEDIUM_CURVE_LEFT),           STR_RIDE_CONSTRUCTION_LEFT_CURVE_SMALL_TIP          ),
         makeWidget        ({ 50,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_LEFT_CURVE),        STR_RIDE_CONSTRUCTION_LEFT_CURVE_TIP                ),
         makeWidget        ({ 72,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_LEFT_CURVE_LARGE),  STR_RIDE_CONSTRUCTION_LEFT_CURVE_LARGE_TIP          ),
-        makeWidget        ({ 94,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_STRAIGHT),          STR_RIDE_CONSTRUCTION_STRAIGHT_TIP                  ),
-        makeWidget        ({116,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_RIGHT_CURVE_LARGE), STR_RIDE_CONSTRUCTION_RIGHT_CURVE_LARGE_TIP         ),
-        makeWidget        ({138,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_RIGHT_CURVE),       STR_RIDE_CONSTRUCTION_RIGHT_CURVE_TIP               ),
-        makeWidget        ({160,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_G2_ICON_MEDIUM_CURVE_RIGHT),          STR_RIDE_CONSTRUCTION_RIGHT_CURVE_SMALL_TIP         ),
-        makeWidget        ({182,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_RIGHT_CURVE_SMALL), STR_RIDE_CONSTRUCTION_RIGHT_CURVE_VERY_SMALL_TIP    ),
+        makeWidget        ({138,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_STRAIGHT),          STR_RIDE_CONSTRUCTION_STRAIGHT_TIP                  ),
+        makeWidget        ({204,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_RIGHT_CURVE_LARGE), STR_RIDE_CONSTRUCTION_RIGHT_CURVE_LARGE_TIP         ),
+        makeWidget        ({226,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_RIGHT_CURVE),       STR_RIDE_CONSTRUCTION_RIGHT_CURVE_TIP               ),
+        makeWidget        ({248,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_G2_ICON_MEDIUM_CURVE_RIGHT),          STR_RIDE_CONSTRUCTION_RIGHT_CURVE_SMALL_TIP         ),
+        makeWidget        ({270,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_RIGHT_CURVE_SMALL), STR_RIDE_CONSTRUCTION_RIGHT_CURVE_VERY_SMALL_TIP    ),
         makeWidget        ({  6,  55}, { kGroupWidth - 6,  14}, WidgetType::button,   WindowColour::secondary, kStringIdEmpty,                                   STR_RIDE_CONSTRUCTION_OTHER_TRACK_CONFIGURATIONS_TIP),
-        makeWidget        ({  6,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_VERTICAL_DROP),     STR_RIDE_CONSTRUCTION_VERTICAL_DROP_TIP             ),
-        makeWidget        ({ 30,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_SLOPE_DOWN_STEEP),  STR_RIDE_CONSTRUCTION_STEEP_SLOPE_DOWN_TIP          ),
-        makeWidget        ({ 54,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_SLOPE_DOWN),        STR_RIDE_CONSTRUCTION_SLOPE_DOWN_TIP                ),
-        makeWidget        ({ 78,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_SLOPE_LEVEL),       STR_RIDE_CONSTRUCTION_LEVEL_TIP                     ),
-        makeWidget        ({102,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_SLOPE_UP),          STR_RIDE_CONSTRUCTION_SLOPE_UP_TIP                  ),
-        makeWidget        ({126,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_SLOPE_UP_STEEP),    STR_RIDE_CONSTRUCTION_STEEP_SLOPE_UP_TIP            ),
-        makeWidget        ({150,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_VERTICAL_RISE),     STR_RIDE_CONSTRUCTION_VERTICAL_RISE_TIP             ),
-        makeWidget        ({178,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_CHAIN_LIFT),                          STR_RIDE_CONSTRUCTION_CHAIN_LIFT_TIP                ),
-        makeWidget        ({ 54, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_LEFT_BANK),         STR_RIDE_CONSTRUCTION_ROLL_FOR_LEFT_CURVE_TIP       ),
-        makeWidget        ({ 78, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_NO_BANK),           STR_RIDE_CONSTRUCTION_NO_ROLL_TIP                   ),
-        makeWidget        ({102, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_RIGHT_BANK),        STR_RIDE_CONSTRUCTION_ROLL_FOR_RIGHT_CURVE_TIP      ),
+        makeWidget        ({ 50,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_VERTICAL_DROP),     STR_RIDE_CONSTRUCTION_VERTICAL_DROP_TIP             ),
+        makeWidget        ({ 74,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_SLOPE_DOWN_STEEP),  STR_RIDE_CONSTRUCTION_STEEP_SLOPE_DOWN_TIP          ),
+        makeWidget        ({ 98,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_SLOPE_DOWN),        STR_RIDE_CONSTRUCTION_SLOPE_DOWN_TIP                ),
+        makeWidget        ({122,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_SLOPE_LEVEL),       STR_RIDE_CONSTRUCTION_LEVEL_TIP                     ),
+        makeWidget        ({146,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_SLOPE_UP),          STR_RIDE_CONSTRUCTION_SLOPE_UP_TIP                  ),
+        makeWidget        ({170,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_SLOPE_UP_STEEP),    STR_RIDE_CONSTRUCTION_STEEP_SLOPE_UP_TIP            ),
+        makeWidget        ({194,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_VERTICAL_RISE),     STR_RIDE_CONSTRUCTION_VERTICAL_RISE_TIP             ),
+        makeWidget        ({222,  88}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_CHAIN_LIFT),                          STR_RIDE_CONSTRUCTION_CHAIN_LIFT_TIP                ),
+        makeWidget        ({ 98, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_LEFT_BANK),         STR_RIDE_CONSTRUCTION_ROLL_FOR_LEFT_CURVE_TIP       ),
+        makeWidget        ({122, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_NO_BANK),           STR_RIDE_CONSTRUCTION_NO_ROLL_TIP                   ),
+        makeWidget        ({146, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_RIGHT_BANK),        STR_RIDE_CONSTRUCTION_ROLL_FOR_RIGHT_CURVE_TIP      ),
         makeWidget        ({  3, 164}, {     kGroupWidth, 170}, WidgetType::imgBtn,   WindowColour::secondary, 0xFFFFFFFF,                                       STR_RIDE_CONSTRUCTION_CONSTRUCT_SELECTED_SECTION_TIP),
-        makeWidget        ({ 82, 338}, {              46,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_DEMOLISH_CURRENT_SECTION),            STR_RIDE_CONSTRUCTION_REMOVE_HIGHLIGHTED_SECTION_TIP),
-        makeWidget        ({ 52, 338}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_PREVIOUS),                            STR_RIDE_CONSTRUCTION_MOVE_TO_PREVIOUS_SECTION_TIP  ),
-        makeWidget        ({134, 338}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_NEXT),                                STR_RIDE_CONSTRUCTION_MOVE_TO_NEXT_SECTION_TIP      ),
+        makeWidget        ({126, 338}, {              46,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_DEMOLISH_CURRENT_SECTION),            STR_RIDE_CONSTRUCTION_REMOVE_HIGHLIGHTED_SECTION_TIP),
+        makeWidget        ({ 96, 338}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_PREVIOUS),                            STR_RIDE_CONSTRUCTION_MOVE_TO_PREVIOUS_SECTION_TIP  ),
+        makeWidget        ({178, 338}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_NEXT),                                STR_RIDE_CONSTRUCTION_MOVE_TO_NEXT_SECTION_TIP      ),
         makeWidget        ({  3, 362}, {     kGroupWidth,  28}, WidgetType::groupbox, WindowColour::primary                                                                                                          ),
-        makeWidget        ({ 31, 372}, {              70,  12}, WidgetType::button,   WindowColour::secondary, STR_RIDE_CONSTRUCTION_ENTRANCE,                   STR_RIDE_CONSTRUCTION_ENTRANCE_TIP                  ),
-        makeWidget        ({109, 372}, {              70,  12}, WidgetType::button,   WindowColour::secondary, STR_RIDE_CONSTRUCTION_EXIT,                       STR_RIDE_CONSTRUCTION_EXIT_TIP                      ),
-        makeWidget        ({ 94, 338}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_ROTATE_ARROW),                        STR_ROTATE_90_TIP                                   ),
-        makeWidget        ({ 41, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_U_SHAPED_TRACK),    STR_RIDE_CONSTRUCTION_U_SHAPED_OPEN_TRACK_TIP       ),
-        makeWidget        ({144, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_O_SHAPED_TRACK),    STR_RIDE_CONSTRUCTION_O_SHAPED_ENCLOSED_TRACK_TIP   ),
-        makeWidget        ({118, 120}, {              89,  41}, WidgetType::groupbox, WindowColour::primary,   STR_RIDE_CONSTRUCTION_SEAT_ROT                                                                        ),
-        makeSpinnerWidgets({123, 136}, {              58,  14}, WidgetType::spinner,  WindowColour::secondary, 0,                                                STR_RIDE_CONSTRUCTION_SELECT_SEAT_ROTATION_ANGLE_TIP),
-        makeWidget        ({161, 338}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_G2_SIMULATE),                         STR_SIMULATE_RIDE_TIP                               ),
+        makeWidget        ({ 75, 372}, {              70,  12}, WidgetType::button,   WindowColour::secondary, STR_RIDE_CONSTRUCTION_ENTRANCE,                   STR_RIDE_CONSTRUCTION_ENTRANCE_TIP                  ),
+        makeWidget        ({153, 372}, {              70,  12}, WidgetType::button,   WindowColour::secondary, STR_RIDE_CONSTRUCTION_EXIT,                       STR_RIDE_CONSTRUCTION_EXIT_TIP                      ),
+        makeWidget        ({138, 338}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_ROTATE_ARROW),                        STR_ROTATE_90_TIP                                   ),
+        makeWidget        ({ 85, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_U_SHAPED_TRACK),    STR_RIDE_CONSTRUCTION_U_SHAPED_OPEN_TRACK_TIP       ),
+        makeWidget        ({188, 132}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_O_SHAPED_TRACK),    STR_RIDE_CONSTRUCTION_O_SHAPED_ENCLOSED_TRACK_TIP   ),
+        makeWidget        ({162, 120}, {              89,  41}, WidgetType::groupbox, WindowColour::primary,   STR_RIDE_CONSTRUCTION_SEAT_ROT                                                                        ),
+        makeSpinnerWidgets({167, 136}, {              58,  14}, WidgetType::spinner,  WindowColour::secondary, 0,                                                STR_RIDE_CONSTRUCTION_SELECT_SEAT_ROTATION_ANGLE_TIP),
+        makeWidget        ({205, 338}, {              24,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_G2_SIMULATE),                         STR_SIMULATE_RIDE_TIP                               ),
         makeWidget        ({  3, 120}, {     kGroupWidth,  41}, WidgetType::groupbox, WindowColour::primary,   STR_RIDE_CONSTRUCTION_BRAKE_SPEED                                                                     ),
-        makeSpinnerWidgets({ 12, 136}, {              85,  14}, WidgetType::spinner,  WindowColour::secondary, kStringIdEmpty,                                   STR_RIDE_CONSTRUCTION_BRAKE_SPEED_LIMIT_TIP         )
+        makeSpinnerWidgets({ 56, 136}, {              85,  14}, WidgetType::spinner,  WindowColour::secondary, kStringIdEmpty,                                   STR_RIDE_CONSTRUCTION_BRAKE_SPEED_LIMIT_TIP         ),
+        makeWidget        ({ 94,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_LEFT_CURVE_LARGE),  STR_RIDE_CONSTRUCTION_LEFT_CURVE_L_TIP          ),
+        makeWidget        ({116,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_LEFT_CURVE_LARGE),  STR_RIDE_CONSTRUCTION_LEFT_CURVE_XL_TIP          ),
+        makeWidget        ({160,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_RIGHT_CURVE_LARGE), STR_RIDE_CONSTRUCTION_RIGHT_CURVE_XL_TIP         ),
+        makeWidget        ({182,  29}, {              22,  24}, WidgetType::flatBtn,  WindowColour::secondary, ImageId(SPR_RIDE_CONSTRUCTION_RIGHT_CURVE_LARGE), STR_RIDE_CONSTRUCTION_RIGHT_CURVE_L_TIP         )
     );
     // clang-format on
 
 #pragma endregion
+
+    // Double spine large (L) and extra large (XL) turn buttons
+    static TrackCurve CurveOfBigTurnButton(WidgetIndex widgetIndex)
+    {
+        switch (widgetIndex)
+        {
+            case WIDX_LEFT_CURVE_L:
+                return TrackCurve::leftLargeL;
+            case WIDX_LEFT_CURVE_XL:
+                return TrackCurve::leftLargeXL;
+            case WIDX_RIGHT_CURVE_L:
+                return TrackCurve::rightLargeL;
+            default:
+                return TrackCurve::rightLargeXL;
+        }
+    }
 
     static bool _trackPlaceCtrlState;
     static int32_t _trackPlaceCtrlZ;
@@ -484,6 +509,8 @@ namespace OpenRCT2::Ui::Windows
                     case TrackCurve::leftSmall:
                     case TrackCurve::left:
                     case TrackCurve::leftLarge:
+                    case TrackCurve::leftLargeL:
+                    case TrackCurve::leftLargeXL:
                         newDisabledWidgets |= (1uLL << WIDX_BANK_RIGHT);
                         if (_previousTrackRollEnd == TrackRoll::none)
                         {
@@ -495,6 +522,8 @@ namespace OpenRCT2::Ui::Windows
                         }
                         break;
                     case TrackCurve::rightLarge:
+                    case TrackCurve::rightLargeL:
+                    case TrackCurve::rightLargeXL:
                     case TrackCurve::right:
                     case TrackCurve::rightSmall:
                     case TrackCurve::rightVerySmall:
@@ -1023,7 +1052,21 @@ namespace OpenRCT2::Ui::Windows
                     | (1uLL << WIDX_BANK_LEFT) | (1uLL << WIDX_BANK_STRAIGHT) | (1uLL << WIDX_BANK_RIGHT)
                     | (1uLL << WIDX_LEFT_CURVE_LARGE) | (1uLL << WIDX_RIGHT_CURVE_LARGE) | (1uLL << WIDX_SPEED_GROUPBOX)
                     | (1uLL << WIDX_SPEED_SETTING_SPINNER) | (1uLL << WIDX_SPEED_SETTING_SPINNER_UP)
-                    | (1uLL << WIDX_SPEED_SETTING_SPINNER_DOWN);
+                    | (1uLL << WIDX_SPEED_SETTING_SPINNER_DOWN) | (1uLL << WIDX_LEFT_CURVE_L) | (1uLL << WIDX_LEFT_CURVE_XL)
+                    | (1uLL << WIDX_RIGHT_CURVE_L) | (1uLL << WIDX_RIGHT_CURVE_XL);
+            }
+            else
+            {
+                // the L and XL turns: available when the game has that turn for where the track ends now
+                const bool diagonal = TrackPieceDirectionIsDiagonal(_currentTrackPieceDirection);
+                for (auto i : { WIDX_LEFT_CURVE_L, WIDX_LEFT_CURVE_XL, WIDX_RIGHT_CURVE_L, WIDX_RIGHT_CURVE_XL })
+                {
+                    const auto piece = GetTrackTypeFromCurve(
+                        CurveOfBigTurnButton(i), diagonal, _previousTrackPitchEnd, _currentTrackPitchEnd, _previousTrackRollEnd,
+                        _currentTrackRollEnd);
+                    if (piece == TrackElemType::none)
+                        newDisabledWidgets |= (1uLL << i);
+                }
             }
             if (_currentlyShowingBrakeOrBoosterSpeed)
             {
@@ -1222,6 +1265,15 @@ namespace OpenRCT2::Ui::Windows
                 case WIDX_LEFT_CURVE_LARGE:
                     RideConstructionInvalidateCurrentTrack();
                     _currentlySelectedTrack = TrackCurve::leftLarge;
+                    _currentTrackPrice = kMoney64Undefined;
+                    WindowRideConstructionUpdateActiveElements();
+                    break;
+                case WIDX_LEFT_CURVE_L:
+                case WIDX_LEFT_CURVE_XL:
+                case WIDX_RIGHT_CURVE_L:
+                case WIDX_RIGHT_CURVE_XL:
+                    RideConstructionInvalidateCurrentTrack();
+                    _currentlySelectedTrack = CurveOfBigTurnButton(widgetIndex);
                     _currentTrackPrice = kMoney64Undefined;
                     WindowRideConstructionUpdateActiveElements();
                     break;
@@ -1725,8 +1777,8 @@ namespace OpenRCT2::Ui::Windows
             widgets[WIDX_U_TRACK].tooltip = trackDrawerDescriptor.Regular.tooltip;
             widgets[WIDX_O_TRACK].tooltip = trackDrawerDescriptor.Covered.tooltip;
 
-            widgets[WIDX_U_TRACK].moveToX(hasFlatRollBanking ? 25 : 41);
-            widgets[WIDX_O_TRACK].moveToX(hasFlatRollBanking ? 128 : 144);
+            widgets[WIDX_U_TRACK].moveToX(hasFlatRollBanking ? 69 : 85);
+            widgets[WIDX_O_TRACK].moveToX(hasFlatRollBanking ? 172 : 188);
         }
 
         void onDraw(Drawing::RenderTarget& rt) override
@@ -1735,6 +1787,17 @@ namespace OpenRCT2::Ui::Windows
             int32_t widgetWidth, widgetHeight;
 
             drawWidgets(rt);
+
+            // the L and XL buttons share the large turn's icon: label them
+            for (auto i : { WIDX_LEFT_CURVE_L, WIDX_LEFT_CURVE_XL, WIDX_RIGHT_CURVE_XL, WIDX_RIGHT_CURVE_L })
+            {
+                const auto& w = widgets[i];
+                if (w.isHidden())
+                    continue;
+                const bool xl = i == WIDX_LEFT_CURVE_XL || i == WIDX_RIGHT_CURVE_XL;
+                const auto pos = windowPos + ScreenCoordsXY{ w.midX(), w.bottom - 8 };
+                drawText(rt, pos, xl ? "XL" : "L", { colours[1], FontStyle::tiny, TextAlignment::centre });
+            }
 
             auto& widget = widgets[WIDX_CONSTRUCT];
             if (widget.isHidden())
@@ -1796,6 +1859,12 @@ namespace OpenRCT2::Ui::Windows
             widgets[WIDX_STRAIGHT].setVisible(IsTrackEnabled(TrackGroup::straight));
             widgets[WIDX_LEFT_CURVE_LARGE].setVisible(IsTrackEnabled(TrackGroup::curveLarge));
             widgets[WIDX_RIGHT_CURVE_LARGE].setVisible(IsTrackEnabled(TrackGroup::curveLarge));
+            {
+                // double spine: buttons for its large (L) and extra large (XL) turns
+                const bool bigTurns = IsTrackEnabled(TrackGroup::outwardBankedHill);
+                for (auto i : { WIDX_LEFT_CURVE_L, WIDX_LEFT_CURVE_XL, WIDX_RIGHT_CURVE_XL, WIDX_RIGHT_CURVE_L })
+                    widgets[i].setVisible(bigTurns);
+            }
             widgets[WIDX_LEFT_CURVE].setVisible(IsTrackEnabled(TrackGroup::curve));
             widgets[WIDX_RIGHT_CURVE].setVisible(IsTrackEnabled(TrackGroup::curve));
             widgets[WIDX_LEFT_CURVE_SMALL].setVisible(
@@ -2013,7 +2082,7 @@ namespace OpenRCT2::Ui::Windows
             }
 
             constexpr int16_t kGroupboxRightNoSeatRotation = kGroupWidth + 2;
-            constexpr int16_t kGroupboxRightWithSeatRotation = 114;
+            constexpr int16_t kGroupboxRightWithSeatRotation = 158;
 
             widgets[WIDX_SEAT_ROTATION_GROUPBOX].setHidden();
             widgets[WIDX_SEAT_ROTATION_ANGLE_SPINNER].setHidden();
@@ -2035,14 +2104,14 @@ namespace OpenRCT2::Ui::Windows
                     widgets[WIDX_SPEED_GROUPBOX].right = kGroupboxRightWithSeatRotation;
 
                     auto spinnerStart = 123 + widgets[WIDX_TITLE].bottom;
-                    resizeSpinner(WIDX_SPEED_SETTING_SPINNER, { 8, spinnerStart }, { 85 - 12, kSpinnerHeight });
+                    resizeSpinner(WIDX_SPEED_SETTING_SPINNER, { 52, spinnerStart }, { 85 - 12, kSpinnerHeight });
                 }
                 // moves banking buttons to the left to make room for the seat rotation widgets
                 else if (IsTrackEnabled(TrackGroup::flatRollBanking))
                 {
                     widgets[WIDX_BANKING_GROUPBOX].right = kGroupboxRightWithSeatRotation;
 
-                    auto startX = 25;
+                    auto startX = 69;
                     for (int32_t i = WIDX_BANK_LEFT; i <= WIDX_BANK_RIGHT; i++)
                     {
                         auto& widget = widgets[i];
@@ -2139,6 +2208,18 @@ namespace OpenRCT2::Ui::Windows
                         break;
                     case TrackCurve::rightLarge:
                         widgetIndex = WIDX_RIGHT_CURVE_LARGE;
+                        break;
+                    case TrackCurve::leftLargeL:
+                        widgetIndex = WIDX_LEFT_CURVE_L;
+                        break;
+                    case TrackCurve::rightLargeL:
+                        widgetIndex = WIDX_RIGHT_CURVE_L;
+                        break;
+                    case TrackCurve::leftLargeXL:
+                        widgetIndex = WIDX_LEFT_CURVE_XL;
+                        break;
+                    case TrackCurve::rightLargeXL:
+                        widgetIndex = WIDX_RIGHT_CURVE_XL;
                         break;
                 }
             }
@@ -3819,7 +3900,12 @@ namespace OpenRCT2::Ui::Windows
         if (_currentlySelectedTrack.isTrackType)
             return;
 
-        switch (_currentlySelectedTrack.curve)
+        auto curve = _currentlySelectedTrack.curve;
+        if (curve == TrackCurve::leftLargeL || curve == TrackCurve::leftLargeXL)
+            curve = TrackCurve::leftLarge;
+        if (curve == TrackCurve::rightLargeL || curve == TrackCurve::rightLargeXL)
+            curve = TrackCurve::rightLarge;
+        switch (curve)
         {
             case TrackCurve::leftSmall:
                 if (!widgetIsDisabled(*w, WIDX_LEFT_CURVE_VERY_SMALL) && w->widgets[WIDX_LEFT_CURVE_VERY_SMALL].isVisible())
@@ -4033,7 +4119,12 @@ namespace OpenRCT2::Ui::Windows
         if (_currentlySelectedTrack.isTrackType)
             return;
 
-        switch (_currentlySelectedTrack.curve)
+        auto curve = _currentlySelectedTrack.curve;
+        if (curve == TrackCurve::leftLargeL || curve == TrackCurve::leftLargeXL)
+            curve = TrackCurve::leftLarge;
+        if (curve == TrackCurve::rightLargeL || curve == TrackCurve::rightLargeXL)
+            curve = TrackCurve::rightLarge;
+        switch (curve)
         {
             case TrackCurve::rightSmall:
                 if (!widgetIsDisabled(*w, WIDX_RIGHT_CURVE_VERY_SMALL) && w->widgets[WIDX_RIGHT_CURVE_VERY_SMALL].isVisible())

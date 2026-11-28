@@ -65,6 +65,14 @@ namespace OpenRCT2::DoubleSpineRC
     // on tall sections, topped by a Y-fork head that follows the track's bank. Upside-down track gets a
     // C-shaped arm on a post beside it instead. The head and arm sprites come per piece from the data table;
     // the columns, footers and A-frames are a shared kit stacked to whatever height is needed.
+    static int32_t ColumnClass(int32_t span)
+    {
+        int32_t columnClass = 0;
+        while (columnClass < kDSColumnClassCount - 1 && span >= kDSColumnClassMax[columnClass])
+            columnClass++;
+        return columnClass;
+    }
+
     static void PaintSupports(PaintSession& session, int32_t height, const DSEntry& entry)
     {
         if (entry.supKind == 0 || entry.supHead < 0)
@@ -109,6 +117,14 @@ namespace OpenRCT2::DoubleSpineRC
                     { { x - 1, y - 1, z }, { 2, 2, kDSFooterTop - 1 } });
                 z += kDSFooterTop;
                 const int32_t aframeBase = top - kDSAFrameMax;
+                if (aframeBase - z >= kDSFlareH)
+                {
+                    // the legs flare out where they meet the footers
+                    PaintAddImageAsParent(
+                        session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + kDSTwinFlare[orient]), { x, y, z },
+                        { { x - 1, y - 1, z }, { 2, 2, kDSFlareH - 1 } });
+                    z += kDSFlareH;
+                }
                 while (z < aframeBase)
                 {
                     const int32_t length = std::min<int32_t>(16, aframeBase - z);
@@ -138,12 +154,18 @@ namespace OpenRCT2::DoubleSpineRC
                 session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + kDSFooter), { x, y, z },
                 { { x - 1, y - 1, z }, { 2, 2, kDSFooterTop - 1 } });
             z += kDSFooterTop;
+            // a single column widens at the base, where it meets the footer
+            if (top - z >= kDSFlareH + 8)
+            {
+                PaintAddImageAsParent(
+                    session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + kDSColumnFlare[ColumnClass(span)]),
+                    { x, y, z }, { { x - 1, y - 1, z }, { 2, 2, kDSFlareH - 1 } });
+                z += kDSFlareH;
+            }
         }
 
         // the column gets thicker the taller the whole support is
-        int32_t columnClass = 0;
-        while (columnClass < kDSColumnClassCount - 1 && span >= kDSColumnClassMax[columnClass])
-            columnClass++;
+        const int32_t columnClass = ColumnClass(span);
         while (z < top)
         {
             const int32_t length = std::min<int32_t>(16, top - z);

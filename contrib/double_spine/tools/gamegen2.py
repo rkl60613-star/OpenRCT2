@@ -5,19 +5,19 @@ import gamegen as G
 import numpy as np
 import npgeom as NG
 import invpath
-INV_GROUPS={'verticalLoop','halfLoop','halfLoopMedium','halfLoopLarge','corkscrew','corkscrewLarge','barrelRoll','heartlineRoll','zeroGRoll','zeroGRollLarge','diveLoop','quarterLoop'}
+INV_GROUPS={'verticalLoop','halfLoop','halfLoopMedium','halfLoopLarge','corkscrew','corkscrewLarge','barrelRoll','heartlineRoll','zeroGRoll','zeroGRollLarge','diveLoop','quarterLoop','twist'}
 from PIL import Image
 from dsr import pal
 
 def feature_spec(name, variant):
-    brake = name in ('brakes','diagBrakes','brakeForDrop','endStation','blockBrakes','diagBlockBrakes')
+    brake = name in ('brakes','diagBrakes','brakeForDrop','endStation','blockBrakes','diagBlockBrakes','down25Brakes','diagDown25Brakes')
     tyre = ()
     if name in ('blockBrakes','diagBlockBrakes'): tyre=(0.5,)
     if name in ('beginStation','middleStation','endStation'): tyre=(0.25,0.75)
     feat=None; rng=None
     if variant=='chain': feat=NG.chain
     if variant=='cable': feat=NG.cable
-    if name in ('booster','diagBooster'): feat=NG.lsm
+    if name in ('booster','diagBooster','poweredLift'): feat=NG.lsm
     return brake, tyre, feat
 
 def do_element(eid, variant):

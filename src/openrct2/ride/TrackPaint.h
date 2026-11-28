@@ -583,6 +583,7 @@ TrackPaintFunction GetTrackPaintFunctionMiniatureRailway(OpenRCT2::TrackElemType
 TrackPaintFunction GetTrackPaintFunctionBoatHire(OpenRCT2::TrackElemType trackType);
 TrackPaintFunction GetTrackPaintFunctionWoodenWildMouse(OpenRCT2::TrackElemType trackType);
 TrackPaintFunction GetTrackPaintFunctionDoubleSpineRC(OpenRCT2::TrackElemType trackType);
+void PaintDoubleSpineSupportOverflow(PaintSession& session, const CoordsXY& mapCoords);
 TrackPaintFunction GetTrackPaintFunctionSteeplechase(OpenRCT2::TrackElemType trackType);
 TrackPaintFunction GetTrackPaintFunctionCarRide(OpenRCT2::TrackElemType trackType);
 TrackPaintFunction GetTrackPaintFunctionLaunchedFreefall(OpenRCT2::TrackElemType trackType);

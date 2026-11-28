@@ -12,12 +12,15 @@
 // (see DoubleSpineCoasterData.h), so this file only has to place sprites, supports, tunnels and segments.
 
 #include "../../../SpriteIds.h"
+#include "../../../interface/Viewport.h"
 #include "../../../interface/ViewportFlags.h"
 #include "../../../ride/Ride.h"
 #include "../../../ride/TrackData.h"
 #include "../../../ride/TrackPaint.h"
 #include "../../../ride/ted/TrackElementDescriptor.h"
+#include "../../../world/Map.h"
 #include "../../../world/tile_element/Slope.h"
+#include "../../../world/tile_element/SurfaceElement.h"
 #include "../../../world/tile_element/TrackElement.h"
 #include "../../Paint.SessionFlags.h"
 #include "../../Paint.h"
@@ -73,13 +76,45 @@ namespace OpenRCT2::DoubleSpineRC
         return columnClass;
     }
 
-    static void PaintSupports(PaintSession& session, int32_t height, const DSEntry& entry)
+    // Where a support on this tile stands: the ground, or nothing (-1) when something else on the tile is in the
+    // way under the track (another piece of track, usually), so it would have to stand on top of that instead.
+    static int32_t SupportGround(const CoordsXY& mapPos, const TileElement* self, int32_t top)
+    {
+        const TileElement* element = MapGetFirstElementAt(mapPos);
+        if (element == nullptr)
+            return -1;
+        int32_t ground = -1;
+        int32_t blockedAbove = -1;
+        do
+        {
+            if (element->getType() == TileElementType::surface)
+            {
+                ground = element->getBaseZ();
+                if (element->asSurface()->getSlope() != kTileSlopeFlat)
+                    ground += 8;
+            }
+            else if (element != self && !element->isInvisible() && element->getBaseZ() < top)
+            {
+                blockedAbove = std::max<int32_t>(blockedAbove, element->getClearanceZ());
+            }
+        } while (!(element++)->isLastForTile());
+        if (ground < 0)
+            return -1;
+        if (blockedAbove > ground + 32)
+            return -1;
+        return ground;
+    }
+
+    // legsOnly: draw just the A-frame and twin legs. Their feet stand out on the neighbouring tiles, further
+    // across the screen than the game draws a tile's own sprites, so the neighbouring columns draw them again.
+    static void PaintSupports(
+        PaintSession& session, int32_t height, const DSEntry& entry, const TileElement* self, bool legsOnly = false)
     {
         if (entry.supKind == 0 || entry.supHead < 0)
             return;
         if (!TrackPaintUtilShouldPaintSupports(session.MapPosition))
             return;
-        if (!(session.Flags & PaintSessionFlags::PassedSurface))
+        if (!legsOnly && !(session.Flags & PaintSessionFlags::PassedSurface))
             return;
 
         ImageId imageTemplate = session.SupportColours;
@@ -91,17 +126,18 @@ namespace OpenRCT2::DoubleSpineRC
         }
 
         auto& centre = session.SupportSegments[EnumValue(MetalSupportPlace::centre)];
-        const int32_t ground = centre.height;
         const int32_t top = height + entry.supZ;
+        const int32_t ground = SupportGround(session.MapPosition, self, top);
         const int32_t x = entry.supX;
         const int32_t y = entry.supY;
-        if (ground >= top)
+        if (ground < 0 || ground >= top)
             return;
 
         // Head: drawn from the tile corner like the track itself
-        PaintAddImageAsParent(
-            session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + entry.supHead), { 0, 0, height },
-            { { x - 2, y - 2, top }, { 4, 4, std::max<int32_t>(1, entry.supHeadZ) } });
+        if (!legsOnly)
+            PaintAddImageAsParent(
+                session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + entry.supHead), { 0, 0, height },
+                { { x - 2, y - 2, top }, { 4, 4, std::max<int32_t>(1, entry.supHeadZ) } });
 
         int32_t z = ground;
         const int32_t span = top - ground;
@@ -127,7 +163,7 @@ namespace OpenRCT2::DoubleSpineRC
                 const int32_t aframeBase = top - kDSAFrameMax;
                 for (int32_t side = 0; side < 2; side++)
                 {
-                    const auto at = foot(kDSTwinSpread, side);
+                    const auto at = foot(kDSTwinSpread[orient], side);
                     int32_t zz = z;
                     leg(kDSTwinFooter[orient][side], at, zz, kDSFooterTop);
                     zz += kDSFooterTop;
@@ -151,9 +187,13 @@ namespace OpenRCT2::DoubleSpineRC
                 const int32_t index = std::min<int32_t>((span - kDSAFrameMin) / kDSAFrameStep, kDSAFrameCount - 1);
                 const int32_t aframeHeight = kDSAFrameMin + index * kDSAFrameStep;
                 for (int32_t side = 0; side < 2; side++)
-                    leg(kDSAFrame[orient][index][side], foot(kDSAFrameSpread[index], side), z, aframeHeight);
+                    leg(kDSAFrame[orient][index][side], foot(kDSAFrameSpread[orient][index], side), z, aframeHeight);
                 z += aframeHeight;
             }
+        }
+        else if (legsOnly)
+        {
+            return;
         }
         else if (span > kDSFooterTop + 2)
         {
@@ -170,6 +210,9 @@ namespace OpenRCT2::DoubleSpineRC
                 z += kDSFlareH;
             }
         }
+
+        if (legsOnly)
+            return;
 
         // the column gets thicker the taller the whole support is
         const int32_t columnClass = ColumnClass(span);
@@ -236,7 +279,7 @@ namespace OpenRCT2::DoubleSpineRC
         }
 
         if (entry != nullptr)
-            PaintSupports(session, height, *entry);
+            PaintSupports(session, height, *entry, reinterpret_cast<const TileElement*>(&trackElement));
 
         for (const auto& tunnel : sequence.tunnels)
         {
@@ -251,7 +294,98 @@ namespace OpenRCT2::DoubleSpineRC
             top = std::max<int32_t>(top, entry->bbZ + entry->bbLenZ + 8);
         PaintUtilSetGeneralSupportHeight(session, height + top);
     }
+
+    static uint8_t VariantOf(const TrackElement& trackElement)
+    {
+        if (trackElement.hasCableLift())
+            return kVariantCable;
+        if (trackElement.hasChain())
+            return kVariantChain;
+        return kVariantPlain;
+    }
 } // namespace OpenRCT2::DoubleSpineRC
+
+// The game draws a tile's sprites only in the two screen columns over that tile. Wide A-frame legs reach
+// further across, so the columns either side draw the legs of the double spine track on their neighbouring
+// tiles again. Called by the viewport for those neighbouring tiles; cheap when a tile has no such track.
+void PaintDoubleSpineSupportOverflow(PaintSession& session, const CoordsXY& mapCoords)
+{
+    using namespace OpenRCT2::DoubleSpineRC;
+    if (MapIsEdge(mapCoords))
+        return;
+    const TileElement* element = MapGetFirstElementAt(mapCoords);
+    if (element == nullptr)
+        return;
+    bool any = false;
+    for (const TileElement* it = element;; it++)
+    {
+        if (it->getType() == TileElementType::track && it->asTrack()->getRideType() == RIDE_TYPE_DOUBLE_SPINE_COASTER)
+        {
+            any = true;
+            break;
+        }
+        if (it->isLastForTile())
+            break;
+    }
+    if (!any)
+        return;
+
+    const auto savedMapPosition = session.MapPosition;
+    const auto savedSpritePosition = session.SpritePosition;
+    const auto savedSupportColours = session.SupportColours;
+    const auto savedInteraction = session.InteractionType;
+    const auto* savedElement = session.CurrentlyDrawnTileElement;
+
+    session.MapPosition = mapCoords;
+    CoordsXY coords = mapCoords;
+    switch (session.CurrentRotation)
+    {
+        case 1:
+            coords.x += kCoordsXYStep;
+            break;
+        case 2:
+            coords.x += kCoordsXYStep;
+            coords.y += kCoordsXYStep;
+            break;
+        case 3:
+            coords.y += kCoordsXYStep;
+            break;
+        default:
+            break;
+    }
+    session.SpritePosition = coords;
+
+    do
+    {
+        if (element->getType() != TileElementType::track || element->isInvisible())
+            continue;
+        const auto& trackElement = *element->asTrack();
+        if (trackElement.getRideType() != RIDE_TYPE_DOUBLE_SPINE_COASTER)
+            continue;
+        if (session.ViewFlags.has(ViewportFlag::clipView) && element->getBaseZ() > gClipHeight * kCoordsZStep)
+            continue;
+        auto ride = GetRide(trackElement.getRideIndex());
+        if (ride == nullptr)
+            continue;
+        const auto scheme = trackElement.getColourScheme();
+        session.SupportColours = ImageId(0, ride->trackColours[scheme].supports, ride->trackColours[scheme].additional);
+        if (trackElement.isGhost())
+            session.SupportColours = ConstructionMarker;
+        session.InteractionType = trackElement.isGhost() ? ViewportInteractionItem::none : ViewportInteractionItem::ride;
+        session.CurrentlyDrawnTileElement = const_cast<TileElement*>(element);
+        const Direction direction = element->getDirectionWithOffset(session.CurrentRotation);
+        const DSEntry* entry = FindEntry(
+            trackElement.getTrackType(), VariantOf(trackElement), direction, trackElement.getSequenceIndex());
+        if (entry != nullptr)
+            PaintSupports(session, element->getBaseZ(), *entry, element, true);
+    } while (!(element++)->isLastForTile());
+
+    session.MapPosition = savedMapPosition;
+    session.SpritePosition = savedSpritePosition;
+    session.SupportColours = savedSupportColours;
+    session.InteractionType = savedInteraction;
+    session.CurrentlyDrawnTileElement = const_cast<TileElement*>(savedElement);
+}
 
 TrackPaintFunction GetTrackPaintFunctionDoubleSpineRC(TrackElemType trackType)
 {

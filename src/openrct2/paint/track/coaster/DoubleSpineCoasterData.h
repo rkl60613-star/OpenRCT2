@@ -5077,10 +5077,13 @@ namespace OpenRCT2::DoubleSpineRC
           { 6937, 6938 },
           { 6939, 6940 } },
     };
-    constexpr int32_t kDSAFrameSpread[10] = { 23, 25, 28, 30, 32, 35, 37, 40, 42, 44 };
+    constexpr int32_t kDSAFrameSpread[4][10] = { { 23, 25, 28, 30, 32, 34, 34, 34, 34, 34 },
+                                                 { 23, 25, 28, 30, 32, 34, 34, 34, 34, 34 },
+                                                 { 23, 25, 28, 30, 32, 35, 37, 40, 42, 44 },
+                                                 { 23, 24, 24, 24, 24, 24, 24, 24, 24, 24 } };
     // Taller than the biggest A-frame: twin legs on their own footers, with the A-frame on top
     constexpr int32_t kDSAFrameMax = 256;
-    constexpr int32_t kDSTwinSpread = 44;
+    constexpr int32_t kDSTwinSpread[4] = { 34, 34, 44, 24 };
     constexpr int16_t kDSAFrameTop[4][2] = { { 6941, 6942 }, { 6979, 6980 }, { 7017, 7018 }, { 7055, 7056 } };
     constexpr int16_t kDSTwinFooter[4][2] = { { 6943, 6944 }, { 6981, 6982 }, { 7019, 7020 }, { 7057, 7058 } };
     constexpr int16_t kDSTwin[4][2][16] = {

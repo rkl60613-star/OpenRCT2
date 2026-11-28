@@ -24,6 +24,7 @@
 #include "../localisation/LocalisationService.h"
 #include "../paint/Painter.h"
 #include "../profiling/Profiling.h"
+#include "../ride/TrackPaint.h"
 #include "Boundbox.h"
 #include "Paint.Entity.h"
 #include "tile_element/Paint.TileElement.h"
@@ -307,6 +308,10 @@ void PaintSessionGenerateRotate(PaintSession& session)
 
         const auto loc3 = mapTile + adjacentTiles[2];
         EntityPaintSetup(session, loc3);
+
+        // double spine A-frame legs reach further across the screen than a tile's own columns
+        PaintDoubleSpineSupportOverflow(session, loc1);
+        PaintDoubleSpineSupportOverflow(session, loc3);
 
         mapTile += nextVerticalTile;
     }

@@ -682,7 +682,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kLeftEighthBankToDiagLargeSeq4 = {
-        .clearance = { -96, -32, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { -96, -32, 0, 32, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDLeftEighthBankToDiagLarge = TrackElementDescriptor{
@@ -718,7 +718,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kRightEighthBankToDiagLargeSeq4 = {
-        .clearance = { -96, 32, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { -96, 32, 0, 32, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDRightEighthBankToDiagLarge = TrackElementDescriptor{
@@ -737,7 +737,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kLeftEighthBankToOrthogonalLargeSeq0 = {
-        .clearance = { 0, 0, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -774,7 +774,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kRightEighthBankToOrthogonalLargeSeq0 = {
-        .clearance = { 0, 0, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -836,7 +836,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kLeftEighthBankToDiagXLSeq6 = {
-        .clearance = { -128, -64, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { -128, -64, 0, 32, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDLeftEighthBankToDiagXL = TrackElementDescriptor{
@@ -881,7 +881,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kRightEighthBankToDiagXLSeq6 = {
-        .clearance = { -128, 64, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { -128, 64, 0, 32, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDRightEighthBankToDiagXL = TrackElementDescriptor{
@@ -901,7 +901,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kLeftEighthBankToOrthogonalXLSeq0 = {
-        .clearance = { 0, 0, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -947,7 +947,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kRightEighthBankToOrthogonalXLSeq0 = {
-        .clearance = { 0, 0, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -1010,7 +1010,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagLargeSeq4 = {
-        .clearance = { -96, -32, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { -96, -32, 0, 32, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDLeftEighthToDiagLarge = TrackElementDescriptor{
@@ -1046,7 +1046,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kRightEighthToDiagLargeSeq4 = {
-        .clearance = { -96, 32, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { -96, 32, 0, 32, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDRightEighthToDiagLarge = TrackElementDescriptor{
@@ -1065,7 +1065,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalLargeSeq0 = {
-        .clearance = { 0, 0, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -1102,7 +1102,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kRightEighthToOrthogonalLargeSeq0 = {
-        .clearance = { 0, 0, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -1164,7 +1164,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagXLSeq6 = {
-        .clearance = { -128, -64, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { -128, -64, 0, 32, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDLeftEighthToDiagXL = TrackElementDescriptor{
@@ -1208,7 +1208,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kRightEighthToDiagXLSeq6 = {
-        .clearance = { -128, 64, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { -128, 64, 0, 32, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDRightEighthToDiagXL = TrackElementDescriptor{
@@ -1228,7 +1228,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalXLSeq0 = {
-        .clearance = { 0, 0, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -1273,7 +1273,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kRightEighthToOrthogonalXLSeq0 = {
-        .clearance = { 0, 0, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -1582,7 +1582,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kLeftEighthBankToDiagLargeUp25Seq4 = {
-        .clearance = { -96, -32, 32, 40, { 0b1111, 0 }, {} },
+        .clearance = { -96, -32, 32, 40, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDLeftEighthBankToDiagLargeUp25 = TrackElementDescriptor{
@@ -1619,7 +1619,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kRightEighthBankToDiagLargeUp25Seq4 = {
-        .clearance = { -96, 32, 32, 40, { 0b1111, 0 }, {} },
+        .clearance = { -96, 32, 32, 40, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDRightEighthBankToDiagLargeUp25 = TrackElementDescriptor{
@@ -1639,7 +1639,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kLeftEighthBankToOrthogonalLargeUp25Seq0 = {
-        .clearance = { 0, 0, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -1676,7 +1676,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kRightEighthBankToOrthogonalLargeUp25Seq0 = {
-        .clearance = { 0, 0, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -1738,7 +1738,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kLeftEighthBankToDiagXLUp25Seq6 = {
-        .clearance = { -128, -64, 48, 40, { 0b1111, 0 }, {} },
+        .clearance = { -128, -64, 48, 40, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDLeftEighthBankToDiagXLUp25 = TrackElementDescriptor{
@@ -1783,7 +1783,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kRightEighthBankToDiagXLUp25Seq6 = {
-        .clearance = { -128, 64, 48, 40, { 0b1111, 0 }, {} },
+        .clearance = { -128, 64, 48, 40, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDRightEighthBankToDiagXLUp25 = TrackElementDescriptor{
@@ -1804,7 +1804,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kLeftEighthBankToOrthogonalXLUp25Seq0 = {
-        .clearance = { 0, 0, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -1850,7 +1850,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kRightEighthBankToOrthogonalXLUp25Seq0 = {
-        .clearance = { 0, 0, 0, 32, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 32, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -1913,7 +1913,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagLargeUp25Seq4 = {
-        .clearance = { -96, -32, 40, 40, { 0b1111, 0 }, {} },
+        .clearance = { -96, -32, 40, 40, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDLeftEighthToDiagLargeUp25 = TrackElementDescriptor{
@@ -1949,7 +1949,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kRightEighthToDiagLargeUp25Seq4 = {
-        .clearance = { -96, 32, 40, 40, { 0b1111, 0 }, {} },
+        .clearance = { -96, 32, 40, 40, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDRightEighthToDiagLargeUp25 = TrackElementDescriptor{
@@ -1968,7 +1968,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalLargeUp25Seq0 = {
-        .clearance = { 0, 0, 0, 40, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 40, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -2005,7 +2005,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kRightEighthToOrthogonalLargeUp25Seq0 = {
-        .clearance = { 0, 0, 0, 40, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 40, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -2067,7 +2067,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagXLUp25Seq6 = {
-        .clearance = { -128, -64, 56, 40, { 0b1111, 0 }, {} },
+        .clearance = { -128, -64, 56, 40, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDLeftEighthToDiagXLUp25 = TrackElementDescriptor{
@@ -2112,7 +2112,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kRightEighthToDiagXLUp25Seq6 = {
-        .clearance = { -128, 64, 56, 40, { 0b1111, 0 }, {} },
+        .clearance = { -128, 64, 56, 40, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDRightEighthToDiagXLUp25 = TrackElementDescriptor{
@@ -2132,7 +2132,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalXLUp25Seq0 = {
-        .clearance = { 0, 0, 0, 40, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 40, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -2178,7 +2178,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kRightEighthToOrthogonalXLUp25Seq0 = {
-        .clearance = { 0, 0, 0, 40, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 40, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -2241,7 +2241,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kLeftEighthBankToDiagLargeDown25Seq4 = {
-        .clearance = { -96, -32, -48, 32, { 0b1111, 0 }, {} },
+        .clearance = { -96, -32, -48, 32, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDLeftEighthBankToDiagLargeDown25 = TrackElementDescriptor{
@@ -2278,7 +2278,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kRightEighthBankToDiagLargeDown25Seq4 = {
-        .clearance = { -96, 32, -48, 32, { 0b1111, 0 }, {} },
+        .clearance = { -96, 32, -48, 32, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDRightEighthBankToDiagLargeDown25 = TrackElementDescriptor{
@@ -2299,7 +2299,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kLeftEighthBankToOrthogonalLargeDown25Seq0 = {
-        .clearance = { 0, 0, -16, 40, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, -16, 40, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -2336,7 +2336,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kRightEighthBankToOrthogonalLargeDown25Seq0 = {
-        .clearance = { 0, 0, -16, 40, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, -16, 40, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -2399,7 +2399,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kLeftEighthBankToDiagXLDown25Seq6 = {
-        .clearance = { -128, -64, -64, 32, { 0b1111, 0 }, {} },
+        .clearance = { -128, -64, -64, 32, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDLeftEighthBankToDiagXLDown25 = TrackElementDescriptor{
@@ -2445,7 +2445,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kRightEighthBankToDiagXLDown25Seq6 = {
-        .clearance = { -128, 64, -64, 32, { 0b1111, 0 }, {} },
+        .clearance = { -128, 64, -64, 32, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDRightEighthBankToDiagXLDown25 = TrackElementDescriptor{
@@ -2467,7 +2467,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kLeftEighthBankToOrthogonalXLDown25Seq0 = {
-        .clearance = { 0, 0, -16, 40, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, -16, 40, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -2513,7 +2513,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kRightEighthBankToOrthogonalXLDown25Seq0 = {
-        .clearance = { 0, 0, -16, 40, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, -16, 40, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -2577,7 +2577,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagLargeDown25Seq4 = {
-        .clearance = { -96, -32, -48, 40, { 0b1111, 0 }, {} },
+        .clearance = { -96, -32, -48, 40, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDLeftEighthToDiagLargeDown25 = TrackElementDescriptor{
@@ -2614,7 +2614,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kRightEighthToDiagLargeDown25Seq4 = {
-        .clearance = { -96, 32, -48, 40, { 0b1111, 0 }, {} },
+        .clearance = { -96, 32, -48, 40, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDRightEighthToDiagLargeDown25 = TrackElementDescriptor{
@@ -2634,7 +2634,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalLargeDown25Seq0 = {
-        .clearance = { 0, 0, -8, 40, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, -8, 40, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -2671,7 +2671,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kRightEighthToOrthogonalLargeDown25Seq0 = {
-        .clearance = { 0, 0, -8, 40, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, -8, 40, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -2733,7 +2733,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kLeftEighthToDiagXLDown25Seq6 = {
-        .clearance = { -128, -64, -64, 40, { 0b1111, 0 }, {} },
+        .clearance = { -128, -64, -64, 40, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDLeftEighthToDiagXLDown25 = TrackElementDescriptor{
@@ -2778,7 +2778,7 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kRightEighthToDiagXLDown25Seq6 = {
-        .clearance = { -128, 64, -64, 40, { 0b1111, 0 }, {} },
+        .clearance = { -128, 64, -64, 40, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDRightEighthToDiagXLDown25 = TrackElementDescriptor{
@@ -2798,7 +2798,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kLeftEighthToOrthogonalXLDown25Seq0 = {
-        .clearance = { 0, 0, -8, 40, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, -8, 40, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -2844,7 +2844,7 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kRightEighthToOrthogonalXLDown25Seq0 = {
-        .clearance = { 0, 0, -8, 40, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, -8, 40, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
@@ -2890,20 +2890,20 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kDiagUp60ToLeftBankedUp60Seq0 = {
-        .clearance = { 0, 0, 0, 64, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 64, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagUp60ToLeftBankedUp60Seq1 = {
-        .clearance = { 0, 32, 0, 80, { 0b1111, 0 }, {} },
+        .clearance = { 0, 32, 0, 80, { 0b0100, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagUp60ToLeftBankedUp60Seq2 = {
-        .clearance = { -32, 0, 0, 80, { 0b1111, 0 }, {} },
+        .clearance = { -32, 0, 0, 80, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagUp60ToLeftBankedUp60Seq3 = {
-        .clearance = { -32, 32, 32, 48, { 0b1111, 0 }, {} },
+        .clearance = { -32, 32, 32, 48, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDDiagUp60ToLeftBankedUp60 = TrackElementDescriptor{
@@ -2921,20 +2921,20 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kDiagUp60ToRightBankedUp60Seq0 = {
-        .clearance = { 0, 0, 0, 64, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 64, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagUp60ToRightBankedUp60Seq1 = {
-        .clearance = { 0, 32, 0, 80, { 0b1111, 0 }, {} },
+        .clearance = { 0, 32, 0, 80, { 0b0100, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagUp60ToRightBankedUp60Seq2 = {
-        .clearance = { -32, 0, 0, 80, { 0b1111, 0 }, {} },
+        .clearance = { -32, 0, 0, 80, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagUp60ToRightBankedUp60Seq3 = {
-        .clearance = { -32, 32, 32, 48, { 0b1111, 0 }, {} },
+        .clearance = { -32, 32, 32, 48, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDDiagUp60ToRightBankedUp60 = TrackElementDescriptor{
@@ -2953,20 +2953,20 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kDiagLeftBankedUp60ToUp60Seq0 = {
-        .clearance = { 0, 0, 0, 80, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 80, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagLeftBankedUp60ToUp60Seq1 = {
-        .clearance = { 0, 32, 0, 80, { 0b1111, 0 }, {} },
+        .clearance = { 0, 32, 0, 80, { 0b0100, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagLeftBankedUp60ToUp60Seq2 = {
-        .clearance = { -32, 0, 0, 80, { 0b1111, 0 }, {} },
+        .clearance = { -32, 0, 0, 80, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagLeftBankedUp60ToUp60Seq3 = {
-        .clearance = { -32, 32, 32, 48, { 0b1111, 0 }, {} },
+        .clearance = { -32, 32, 32, 48, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDDiagLeftBankedUp60ToUp60 = TrackElementDescriptor{
@@ -2984,20 +2984,20 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kDiagRightBankedUp60ToUp60Seq0 = {
-        .clearance = { 0, 0, 0, 80, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 80, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagRightBankedUp60ToUp60Seq1 = {
-        .clearance = { 0, 32, 0, 80, { 0b1111, 0 }, {} },
+        .clearance = { 0, 32, 0, 80, { 0b0100, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagRightBankedUp60ToUp60Seq2 = {
-        .clearance = { -32, 0, 0, 80, { 0b1111, 0 }, {} },
+        .clearance = { -32, 0, 0, 80, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagRightBankedUp60ToUp60Seq3 = {
-        .clearance = { -32, 32, 32, 48, { 0b1111, 0 }, {} },
+        .clearance = { -32, 32, 32, 48, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDDiagRightBankedUp60ToUp60 = TrackElementDescriptor{
@@ -3016,20 +3016,20 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kDiagLeftBankedUp60Seq0 = {
-        .clearance = { 0, 0, 0, 64, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 64, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagLeftBankedUp60Seq1 = {
-        .clearance = { 0, 32, 0, 80, { 0b1111, 0 }, {} },
+        .clearance = { 0, 32, 0, 80, { 0b0100, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagLeftBankedUp60Seq2 = {
-        .clearance = { -32, 0, 0, 80, { 0b1111, 0 }, {} },
+        .clearance = { -32, 0, 0, 80, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagLeftBankedUp60Seq3 = {
-        .clearance = { -32, 32, 24, 56, { 0b1111, 0 }, {} },
+        .clearance = { -32, 32, 24, 56, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDDiagLeftBankedUp60 = TrackElementDescriptor{
@@ -3047,20 +3047,20 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kDiagRightBankedUp60Seq0 = {
-        .clearance = { 0, 0, 0, 64, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, 0, 64, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagRightBankedUp60Seq1 = {
-        .clearance = { 0, 32, 0, 80, { 0b1111, 0 }, {} },
+        .clearance = { 0, 32, 0, 80, { 0b0100, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagRightBankedUp60Seq2 = {
-        .clearance = { -32, 0, 0, 80, { 0b1111, 0 }, {} },
+        .clearance = { -32, 0, 0, 80, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagRightBankedUp60Seq3 = {
-        .clearance = { -32, 32, 24, 56, { 0b1111, 0 }, {} },
+        .clearance = { -32, 32, 24, 56, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDDiagRightBankedUp60 = TrackElementDescriptor{
@@ -3079,20 +3079,20 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kDiagDown60ToLeftBankedDown60Seq0 = {
-        .clearance = { 0, 0, -32, 48, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, -32, 48, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagDown60ToLeftBankedDown60Seq1 = {
-        .clearance = { 0, 32, -64, 80, { 0b1111, 0 }, {} },
+        .clearance = { 0, 32, -64, 80, { 0b0100, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagDown60ToLeftBankedDown60Seq2 = {
-        .clearance = { -32, 0, -64, 80, { 0b1111, 0 }, {} },
+        .clearance = { -32, 0, -64, 80, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagDown60ToLeftBankedDown60Seq3 = {
-        .clearance = { -32, 32, -64, 80, { 0b1111, 0 }, {} },
+        .clearance = { -32, 32, -64, 80, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDDiagDown60ToLeftBankedDown60 = TrackElementDescriptor{
@@ -3111,20 +3111,20 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kDiagDown60ToRightBankedDown60Seq0 = {
-        .clearance = { 0, 0, -32, 48, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, -32, 48, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagDown60ToRightBankedDown60Seq1 = {
-        .clearance = { 0, 32, -64, 80, { 0b1111, 0 }, {} },
+        .clearance = { 0, 32, -64, 80, { 0b0100, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagDown60ToRightBankedDown60Seq2 = {
-        .clearance = { -32, 0, -64, 80, { 0b1111, 0 }, {} },
+        .clearance = { -32, 0, -64, 80, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagDown60ToRightBankedDown60Seq3 = {
-        .clearance = { -32, 32, -64, 80, { 0b1111, 0 }, {} },
+        .clearance = { -32, 32, -64, 80, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDDiagDown60ToRightBankedDown60 = TrackElementDescriptor{
@@ -3143,20 +3143,20 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kDiagLeftBankedDown60ToDown60Seq0 = {
-        .clearance = { 0, 0, -32, 48, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, -32, 48, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagLeftBankedDown60ToDown60Seq1 = {
-        .clearance = { 0, 32, -64, 80, { 0b1111, 0 }, {} },
+        .clearance = { 0, 32, -64, 80, { 0b0100, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagLeftBankedDown60ToDown60Seq2 = {
-        .clearance = { -32, 0, -64, 80, { 0b1111, 0 }, {} },
+        .clearance = { -32, 0, -64, 80, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagLeftBankedDown60ToDown60Seq3 = {
-        .clearance = { -32, 32, -64, 64, { 0b1111, 0 }, {} },
+        .clearance = { -32, 32, -64, 64, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDDiagLeftBankedDown60ToDown60 = TrackElementDescriptor{
@@ -3175,20 +3175,20 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kDiagRightBankedDown60ToDown60Seq0 = {
-        .clearance = { 0, 0, -32, 48, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, -32, 48, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagRightBankedDown60ToDown60Seq1 = {
-        .clearance = { 0, 32, -64, 80, { 0b1111, 0 }, {} },
+        .clearance = { 0, 32, -64, 80, { 0b0100, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagRightBankedDown60ToDown60Seq2 = {
-        .clearance = { -32, 0, -64, 80, { 0b1111, 0 }, {} },
+        .clearance = { -32, 0, -64, 80, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagRightBankedDown60ToDown60Seq3 = {
-        .clearance = { -32, 32, -64, 64, { 0b1111, 0 }, {} },
+        .clearance = { -32, 32, -64, 64, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDDiagRightBankedDown60ToDown60 = TrackElementDescriptor{
@@ -3207,20 +3207,20 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kDiagLeftBankedDown60Seq0 = {
-        .clearance = { 0, 0, -40, 56, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, -40, 56, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagLeftBankedDown60Seq1 = {
-        .clearance = { 0, 32, -64, 80, { 0b1111, 0 }, {} },
+        .clearance = { 0, 32, -64, 80, { 0b0100, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagLeftBankedDown60Seq2 = {
-        .clearance = { -32, 0, -64, 80, { 0b1111, 0 }, {} },
+        .clearance = { -32, 0, -64, 80, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagLeftBankedDown60Seq3 = {
-        .clearance = { -32, 32, -64, 64, { 0b1111, 0 }, {} },
+        .clearance = { -32, 32, -64, 64, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDDiagLeftBankedDown60 = TrackElementDescriptor{
@@ -3239,20 +3239,20 @@ namespace OpenRCT2::TrackMetadata
     };
 
     static constexpr SequenceDescriptor kDiagRightBankedDown60Seq0 = {
-        .clearance = { 0, 0, -40, 56, { 0b1111, 0 }, {} },
+        .clearance = { 0, 0, -40, 56, { 0b1101, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagRightBankedDown60Seq1 = {
-        .clearance = { 0, 32, -64, 80, { 0b1111, 0 }, {} },
+        .clearance = { 0, 32, -64, 80, { 0b0100, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagRightBankedDown60Seq2 = {
-        .clearance = { -32, 0, -64, 80, { 0b1111, 0 }, {} },
+        .clearance = { -32, 0, -64, 80, { 0b0001, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kDiagRightBankedDown60Seq3 = {
-        .clearance = { -32, 32, -64, 64, { 0b1111, 0 }, {} },
+        .clearance = { -32, 32, -64, 64, { 0b0010, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDDiagRightBankedDown60 = TrackElementDescriptor{

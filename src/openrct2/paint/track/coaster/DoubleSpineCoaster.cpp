@@ -375,6 +375,7 @@ void PaintDoubleSpineSupportOverflow(PaintSession& session, const CoordsXY& mapC
     const auto savedMapPosition = session.MapPosition;
     const auto savedSpritePosition = session.SpritePosition;
     const auto savedSupportColours = session.SupportColours;
+    const auto savedTrackColours = session.TrackColours;
     const auto savedInteraction = session.InteractionType;
     const auto* savedElement = session.CurrentlyDrawnTileElement;
 
@@ -411,20 +412,42 @@ void PaintDoubleSpineSupportOverflow(PaintSession& session, const CoordsXY& mapC
             continue;
         const auto scheme = trackElement.getColourScheme();
         session.SupportColours = ImageId(0, ride->trackColours[scheme].supports, ride->trackColours[scheme].additional);
+        session.TrackColours = ImageId(0, ride->trackColours[scheme].main, ride->trackColours[scheme].additional);
+        if (trackElement.isHighlighted() || session.SelectedElement == element)
+        {
+            session.TrackColours = HighlightMarker;
+            session.SupportColours = HighlightMarker;
+        }
         if (trackElement.isGhost())
+        {
+            session.TrackColours = ConstructionMarker;
             session.SupportColours = ConstructionMarker;
+        }
         session.InteractionType = trackElement.isGhost() ? ViewportInteractionItem::none : ViewportInteractionItem::ride;
         session.CurrentlyDrawnTileElement = const_cast<TileElement*>(element);
         const Direction direction = element->getDirectionWithOffset(session.CurrentRotation);
         const DSEntry* entry = FindEntry(
             trackElement.getTrackType(), VariantOf(trackElement), direction, trackElement.getSequenceIndex());
         if (entry != nullptr)
+        {
+            // the track itself too: steep, banked and turning pieces reach across the screen past their own tile,
+            // where the game would otherwise cut them off and leave gaps at the joins
+            if (entry->sprite >= 0)
+            {
+                const int32_t height = element->getBaseZ();
+                PaintAddImageAsParent(
+                    session, session.TrackColours.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + entry->sprite), { 0, 0, height },
+                    { { entry->bbX, entry->bbY, height + entry->bbZ },
+                      { entry->bbLenX, entry->bbLenY, std::min<int32_t>(entry->bbLenZ, 4) } });
+            }
             PaintSupports(session, element->getBaseZ(), *entry, element, true);
+        }
     } while (!(element++)->isLastForTile());
 
     session.MapPosition = savedMapPosition;
     session.SpritePosition = savedSpritePosition;
     session.SupportColours = savedSupportColours;
+    session.TrackColours = savedTrackColours;
     session.InteractionType = savedInteraction;
     session.CurrentlyDrawnTileElement = const_cast<TileElement*>(savedElement);
 }

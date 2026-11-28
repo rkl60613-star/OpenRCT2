@@ -894,11 +894,17 @@ namespace OpenRCT2::Ui::Windows
                     }
                 }
             }
-            if (_currentlySelectedTrack != TrackCurve::none && _currentTrackPitchEnd == TrackPitch::up60)
+            // double spine: banked steep keeps the gentle slope button, which goes to banked gentle
+            const bool bankedSteepToGentle = IsTrackEnabled(TrackGroup::slopeSteepBanked)
+                && _previousTrackRollEnd != TrackRoll::none && !TrackPieceDirectionIsDiagonal(_currentTrackPieceDirection)
+                && _rideConstructionState == RideConstructionState::front;
+            if (_currentlySelectedTrack != TrackCurve::none && _currentTrackPitchEnd == TrackPitch::up60
+                && !(bankedSteepToGentle && _previousTrackPitchEnd == TrackPitch::up60))
             {
                 newDisabledWidgets |= (1uLL << WIDX_SLOPE_UP);
             }
-            if (_currentlySelectedTrack != TrackCurve::none && _currentTrackPitchEnd == TrackPitch::down60)
+            if (_currentlySelectedTrack != TrackCurve::none && _currentTrackPitchEnd == TrackPitch::down60
+                && !(bankedSteepToGentle && _previousTrackPitchEnd == TrackPitch::down60))
             {
                 newDisabledWidgets |= (1uLL << WIDX_SLOPE_DOWN);
             }
@@ -1297,6 +1303,8 @@ namespace OpenRCT2::Ui::Windows
                     break;
                 case WIDX_SLOPE_DOWN_STEEP:
                     RideConstructionInvalidateCurrentTrack();
+                    if (SelectBankedSteepGentle(TrackPitch::down60))
+                        break;
                     if (IsTrackEnabled(TrackGroup::helixDownBankedHalf) || IsTrackEnabled(TrackGroup::helixUpBankedHalf))
                     {
                         if (_currentlySelectedTrack == TrackCurve::left && _currentTrackRollEnd == TrackRoll::left)
@@ -1377,6 +1385,8 @@ namespace OpenRCT2::Ui::Windows
                     break;
                 case WIDX_SLOPE_DOWN:
                     RideConstructionInvalidateCurrentTrack();
+                    if (SelectBankedSteepGentle(TrackPitch::down25))
+                        break;
                     if (_rideConstructionState == RideConstructionState::back && _currentTrackRollEnd != TrackRoll::none)
                     {
                         _currentTrackRollEnd = TrackRoll::none;
@@ -1418,6 +1428,8 @@ namespace OpenRCT2::Ui::Windows
                     break;
                 case WIDX_SLOPE_UP:
                     RideConstructionInvalidateCurrentTrack();
+                    if (SelectBankedSteepGentle(TrackPitch::up25))
+                        break;
                     if (_rideConstructionState == RideConstructionState::front && _currentTrackRollEnd != TrackRoll::none)
                     {
                         _currentTrackRollEnd = TrackRoll::none;
@@ -1438,6 +1450,8 @@ namespace OpenRCT2::Ui::Windows
                     break;
                 case WIDX_SLOPE_UP_STEEP:
                     RideConstructionInvalidateCurrentTrack();
+                    if (SelectBankedSteepGentle(TrackPitch::up60))
+                        break;
                     if (IsTrackEnabled(TrackGroup::helixDownBankedHalf) || IsTrackEnabled(TrackGroup::helixUpBankedHalf))
                     {
                         if (_currentlySelectedTrack == TrackCurve::left && _currentTrackRollEnd == TrackRoll::left)
@@ -2613,6 +2627,30 @@ namespace OpenRCT2::Ui::Windows
                 }
                 WindowRideConstructionUpdateActiveElements();
             }
+        }
+
+        // Double spine: banked steep track goes straight to banked gentle and back, keeping its bank, when one of the
+        // slope buttons is clicked (also with a banked steep turn selected, which switches back to straight).
+        bool SelectBankedSteepGentle(TrackPitch slope)
+        {
+            if (!IsTrackEnabled(TrackGroup::slopeSteepBanked) || _previousTrackRollEnd == TrackRoll::none
+                || _rideConstructionState != RideConstructionState::front
+                || TrackPieceDirectionIsDiagonal(_currentTrackPieceDirection))
+                return false;
+            const auto prev = _previousTrackPitchEnd;
+            const bool up = (prev == TrackPitch::up25 && slope == TrackPitch::up60)
+                || (prev == TrackPitch::up60 && slope == TrackPitch::up25);
+            const bool down = (prev == TrackPitch::down25 && slope == TrackPitch::down60)
+                || (prev == TrackPitch::down60 && slope == TrackPitch::down25);
+            if (!up && !down)
+                return false;
+            // from banked gentle with a turn selected, the steep buttons keep picking the game's banked helixes
+            if (_currentlySelectedTrack != TrackCurve::none && (prev == TrackPitch::up25 || prev == TrackPitch::down25))
+                return false;
+            _currentlySelectedTrack = TrackCurve::none;
+            _currentTrackRollEnd = _previousTrackRollEnd;
+            UpdateLiftHillSelected(slope);
+            return true;
         }
 
         void UpdateLiftHillSelected(TrackPitch slope)

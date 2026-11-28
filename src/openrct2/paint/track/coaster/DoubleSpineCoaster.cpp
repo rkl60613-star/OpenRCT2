@@ -105,8 +105,10 @@ namespace OpenRCT2::DoubleSpineRC
         return ground;
     }
 
-    // Tall supports stand on every other tile along the track, not every tile: wider and heavier, but fewer.
-    // orient is the axis the legs spread along, across the track, so the track runs along the other one.
+    // The game already puts supports on every other tile (TrackPaintUtilShouldPaintSupports, a checkerboard).
+    // Tall supports skip every other one of those again, so they stand every fourth tile along a straight:
+    // wider and heavier, but fewer. orient is the axis the legs spread along, across the track, so the track runs
+    // along the other one; on a diagonal the checkerboard tiles are every second step, so x alone decides.
     static bool TallSupportOnTile(const CoordsXY& mapPos, int32_t orient)
     {
         const int32_t tx = mapPos.x / kCoordsXYStep;
@@ -114,11 +116,11 @@ namespace OpenRCT2::DoubleSpineRC
         switch (orient)
         {
             case 0:
-                return (ty & 1) == 0;
+                return ((ty >> 1) & 1) == 0;
             case 1:
-                return (tx & 1) == 0;
+                return ((tx >> 1) & 1) == 0;
             default:
-                return ((tx + ty) & 1) == 0;
+                return (tx & 1) == 0;
         }
     }
 

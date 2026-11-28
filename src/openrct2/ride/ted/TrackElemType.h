@@ -479,8 +479,16 @@ namespace OpenRCT2
         diagRightBankedDown60ToDown60 = 444,
         diagLeftBankedDown60 = 445,
         diagRightBankedDown60 = 446,
+        leftEighthBankToDiagUp60 = 447,
+        rightEighthBankToDiagUp60 = 448,
+        leftEighthBankToOrthogonalUp60 = 449,
+        rightEighthBankToOrthogonalUp60 = 450,
+        leftEighthBankToDiagDown60 = 451,
+        rightEighthBankToDiagDown60 = 452,
+        leftEighthBankToOrthogonalDown60 = 453,
+        rightEighthBankToOrthogonalDown60 = 454,
 
-        count = 447,
+        count = 455,
 
         none = 65535,
     };

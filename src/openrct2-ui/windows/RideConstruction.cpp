@@ -405,7 +405,12 @@ namespace OpenRCT2::Ui::Windows
             }
 
             // Disable large curves if the start or end of the track is sloped and large sloped curves are not available
-            if ((_previousTrackPitchEnd != TrackPitch::none || _currentTrackPitchEnd != TrackPitch::none))
+            // (double spine: banked steep track has large turns to and from the diagonal)
+            const bool steepBankedLargeTurn = IsTrackEnabled(TrackGroup::slopeSteepBanked)
+                && _previousTrackRollEnd != TrackRoll::none && _previousTrackPitchEnd == _currentTrackPitchEnd
+                && (_currentTrackPitchEnd == TrackPitch::up60 || _currentTrackPitchEnd == TrackPitch::down60);
+            if ((_previousTrackPitchEnd != TrackPitch::none || _currentTrackPitchEnd != TrackPitch::none)
+                && !steepBankedLargeTurn)
             {
                 if (!IsTrackEnabled(TrackGroup::slopeCurveLarge)
                     || !(_previousTrackPitchEnd == TrackPitch::up25 || _previousTrackPitchEnd == TrackPitch::down25)

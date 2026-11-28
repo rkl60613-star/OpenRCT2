@@ -67,7 +67,7 @@ namespace OpenRCT2
     };
 
     // clang-format off
-    static constexpr TrackDescriptor kNextSelectedPiece[274] = {
+    static constexpr TrackDescriptor kNextSelectedPiece[282] = {
         {   true,   TrackPitch::down60,     TrackRoll::none,    TrackCurve::none,             TrackPitch::down60,   TrackRoll::none,    TrackElemType::diagDown60                              },
         {   true,   TrackPitch::down60,     TrackRoll::none,    TrackCurve::none,             TrackPitch::down25,   TrackRoll::none,    TrackElemType::diagDown60ToDown25                      },
         {   true,   TrackPitch::down60,     TrackRoll::none,    TrackCurve::none,             TrackPitch::none,     TrackRoll::none,    TrackElemType::diagDown60ToFlat                        },
@@ -284,6 +284,15 @@ namespace OpenRCT2
         { false, TrackPitch::down25, TrackRoll::right, TrackCurve::none, TrackPitch::down60, TrackRoll::right, TrackElemType::rightBankedDown25ToRightBankedDown60 },
         { false, TrackPitch::down60, TrackRoll::left, TrackCurve::none, TrackPitch::down25, TrackRoll::left, TrackElemType::leftBankedDown60ToLeftBankedDown25 },
         { false, TrackPitch::down60, TrackRoll::right, TrackCurve::none, TrackPitch::down25, TrackRoll::right, TrackElemType::rightBankedDown60ToRightBankedDown25 },
+        // double spine: banked steep turns to and from the diagonal (the large turn button)
+        { false, TrackPitch::up60, TrackRoll::left, TrackCurve::leftLarge, TrackPitch::up60, TrackRoll::left, TrackElemType::leftEighthBankToDiagUp60 },
+        { true, TrackPitch::up60, TrackRoll::left, TrackCurve::leftLarge, TrackPitch::up60, TrackRoll::left, TrackElemType::leftEighthBankToOrthogonalUp60 },
+        { false, TrackPitch::down60, TrackRoll::left, TrackCurve::leftLarge, TrackPitch::down60, TrackRoll::left, TrackElemType::leftEighthBankToDiagDown60 },
+        { true, TrackPitch::down60, TrackRoll::left, TrackCurve::leftLarge, TrackPitch::down60, TrackRoll::left, TrackElemType::leftEighthBankToOrthogonalDown60 },
+        { false, TrackPitch::up60, TrackRoll::right, TrackCurve::rightLarge, TrackPitch::up60, TrackRoll::right, TrackElemType::rightEighthBankToDiagUp60 },
+        { true, TrackPitch::up60, TrackRoll::right, TrackCurve::rightLarge, TrackPitch::up60, TrackRoll::right, TrackElemType::rightEighthBankToOrthogonalUp60 },
+        { false, TrackPitch::down60, TrackRoll::right, TrackCurve::rightLarge, TrackPitch::down60, TrackRoll::right, TrackElemType::rightEighthBankToDiagDown60 },
+        { true, TrackPitch::down60, TrackRoll::right, TrackCurve::rightLarge, TrackPitch::down60, TrackRoll::right, TrackElemType::rightEighthBankToOrthogonalDown60 },
         // double spine: diagonal banked steep
         { true, TrackPitch::up60, TrackRoll::none, TrackCurve::none, TrackPitch::up60, TrackRoll::left, TrackElemType::diagUp60ToLeftBankedUp60 },
         { true, TrackPitch::up60, TrackRoll::left, TrackCurve::none, TrackPitch::up60, TrackRoll::none, TrackElemType::diagLeftBankedUp60ToUp60 },

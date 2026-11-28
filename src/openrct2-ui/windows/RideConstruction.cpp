@@ -729,11 +729,23 @@ namespace OpenRCT2::Ui::Windows
             if (_currentTrackRollEnd != TrackRoll::none || _previousTrackRollEnd != TrackRoll::none)
             {
                 // steep banked track (double spine) keeps the steep slope and the small steep turns available
-                const bool steepBanked = IsTrackEnabled(TrackGroup::slopeSteepBanked)
+                const bool steepBankedEnabled = IsTrackEnabled(TrackGroup::slopeSteepBanked);
+                const bool steepBanked = steepBankedEnabled
                     && (_previousTrackPitchEnd == TrackPitch::up60 || _previousTrackPitchEnd == TrackPitch::down60)
                     && _currentTrackPitchEnd == _previousTrackPitchEnd;
+                // and banked gentle can go straight to banked steep (and back) without unbanking first
+                const auto prev = _previousTrackPitchEnd;
+                const auto cur = _currentTrackPitchEnd;
+                const bool gentleSteepBanked = steepBankedEnabled && _previousTrackRollEnd != TrackRoll::none
+                    && ((prev == TrackPitch::up25 && (cur == TrackPitch::up25 || cur == TrackPitch::up60))
+                        || (prev == TrackPitch::down25 && (cur == TrackPitch::down25 || cur == TrackPitch::down60))
+                        || (prev == TrackPitch::up60 && cur == TrackPitch::up25)
+                        || (prev == TrackPitch::down60 && cur == TrackPitch::down25));
                 if (steepBanked)
                     newDisabledWidgets |= (1uLL << WIDX_CHAIN_LIFT);
+                else if (gentleSteepBanked)
+                    newDisabledWidgets |= (1uLL << WIDX_CHAIN_LIFT) | (1uLL << WIDX_LEFT_CURVE_VERY_SMALL)
+                        | (1uLL << WIDX_RIGHT_CURVE_VERY_SMALL);
                 else
                     newDisabledWidgets |= (1uLL << WIDX_SLOPE_DOWN_STEEP) | (1uLL << WIDX_SLOPE_UP_STEEP)
                         | (1uLL << WIDX_CHAIN_LIFT) | (1uLL << WIDX_LEFT_CURVE_VERY_SMALL)

@@ -7325,6 +7325,16 @@ namespace OpenRCT2::TrackMetadata
         kTEDRightEighthToDiagXL,
         kTEDLeftEighthToOrthogonalXL,
         kTEDRightEighthToOrthogonalXL,
+        kTEDXlDown60ToFlat,
+        kTEDXlFlatToUp60,
+        kTEDLeftBankedUp25ToLeftBankedUp60,
+        kTEDRightBankedUp25ToRightBankedUp60,
+        kTEDLeftBankedUp60ToLeftBankedUp25,
+        kTEDRightBankedUp60ToRightBankedUp25,
+        kTEDLeftBankedDown25ToLeftBankedDown60,
+        kTEDRightBankedDown25ToRightBankedDown60,
+        kTEDLeftBankedDown60ToLeftBankedDown25,
+        kTEDRightBankedDown60ToRightBankedDown25,
 
     });
     static_assert(kTrackElementDescriptors.size() == EnumValue(TrackElemType::count));

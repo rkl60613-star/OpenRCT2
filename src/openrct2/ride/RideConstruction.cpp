@@ -67,7 +67,7 @@ namespace OpenRCT2
     };
 
     // clang-format off
-    static constexpr TrackDescriptor kNextSelectedPiece[206] = {
+    static constexpr TrackDescriptor kNextSelectedPiece[214] = {
         {   true,   TrackPitch::down60,     TrackRoll::none,    TrackCurve::none,             TrackPitch::down60,   TrackRoll::none,    TrackElemType::diagDown60                              },
         {   true,   TrackPitch::down60,     TrackRoll::none,    TrackCurve::none,             TrackPitch::down25,   TrackRoll::none,    TrackElemType::diagDown60ToDown25                      },
         {   true,   TrackPitch::down60,     TrackRoll::none,    TrackCurve::none,             TrackPitch::none,     TrackRoll::none,    TrackElemType::diagDown60ToFlat                        },
@@ -275,6 +275,15 @@ namespace OpenRCT2
         { false, TrackPitch::down60, TrackRoll::right, TrackCurve::none, TrackPitch::down60, TrackRoll::right, TrackElemType::rightBankedDown60 },
         { false, TrackPitch::down60, TrackRoll::right, TrackCurve::rightVerySmall, TrackPitch::down60, TrackRoll::right, TrackElemType::rightBankedQuarterTurn1TileDown60 },
         { false, TrackPitch::down60, TrackRoll::right, TrackCurve::rightSmall, TrackPitch::down60, TrackRoll::right, TrackElemType::rightBankedQuarterTurn3TileDown60 },
+        // double spine: banked gentle to banked steep and back
+        { false, TrackPitch::up25, TrackRoll::left, TrackCurve::none, TrackPitch::up60, TrackRoll::left, TrackElemType::leftBankedUp25ToLeftBankedUp60 },
+        { false, TrackPitch::up25, TrackRoll::right, TrackCurve::none, TrackPitch::up60, TrackRoll::right, TrackElemType::rightBankedUp25ToRightBankedUp60 },
+        { false, TrackPitch::up60, TrackRoll::left, TrackCurve::none, TrackPitch::up25, TrackRoll::left, TrackElemType::leftBankedUp60ToLeftBankedUp25 },
+        { false, TrackPitch::up60, TrackRoll::right, TrackCurve::none, TrackPitch::up25, TrackRoll::right, TrackElemType::rightBankedUp60ToRightBankedUp25 },
+        { false, TrackPitch::down25, TrackRoll::left, TrackCurve::none, TrackPitch::down60, TrackRoll::left, TrackElemType::leftBankedDown25ToLeftBankedDown60 },
+        { false, TrackPitch::down25, TrackRoll::right, TrackCurve::none, TrackPitch::down60, TrackRoll::right, TrackElemType::rightBankedDown25ToRightBankedDown60 },
+        { false, TrackPitch::down60, TrackRoll::left, TrackCurve::none, TrackPitch::down25, TrackRoll::left, TrackElemType::leftBankedDown60ToLeftBankedDown25 },
+        { false, TrackPitch::down60, TrackRoll::right, TrackCurve::none, TrackPitch::down25, TrackRoll::right, TrackElemType::rightBankedDown60ToRightBankedDown25 },
     };
     // clang-format on
 

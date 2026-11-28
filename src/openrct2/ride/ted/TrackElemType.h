@@ -425,8 +425,18 @@ namespace OpenRCT2
         rightEighthToDiagXL = 390,
         leftEighthToOrthogonalXL = 391,
         rightEighthToOrthogonalXL = 392,
+        xlDown60ToFlat = 393,
+        xlFlatToUp60 = 394,
+        leftBankedUp25ToLeftBankedUp60 = 395,
+        rightBankedUp25ToRightBankedUp60 = 396,
+        leftBankedUp60ToLeftBankedUp25 = 397,
+        rightBankedUp60ToRightBankedUp25 = 398,
+        leftBankedDown25ToLeftBankedDown60 = 399,
+        rightBankedDown25ToRightBankedDown60 = 400,
+        leftBankedDown60ToLeftBankedDown25 = 401,
+        rightBankedDown60ToRightBankedDown25 = 402,
 
-        count = 393,
+        count = 403,
 
         none = 65535,
     };

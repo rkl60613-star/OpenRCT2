@@ -3924,3 +3924,13 @@ STR_7941    :Extra large turn to diagonal (left)
 STR_7942    :Extra large turn to diagonal (right)
 STR_7943    :Extra large turn from diagonal (left)
 STR_7944    :Extra large turn from diagonal (right)
+STR_7945    :Extra large steep to flat
+STR_7946    :Extra large flat to steep
+STR_7947    :Banked gentle to banked steep (left, up)
+STR_7948    :Banked gentle to banked steep (right, up)
+STR_7949    :Banked steep to banked gentle (left, up)
+STR_7950    :Banked steep to banked gentle (right, up)
+STR_7951    :Banked gentle to banked steep (left, down)
+STR_7952    :Banked gentle to banked steep (right, down)
+STR_7953    :Banked steep to banked gentle (left, down)
+STR_7954    :Banked steep to banked gentle (right, down)

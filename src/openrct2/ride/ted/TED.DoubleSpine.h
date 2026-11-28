@@ -70,7 +70,8 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 65536,
         .mirrorElement = TrackElemType::invertedStraight,
         .flags = { TrackElementFlag::banked },
-        .definition = { TrackGroup::invertedStraight, TrackPitch::none, TrackPitch::none, TrackRoll::upsideDown, TrackRoll::upsideDown, 0 },
+        .definition = { TrackGroup::invertedStraight, TrackPitch::none, TrackPitch::none, TrackRoll::upsideDown,
+                        TrackRoll::upsideDown, 0 },
         .sequenceData = { 1, { kInvertedStraightSeq0 } },
     };
 
@@ -103,8 +104,11 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 327680,
         .mirrorElement = TrackElemType::rightOutwardBankedHill,
         .flags = { TrackElementFlag::turnLeft, TrackElementFlag::banked },
-        .definition = { TrackGroup::outwardBankedHill, TrackPitch::none, TrackPitch::none, TrackRoll::none, TrackRoll::none, 0 },
-        .sequenceData = { 5, { kLeftOutwardBankedHillSeq0, kLeftOutwardBankedHillSeq1, kLeftOutwardBankedHillSeq2, kLeftOutwardBankedHillSeq3, kLeftOutwardBankedHillSeq4 } },
+        .definition = { TrackGroup::outwardBankedHill, TrackPitch::none, TrackPitch::none, TrackRoll::none, TrackRoll::none,
+                        0 },
+        .sequenceData = { 5,
+                          { kLeftOutwardBankedHillSeq0, kLeftOutwardBankedHillSeq1, kLeftOutwardBankedHillSeq2,
+                            kLeftOutwardBankedHillSeq3, kLeftOutwardBankedHillSeq4 } },
     };
 
     static constexpr SequenceDescriptor kRightOutwardBankedHillSeq0 = {
@@ -136,8 +140,11 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 327680,
         .mirrorElement = TrackElemType::leftOutwardBankedHill,
         .flags = { TrackElementFlag::turnRight, TrackElementFlag::banked },
-        .definition = { TrackGroup::outwardBankedHill, TrackPitch::none, TrackPitch::none, TrackRoll::none, TrackRoll::none, 0 },
-        .sequenceData = { 5, { kRightOutwardBankedHillSeq0, kRightOutwardBankedHillSeq1, kRightOutwardBankedHillSeq2, kRightOutwardBankedHillSeq3, kRightOutwardBankedHillSeq4 } },
+        .definition = { TrackGroup::outwardBankedHill, TrackPitch::none, TrackPitch::none, TrackRoll::none, TrackRoll::none,
+                        0 },
+        .sequenceData = { 5,
+                          { kRightOutwardBankedHillSeq0, kRightOutwardBankedHillSeq1, kRightOutwardBankedHillSeq2,
+                            kRightOutwardBankedHillSeq3, kRightOutwardBankedHillSeq4 } },
     };
 
     static constexpr SequenceDescriptor kXlDown90ToFlatSeq0 = {
@@ -193,8 +200,12 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 720896,
         .mirrorElement = TrackElemType::xlDown90ToFlat,
         .flags = { TrackElementFlag::down },
-        .definition = { TrackGroup::slopeVerticalLarge, TrackPitch::none, TrackPitch::down90, TrackRoll::none, TrackRoll::none, 0 },
-        .sequenceData = { 11, { kXlDown90ToFlatSeq0, kXlDown90ToFlatSeq1, kXlDown90ToFlatSeq2, kXlDown90ToFlatSeq3, kXlDown90ToFlatSeq4, kXlDown90ToFlatSeq5, kXlDown90ToFlatSeq6, kXlDown90ToFlatSeq7, kXlDown90ToFlatSeq8, kXlDown90ToFlatSeq9, kXlDown90ToFlatSeq10 } },
+        .definition = { TrackGroup::slopeVerticalLarge, TrackPitch::none, TrackPitch::down90, TrackRoll::none, TrackRoll::none,
+                        0 },
+        .sequenceData = { 11,
+                          { kXlDown90ToFlatSeq0, kXlDown90ToFlatSeq1, kXlDown90ToFlatSeq2, kXlDown90ToFlatSeq3,
+                            kXlDown90ToFlatSeq4, kXlDown90ToFlatSeq5, kXlDown90ToFlatSeq6, kXlDown90ToFlatSeq7,
+                            kXlDown90ToFlatSeq8, kXlDown90ToFlatSeq9, kXlDown90ToFlatSeq10 } },
     };
 
     static constexpr SequenceDescriptor kXlFlatToUp90Seq0 = {
@@ -246,8 +257,11 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 655360,
         .mirrorElement = TrackElemType::xlFlatToUp90,
         .flags = { TrackElementFlag::up },
-        .definition = { TrackGroup::slopeVerticalLarge, TrackPitch::up90, TrackPitch::none, TrackRoll::none, TrackRoll::none, 0 },
-        .sequenceData = { 10, { kXlFlatToUp90Seq0, kXlFlatToUp90Seq1, kXlFlatToUp90Seq2, kXlFlatToUp90Seq3, kXlFlatToUp90Seq4, kXlFlatToUp90Seq5, kXlFlatToUp90Seq6, kXlFlatToUp90Seq7, kXlFlatToUp90Seq8, kXlFlatToUp90Seq9 } },
+        .definition = { TrackGroup::slopeVerticalLarge, TrackPitch::up90, TrackPitch::none, TrackRoll::none, TrackRoll::none,
+                        0 },
+        .sequenceData = { 10,
+                          { kXlFlatToUp90Seq0, kXlFlatToUp90Seq1, kXlFlatToUp90Seq2, kXlFlatToUp90Seq3, kXlFlatToUp90Seq4,
+                            kXlFlatToUp90Seq5, kXlFlatToUp90Seq6, kXlFlatToUp90Seq7, kXlFlatToUp90Seq8, kXlFlatToUp90Seq9 } },
     };
 
     static constexpr SequenceDescriptor kUp60ToLeftBankedUp60Seq0 = {
@@ -280,7 +294,8 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 65536,
         .mirrorElement = TrackElemType::up60ToLeftBankedUp60,
         .flags = { TrackElementFlag::up, TrackElementFlag::banked, TrackElementFlag::isSteepUp },
-        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::right, TrackRoll::none, 0 },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::right, TrackRoll::none,
+                        0 },
         .sequenceData = { 1, { kUp60ToRightBankedUp60Seq0 } },
     };
 
@@ -314,7 +329,8 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 65536,
         .mirrorElement = TrackElemType::leftBankedUp60ToUp60,
         .flags = { TrackElementFlag::up, TrackElementFlag::banked, TrackElementFlag::isSteepUp },
-        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::none, TrackRoll::right, 0 },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::none, TrackRoll::right,
+                        0 },
         .sequenceData = { 1, { kRightBankedUp60ToUp60Seq0 } },
     };
 
@@ -348,7 +364,8 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 65536,
         .mirrorElement = TrackElemType::leftBankedUp60,
         .flags = { TrackElementFlag::up, TrackElementFlag::banked, TrackElementFlag::isSteepUp },
-        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::right, TrackRoll::right, 0 },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::right, TrackRoll::right,
+                        0 },
         .sequenceData = { 1, { kRightBankedUp60Seq0 } },
     };
 
@@ -382,7 +399,8 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 65536,
         .mirrorElement = TrackElemType::leftBankedQuarterTurn1TileUp60,
         .flags = { TrackElementFlag::up, TrackElementFlag::turnRight, TrackElementFlag::banked, TrackElementFlag::isSteepUp },
-        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::right, TrackRoll::right, 0 },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::right, TrackRoll::right,
+                        0 },
         .sequenceData = { 1, { kRightBankedQuarterTurn1TileUp60Seq0 } },
     };
 
@@ -408,7 +426,9 @@ namespace OpenRCT2::TrackMetadata
         .mirrorElement = TrackElemType::rightBankedQuarterTurn3TileUp60,
         .flags = { TrackElementFlag::up, TrackElementFlag::turnLeft, TrackElementFlag::banked, TrackElementFlag::isSteepUp },
         .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::left, TrackRoll::left, 0 },
-        .sequenceData = { 3, { kLeftBankedQuarterTurn3TileUp60Seq0, kLeftBankedQuarterTurn3TileUp60Seq1, kLeftBankedQuarterTurn3TileUp60Seq2 } },
+        .sequenceData = { 3,
+                          { kLeftBankedQuarterTurn3TileUp60Seq0, kLeftBankedQuarterTurn3TileUp60Seq1,
+                            kLeftBankedQuarterTurn3TileUp60Seq2 } },
     };
 
     static constexpr SequenceDescriptor kRightBankedQuarterTurn3TileUp60Seq0 = {
@@ -432,8 +452,11 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 196608,
         .mirrorElement = TrackElemType::leftBankedQuarterTurn3TileUp60,
         .flags = { TrackElementFlag::up, TrackElementFlag::turnRight, TrackElementFlag::banked, TrackElementFlag::isSteepUp },
-        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::right, TrackRoll::right, 0 },
-        .sequenceData = { 3, { kRightBankedQuarterTurn3TileUp60Seq0, kRightBankedQuarterTurn3TileUp60Seq1, kRightBankedQuarterTurn3TileUp60Seq2 } },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::right, TrackRoll::right,
+                        0 },
+        .sequenceData = { 3,
+                          { kRightBankedQuarterTurn3TileUp60Seq0, kRightBankedQuarterTurn3TileUp60Seq1,
+                            kRightBankedQuarterTurn3TileUp60Seq2 } },
     };
 
     static constexpr SequenceDescriptor kDown60ToLeftBankedDown60Seq0 = {
@@ -449,7 +472,8 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 65536,
         .mirrorElement = TrackElemType::down60ToRightBankedDown60,
         .flags = { TrackElementFlag::down, TrackElementFlag::banked },
-        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::left, TrackRoll::none, 0 },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::left, TrackRoll::none,
+                        0 },
         .sequenceData = { 1, { kDown60ToLeftBankedDown60Seq0 } },
     };
 
@@ -466,7 +490,8 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 65536,
         .mirrorElement = TrackElemType::down60ToLeftBankedDown60,
         .flags = { TrackElementFlag::down, TrackElementFlag::banked },
-        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::right, TrackRoll::none, 0 },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::right, TrackRoll::none,
+                        0 },
         .sequenceData = { 1, { kDown60ToRightBankedDown60Seq0 } },
     };
 
@@ -483,7 +508,8 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 65536,
         .mirrorElement = TrackElemType::rightBankedDown60ToDown60,
         .flags = { TrackElementFlag::down, TrackElementFlag::banked },
-        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::none, TrackRoll::left, 0 },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::none, TrackRoll::left,
+                        0 },
         .sequenceData = { 1, { kLeftBankedDown60ToDown60Seq0 } },
     };
 
@@ -500,7 +526,8 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 65536,
         .mirrorElement = TrackElemType::leftBankedDown60ToDown60,
         .flags = { TrackElementFlag::down, TrackElementFlag::banked },
-        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::none, TrackRoll::right, 0 },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::none, TrackRoll::right,
+                        0 },
         .sequenceData = { 1, { kRightBankedDown60ToDown60Seq0 } },
     };
 
@@ -517,7 +544,8 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 65536,
         .mirrorElement = TrackElemType::rightBankedDown60,
         .flags = { TrackElementFlag::down, TrackElementFlag::banked },
-        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::left, TrackRoll::left, 0 },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::left, TrackRoll::left,
+                        0 },
         .sequenceData = { 1, { kLeftBankedDown60Seq0 } },
     };
 
@@ -534,7 +562,8 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 65536,
         .mirrorElement = TrackElemType::leftBankedDown60,
         .flags = { TrackElementFlag::down, TrackElementFlag::banked },
-        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::right, TrackRoll::right, 0 },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::right,
+                        TrackRoll::right, 0 },
         .sequenceData = { 1, { kRightBankedDown60Seq0 } },
     };
 
@@ -551,7 +580,8 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 65536,
         .mirrorElement = TrackElemType::rightBankedQuarterTurn1TileDown60,
         .flags = { TrackElementFlag::down, TrackElementFlag::turnLeft, TrackElementFlag::banked },
-        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::left, TrackRoll::left, 0 },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::left, TrackRoll::left,
+                        0 },
         .sequenceData = { 1, { kLeftBankedQuarterTurn1TileDown60Seq0 } },
     };
 
@@ -568,7 +598,8 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 65536,
         .mirrorElement = TrackElemType::leftBankedQuarterTurn1TileDown60,
         .flags = { TrackElementFlag::down, TrackElementFlag::turnRight, TrackElementFlag::banked },
-        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::right, TrackRoll::right, 0 },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::right,
+                        TrackRoll::right, 0 },
         .sequenceData = { 1, { kRightBankedQuarterTurn1TileDown60Seq0 } },
     };
 
@@ -593,8 +624,11 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 196608,
         .mirrorElement = TrackElemType::rightBankedQuarterTurn3TileDown60,
         .flags = { TrackElementFlag::down, TrackElementFlag::turnLeft, TrackElementFlag::banked },
-        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::left, TrackRoll::left, 0 },
-        .sequenceData = { 3, { kLeftBankedQuarterTurn3TileDown60Seq0, kLeftBankedQuarterTurn3TileDown60Seq1, kLeftBankedQuarterTurn3TileDown60Seq2 } },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::left, TrackRoll::left,
+                        0 },
+        .sequenceData = { 3,
+                          { kLeftBankedQuarterTurn3TileDown60Seq0, kLeftBankedQuarterTurn3TileDown60Seq1,
+                            kLeftBankedQuarterTurn3TileDown60Seq2 } },
     };
 
     static constexpr SequenceDescriptor kRightBankedQuarterTurn3TileDown60Seq0 = {
@@ -618,8 +652,11 @@ namespace OpenRCT2::TrackMetadata
         .priceModifier = 196608,
         .mirrorElement = TrackElemType::leftBankedQuarterTurn3TileDown60,
         .flags = { TrackElementFlag::down, TrackElementFlag::turnRight, TrackElementFlag::banked },
-        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::right, TrackRoll::right, 0 },
-        .sequenceData = { 3, { kRightBankedQuarterTurn3TileDown60Seq0, kRightBankedQuarterTurn3TileDown60Seq1, kRightBankedQuarterTurn3TileDown60Seq2 } },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::right,
+                        TrackRoll::right, 0 },
+        .sequenceData = { 3,
+                          { kRightBankedQuarterTurn3TileDown60Seq0, kRightBankedQuarterTurn3TileDown60Seq1,
+                            kRightBankedQuarterTurn3TileDown60Seq2 } },
     };
 
 } // namespace OpenRCT2::TrackMetadata

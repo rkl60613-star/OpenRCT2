@@ -140,12 +140,16 @@ namespace OpenRCT2::DoubleSpineRC
             z += kDSFooterTop;
         }
 
+        // the column gets thicker the taller the whole support is
+        int32_t columnClass = 0;
+        while (columnClass < kDSColumnClassCount - 1 && span >= kDSColumnClassMax[columnClass])
+            columnClass++;
         while (z < top)
         {
             const int32_t length = std::min<int32_t>(16, top - z);
             PaintAddImageAsParent(
-                session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + kDSColumn[length - 1]), { x, y, z },
-                { { x - 1, y - 1, z }, { 2, 2, std::max<int32_t>(1, length - 1) } });
+                session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + kDSColumn[columnClass][length - 1]),
+                { x, y, z }, { { x - 1, y - 1, z }, { 2, 2, std::max<int32_t>(1, length - 1) } });
             z += length;
         }
 

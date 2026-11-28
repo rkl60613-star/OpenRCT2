@@ -417,8 +417,16 @@ namespace OpenRCT2
         rightEighthBankToDiagXL = 382,
         leftEighthBankToOrthogonalXL = 383,
         rightEighthBankToOrthogonalXL = 384,
+        leftEighthToDiagLarge = 385,
+        rightEighthToDiagLarge = 386,
+        leftEighthToOrthogonalLarge = 387,
+        rightEighthToOrthogonalLarge = 388,
+        leftEighthToDiagXL = 389,
+        rightEighthToDiagXL = 390,
+        leftEighthToOrthogonalXL = 391,
+        rightEighthToOrthogonalXL = 392,
 
-        count = 385,
+        count = 393,
 
         none = 65535,
     };

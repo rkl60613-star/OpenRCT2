@@ -7317,6 +7317,14 @@ namespace OpenRCT2::TrackMetadata
         kTEDRightEighthBankToDiagXL,
         kTEDLeftEighthBankToOrthogonalXL,
         kTEDRightEighthBankToOrthogonalXL,
+        kTEDLeftEighthToDiagLarge,
+        kTEDRightEighthToDiagLarge,
+        kTEDLeftEighthToOrthogonalLarge,
+        kTEDRightEighthToOrthogonalLarge,
+        kTEDLeftEighthToDiagXL,
+        kTEDRightEighthToDiagXL,
+        kTEDLeftEighthToOrthogonalXL,
+        kTEDRightEighthToOrthogonalXL,
 
     });
     static_assert(kTrackElementDescriptors.size() == EnumValue(TrackElemType::count));

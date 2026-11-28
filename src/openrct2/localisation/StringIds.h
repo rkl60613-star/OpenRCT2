@@ -1838,6 +1838,14 @@ enum : StringId
     STR_DS_RIGHT_EIGHTH_BANK_TO_DIAG_X_L = 7934,
     STR_DS_LEFT_EIGHTH_BANK_TO_ORTHOGONAL_X_L = 7935,
     STR_DS_RIGHT_EIGHTH_BANK_TO_ORTHOGONAL_X_L = 7936,
+    STR_DS_LEFT_EIGHTH_TO_DIAG_LARGE = 7937,
+    STR_DS_RIGHT_EIGHTH_TO_DIAG_LARGE = 7938,
+    STR_DS_LEFT_EIGHTH_TO_ORTHOGONAL_LARGE = 7939,
+    STR_DS_RIGHT_EIGHTH_TO_ORTHOGONAL_LARGE = 7940,
+    STR_DS_LEFT_EIGHTH_TO_DIAG_X_L = 7941,
+    STR_DS_RIGHT_EIGHTH_TO_DIAG_X_L = 7942,
+    STR_DS_LEFT_EIGHTH_TO_ORTHOGONAL_X_L = 7943,
+    STR_DS_RIGHT_EIGHTH_TO_ORTHOGONAL_X_L = 7944,
 
     // Have to include resource strings (from scenarios and objects) for the time being now that language is partially working
     /* MAX_STR_COUNT = 32768 */ // MAX_STR_COUNT - upper limit for number of strings, not the current count strings

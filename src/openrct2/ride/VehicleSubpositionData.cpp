@@ -39722,6 +39722,14 @@ static constexpr const VehicleInfoList *TrackVehicleInfoListDefault[] = {
     &TrackVehicleInfoDSRightEighthBankToDiagXL0, &TrackVehicleInfoDSRightEighthBankToDiagXL1, &TrackVehicleInfoDSRightEighthBankToDiagXL2, &TrackVehicleInfoDSRightEighthBankToDiagXL3,
     &TrackVehicleInfoDSLeftEighthBankToOrthogonalXL0, &TrackVehicleInfoDSLeftEighthBankToOrthogonalXL1, &TrackVehicleInfoDSLeftEighthBankToOrthogonalXL2, &TrackVehicleInfoDSLeftEighthBankToOrthogonalXL3,
     &TrackVehicleInfoDSRightEighthBankToOrthogonalXL0, &TrackVehicleInfoDSRightEighthBankToOrthogonalXL1, &TrackVehicleInfoDSRightEighthBankToOrthogonalXL2, &TrackVehicleInfoDSRightEighthBankToOrthogonalXL3,
+    &TrackVehicleInfoDSLeftEighthToDiagLarge0, &TrackVehicleInfoDSLeftEighthToDiagLarge1, &TrackVehicleInfoDSLeftEighthToDiagLarge2, &TrackVehicleInfoDSLeftEighthToDiagLarge3,
+    &TrackVehicleInfoDSRightEighthToDiagLarge0, &TrackVehicleInfoDSRightEighthToDiagLarge1, &TrackVehicleInfoDSRightEighthToDiagLarge2, &TrackVehicleInfoDSRightEighthToDiagLarge3,
+    &TrackVehicleInfoDSLeftEighthToOrthogonalLarge0, &TrackVehicleInfoDSLeftEighthToOrthogonalLarge1, &TrackVehicleInfoDSLeftEighthToOrthogonalLarge2, &TrackVehicleInfoDSLeftEighthToOrthogonalLarge3,
+    &TrackVehicleInfoDSRightEighthToOrthogonalLarge0, &TrackVehicleInfoDSRightEighthToOrthogonalLarge1, &TrackVehicleInfoDSRightEighthToOrthogonalLarge2, &TrackVehicleInfoDSRightEighthToOrthogonalLarge3,
+    &TrackVehicleInfoDSLeftEighthToDiagXL0, &TrackVehicleInfoDSLeftEighthToDiagXL1, &TrackVehicleInfoDSLeftEighthToDiagXL2, &TrackVehicleInfoDSLeftEighthToDiagXL3,
+    &TrackVehicleInfoDSRightEighthToDiagXL0, &TrackVehicleInfoDSRightEighthToDiagXL1, &TrackVehicleInfoDSRightEighthToDiagXL2, &TrackVehicleInfoDSRightEighthToDiagXL3,
+    &TrackVehicleInfoDSLeftEighthToOrthogonalXL0, &TrackVehicleInfoDSLeftEighthToOrthogonalXL1, &TrackVehicleInfoDSLeftEighthToOrthogonalXL2, &TrackVehicleInfoDSLeftEighthToOrthogonalXL3,
+    &TrackVehicleInfoDSRightEighthToOrthogonalXL0, &TrackVehicleInfoDSRightEighthToOrthogonalXL1, &TrackVehicleInfoDSRightEighthToOrthogonalXL2, &TrackVehicleInfoDSRightEighthToOrthogonalXL3,
 };
 static_assert(std::size(TrackVehicleInfoListDefault) == VehicleTrackSubpositionSizeDefault);
 

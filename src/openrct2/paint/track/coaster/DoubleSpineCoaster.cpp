@@ -100,12 +100,37 @@ namespace OpenRCT2::DoubleSpineRC
         // bit 4 of supOrient: the piece's own track is in the way of the A-frame legs, so stay a single column
         if (span >= kDSAFrameMin && !(entry.supOrient & 0x10))
         {
-            const int32_t index = std::min<int32_t>((span - kDSAFrameMin) / kDSAFrameStep, kDSAFrameCount - 1);
-            const int32_t aframeHeight = kDSAFrameMin + index * kDSAFrameStep;
-            PaintAddImageAsParent(
-                session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + kDSAFrame[entry.supOrient & 3][index]),
-                { x, y, z }, { { x - 1, y - 1, z }, { 2, 2, aframeHeight - 1 } });
-            z += aframeHeight;
+            const auto orient = entry.supOrient & 3;
+            if (span > kDSAFrameMax + kDSFooterTop)
+            {
+                // very tall: a pair of footers, twin legs up to the tallest A-frame, which carries the head
+                PaintAddImageAsParent(
+                    session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + kDSTwinFooter[orient]), { x, y, z },
+                    { { x - 1, y - 1, z }, { 2, 2, kDSFooterTop - 1 } });
+                z += kDSFooterTop;
+                const int32_t aframeBase = top - kDSAFrameMax;
+                while (z < aframeBase)
+                {
+                    const int32_t length = std::min<int32_t>(16, aframeBase - z);
+                    PaintAddImageAsParent(
+                        session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + kDSTwin[orient][length - 1]),
+                        { x, y, z }, { { x - 1, y - 1, z }, { 2, 2, std::max<int32_t>(1, length - 1) } });
+                    z += length;
+                }
+                PaintAddImageAsParent(
+                    session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + kDSAFrameTop[orient]), { x, y, z },
+                    { { x - 1, y - 1, z }, { 2, 2, kDSAFrameMax - 1 } });
+                z = top;
+            }
+            else
+            {
+                const int32_t index = std::min<int32_t>((span - kDSAFrameMin) / kDSAFrameStep, kDSAFrameCount - 1);
+                const int32_t aframeHeight = kDSAFrameMin + index * kDSAFrameStep;
+                PaintAddImageAsParent(
+                    session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + kDSAFrame[orient][index]), { x, y, z },
+                    { { x - 1, y - 1, z }, { 2, 2, aframeHeight - 1 } });
+                z += aframeHeight;
+            }
         }
         else if (span > kDSFooterTop + 2)
         {

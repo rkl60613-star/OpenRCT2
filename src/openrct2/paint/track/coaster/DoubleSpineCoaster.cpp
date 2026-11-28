@@ -34,7 +34,7 @@ namespace OpenRCT2::DoubleSpineRC
     static constexpr TunnelGroup kTunnelGroup = TunnelGroup::square;
 
     // The lower spine hangs this far below the rails, so supports stop here instead of poking through the track.
-    static constexpr int32_t kSpineDrop = 16;
+    static constexpr int32_t kSpineDrop = 12;
 
     enum : uint8_t
     {

@@ -10,6 +10,7 @@
 #pragma once
 
 #include "../../../SpriteIds.h"
+#include "../../../localisation/StringIds.h"
 #include "../../RideData.h"
 #include "../../RideStringIds.h"
 #include "../../ShopItem.h"
@@ -25,7 +26,7 @@ constexpr RideTypeDescriptor kDoubleSpineCoasterRTD =
     .TrackPaintFunctions = TrackDrawerDescriptor({
         .trackStyle = TrackStyle::doubleSpineCoaster,
         .supportType = MetalSupportType::tubes,
-        .enabledTrackGroups = { TrackGroup::straight, TrackGroup::stationEnd, TrackGroup::liftHill, TrackGroup::flatRollBanking, TrackGroup::slope, TrackGroup::slopeSteepUp, TrackGroup::slopeSteepDown, TrackGroup::slopeCurve, TrackGroup::slopeCurveSteep, TrackGroup::sBend, TrackGroup::curveSmall, TrackGroup::curve, TrackGroup::curveLarge, TrackGroup::helixDownBankedHalf, TrackGroup::helixUpBankedHalf, TrackGroup::brakes, TrackGroup::onridePhoto, TrackGroup::blockBrakes, TrackGroup::slopeRollBanking, TrackGroup::slopeSteepLong, TrackGroup::liftHillCable, TrackGroup::slopeCurveBanked, TrackGroup::slopeCurveLarge, TrackGroup::diagBrakes, TrackGroup::diagBlockBrakes, TrackGroup::slopeVertical, TrackGroup::curveVertical, TrackGroup::diagSlopeSteepLong, TrackGroup::diagSlope, TrackGroup::diagSlopeSteepUp, TrackGroup::diagSlopeSteepDown, TrackGroup::helixUpUnbankedQuarter, TrackGroup::helixDownUnbankedQuarter, TrackGroup::helixUpBankedQuarter, TrackGroup::helixDownBankedQuarter, TrackGroup::booster, TrackGroup::diagBooster, TrackGroup::slopeCurveLargeBanked, TrackGroup::brakeForDrop, TrackGroup::verticalLoop, TrackGroup::halfLoop, TrackGroup::halfLoopMedium, TrackGroup::halfLoopLarge, TrackGroup::corkscrew, TrackGroup::corkscrewLarge, TrackGroup::barrelRoll, TrackGroup::heartlineRoll, TrackGroup::zeroGRoll, TrackGroup::zeroGRollLarge, TrackGroup::diveLoop, TrackGroup::quarterLoop, TrackGroup::flatToSteepSlope, TrackGroup::liftHillSteep, TrackGroup::poweredLift, TrackGroup::inclinedBrakes, TrackGroup::twist },
+        .enabledTrackGroups = { TrackGroup::straight, TrackGroup::stationEnd, TrackGroup::liftHill, TrackGroup::flatRollBanking, TrackGroup::slope, TrackGroup::slopeSteepUp, TrackGroup::slopeSteepDown, TrackGroup::slopeCurve, TrackGroup::slopeCurveSteep, TrackGroup::sBend, TrackGroup::curveSmall, TrackGroup::curve, TrackGroup::curveLarge, TrackGroup::helixDownBankedHalf, TrackGroup::helixUpBankedHalf, TrackGroup::brakes, TrackGroup::onridePhoto, TrackGroup::blockBrakes, TrackGroup::slopeRollBanking, TrackGroup::slopeSteepLong, TrackGroup::liftHillCable, TrackGroup::slopeCurveBanked, TrackGroup::slopeCurveLarge, TrackGroup::diagBrakes, TrackGroup::diagBlockBrakes, TrackGroup::slopeVertical, TrackGroup::curveVertical, TrackGroup::diagSlopeSteepLong, TrackGroup::diagSlope, TrackGroup::diagSlopeSteepUp, TrackGroup::diagSlopeSteepDown, TrackGroup::helixUpUnbankedQuarter, TrackGroup::helixDownUnbankedQuarter, TrackGroup::helixUpBankedQuarter, TrackGroup::helixDownBankedQuarter, TrackGroup::booster, TrackGroup::diagBooster, TrackGroup::slopeCurveLargeBanked, TrackGroup::brakeForDrop, TrackGroup::verticalLoop, TrackGroup::halfLoop, TrackGroup::halfLoopMedium, TrackGroup::halfLoopLarge, TrackGroup::corkscrew, TrackGroup::corkscrewLarge, TrackGroup::barrelRoll, TrackGroup::heartlineRoll, TrackGroup::zeroGRoll, TrackGroup::zeroGRollLarge, TrackGroup::diveLoop, TrackGroup::quarterLoop, TrackGroup::flatToSteepSlope, TrackGroup::liftHillSteep, TrackGroup::poweredLift, TrackGroup::inclinedBrakes, TrackGroup::twist, TrackGroup::curveVerySmall, TrackGroup::liftHillCurved },
         .extraTrackGroups = {},
     }),
     .InvertedTrackPaintFunctions = {},
@@ -38,7 +39,7 @@ constexpr RideTypeDescriptor kDoubleSpineCoasterRTD =
     .TrackSpeedSettings = { 60, 60 },
     .BoosterSettings = { 17, 68 },
     .LegacyBoosterSettings = { 17, 68, 4 },
-    .Naming = { STR_RIDE_NAME_GIGA_COASTER, STR_RIDE_DESCRIPTION_GIGA_COASTER },
+    .Naming = { STR_RIDE_NAME_DOUBLE_SPINE_COASTER, STR_RIDE_DESCRIPTION_DOUBLE_SPINE_COASTER },
     .NameConvention = { RideComponentType::train, RideComponentType::track, RideComponentType::station },
     .availableBreakdowns = { Breakdown::safetyCutOut, Breakdown::restraintsStuckClosed, Breakdown::restraintsStuckOpen, Breakdown::vehicleMalfunction, Breakdown::brakesFailure },
     .Heights = { 86, 24, 9, 11, },

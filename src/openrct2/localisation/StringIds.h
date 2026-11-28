@@ -1800,6 +1800,16 @@ enum : StringId
     STR_TRACK_DESIGN_INSTALLED_SUCCESSFULLY = 7082,
     STR_TRACK_DESIGN_ALREADY_INSTALLED = 7083,
 
+    // Intamin double spine coaster (kept well above the game's own numbers so updates don't collide)
+    STR_RIDE_NAME_DOUBLE_SPINE_COASTER = 7900,
+    STR_RIDE_DESCRIPTION_DOUBLE_SPINE_COASTER = 7901,
+    STR_DS_TOP_HAT_UP = 7902,
+    STR_DS_TOP_HAT_DOWN = 7903,
+    STR_DS_ZERO_G_STALL_LEFT = 7904,
+    STR_DS_ZERO_G_STALL_RIGHT = 7905,
+    STR_DS_OUTWARD_BANKED_HILL_LEFT = 7906,
+    STR_DS_OUTWARD_BANKED_HILL_RIGHT = 7907,
+
     // Have to include resource strings (from scenarios and objects) for the time being now that language is partially working
     /* MAX_STR_COUNT = 32768 */ // MAX_STR_COUNT - upper limit for number of strings, not the current count strings
 };

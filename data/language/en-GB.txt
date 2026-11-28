@@ -3879,3 +3879,11 @@ STR_7086    :Host new server
 STR_7087    :Start from scenario…
 STR_7088    :Start from saved game…
 STR_7089    :Publicly advertise server on the OpenRCT2 server list
+STR_7900    :Intamin Double Spine Coaster
+STR_7901    :Launched coaster with two stacked spine tubes under the rails, joined by rungs, in the style of Intamin's newest rides
+STR_7902    :Top hat (up)
+STR_7903    :Top hat (down)
+STR_7904    :Zero-G stall (left)
+STR_7905    :Zero-G stall (right)
+STR_7906    :Outward banked hill (left)
+STR_7907    :Outward banked hill (right)

@@ -53,15 +53,25 @@ def ties(pts, p, T, lat, Nn, idx, brake=False):
         w = np.array([-0.65, -0.3, 0.05, 0.4, 0.65])[None, :, None]
         t = np.array([-0.45, 0.0, 0.45])
         for side in (-1, 1):
+            # front and back edges of each arm
+            for ww in (-0.65, 0.65):
+                f2 = np.linspace(0, 1, 40)[:, None, None]
+                tt2 = np.array([-0.45, -0.15, 0.15, 0.45])[None, :, None]
+                q = pi + Ti * ww + li * (side * GAUGE * f2) + ni * ((UZ + US - 0.5) * (1 - f2) + 0.2 * f2 + tt2)
+                pts.add(q.reshape(-1, 3), Ti * np.sign(ww), C_SEC)
             for tt in t:
                 q = pi + Ti * w + li * (side * GAUGE * f) + ni * ((UZ + US - 0.5) * (1 - f) + 0.2 * f + tt)
                 nrm = unit(li * side * 0.6 + ni * 0.8)
+                # the truss is a solid plate: give it both faces so it shows from any side,
+                # including when the track is rolled or upside down
                 pts.add(q.reshape(-1, 3), nrm, C_SEC)
+                pts.add(q.reshape(-1, 3), -nrm, C_SEC)
         f = np.linspace(-1, 1, 80)[:, None, None]
         w = np.array([-0.6, -0.2, 0.2, 0.6])[None, :, None]
         for tt in (-0.35, 0.0):
             q = pi + Ti * w + li * (f * GAUGE) + ni * tt
             pts.add(q.reshape(-1, 3), ni, C_SEC)
+            pts.add(q.reshape(-1, 3), -ni, C_SEC)
         zz = np.linspace(UZ - US + 0.3, LZ + LS - 0.3, 40)[:, None, None]
         th = np.linspace(0, 2 * math.pi, 24, endpoint=False)[None, :, None]
         nrm = Ti * np.cos(th) + li * np.sin(th)

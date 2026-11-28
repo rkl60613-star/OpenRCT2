@@ -3907,6 +3907,12 @@ namespace OpenRCT2::Ui::Windows
             curve = TrackCurve::rightLarge;
         switch (curve)
         {
+            case TrackCurve::leftLargeL:
+            case TrackCurve::rightLargeL:
+            case TrackCurve::leftLargeXL:
+            case TrackCurve::rightLargeXL:
+                // mapped to the stock large turn above
+                break;
             case TrackCurve::leftSmall:
                 if (!widgetIsDisabled(*w, WIDX_LEFT_CURVE_VERY_SMALL) && w->widgets[WIDX_LEFT_CURVE_VERY_SMALL].isVisible())
                 {
@@ -4126,6 +4132,12 @@ namespace OpenRCT2::Ui::Windows
             curve = TrackCurve::rightLarge;
         switch (curve)
         {
+            case TrackCurve::leftLargeL:
+            case TrackCurve::rightLargeL:
+            case TrackCurve::leftLargeXL:
+            case TrackCurve::rightLargeXL:
+                // mapped to the stock large turn above
+                break;
             case TrackCurve::rightSmall:
                 if (!widgetIsDisabled(*w, WIDX_RIGHT_CURVE_VERY_SMALL) && w->widgets[WIDX_RIGHT_CURVE_VERY_SMALL].isVisible())
                 {

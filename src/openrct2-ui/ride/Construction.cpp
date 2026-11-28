@@ -308,10 +308,22 @@ namespace OpenRCT2
         TrackElemType::rightEighthToDiagXLDown25,
         TrackElemType::leftEighthToOrthogonalXLDown25,
         TrackElemType::rightEighthToOrthogonalXLDown25,
+        TrackElemType::diagUp60ToLeftBankedUp60,
+        TrackElemType::diagUp60ToRightBankedUp60,
+        TrackElemType::diagLeftBankedUp60ToUp60,
+        TrackElemType::diagRightBankedUp60ToUp60,
+        TrackElemType::diagLeftBankedUp60,
+        TrackElemType::diagRightBankedUp60,
+        TrackElemType::diagDown60ToLeftBankedDown60,
+        TrackElemType::diagDown60ToRightBankedDown60,
+        TrackElemType::diagLeftBankedDown60ToDown60,
+        TrackElemType::diagRightBankedDown60ToDown60,
+        TrackElemType::diagLeftBankedDown60,
+        TrackElemType::diagRightBankedDown60,
     };
 
     // Update the magic number with the current number of track elements to silence
-    static_assert(EnumValue(TrackElemType::count) == 435, "Reminder to add new track element to special dropdown list");
+    static_assert(EnumValue(TrackElemType::count) == 447, "Reminder to add new track element to special dropdown list");
 
     /**
      *

@@ -2889,4 +2889,385 @@ namespace OpenRCT2::TrackMetadata
                             kRightEighthToOrthogonalXLDown25Seq6 } },
     };
 
+    static constexpr SequenceDescriptor kDiagUp60ToLeftBankedUp60Seq0 = {
+        .clearance = { 0, 0, 0, 64, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagUp60ToLeftBankedUp60Seq1 = {
+        .clearance = { 0, 32, 0, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagUp60ToLeftBankedUp60Seq2 = {
+        .clearance = { -32, 0, 0, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagUp60ToLeftBankedUp60Seq3 = {
+        .clearance = { -32, 32, 32, 48, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDDiagUp60ToLeftBankedUp60 = TrackElementDescriptor{
+        .description = STR_DS_DIAG_UP60_TO_LEFT_BANKED_UP60,
+        .coordinates = { 4, 4, 0, 64, -32, 32 },
+        .pieceLength = 78,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 262144,
+        .mirrorElement = TrackElemType::diagUp60ToRightBankedUp60,
+        .flags = { TrackElementFlag::up, TrackElementFlag::banked, TrackElementFlag::isSteepUp },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::left, TrackRoll::none, 0 },
+        .sequenceData = { 4,
+                          { kDiagUp60ToLeftBankedUp60Seq0, kDiagUp60ToLeftBankedUp60Seq1, kDiagUp60ToLeftBankedUp60Seq2,
+                            kDiagUp60ToLeftBankedUp60Seq3 } },
+    };
+
+    static constexpr SequenceDescriptor kDiagUp60ToRightBankedUp60Seq0 = {
+        .clearance = { 0, 0, 0, 64, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagUp60ToRightBankedUp60Seq1 = {
+        .clearance = { 0, 32, 0, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagUp60ToRightBankedUp60Seq2 = {
+        .clearance = { -32, 0, 0, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagUp60ToRightBankedUp60Seq3 = {
+        .clearance = { -32, 32, 32, 48, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDDiagUp60ToRightBankedUp60 = TrackElementDescriptor{
+        .description = STR_DS_DIAG_UP60_TO_RIGHT_BANKED_UP60,
+        .coordinates = { 4, 4, 0, 64, -32, 32 },
+        .pieceLength = 78,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 262144,
+        .mirrorElement = TrackElemType::diagUp60ToLeftBankedUp60,
+        .flags = { TrackElementFlag::up, TrackElementFlag::banked, TrackElementFlag::isSteepUp },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::right, TrackRoll::none,
+                        0 },
+        .sequenceData = { 4,
+                          { kDiagUp60ToRightBankedUp60Seq0, kDiagUp60ToRightBankedUp60Seq1, kDiagUp60ToRightBankedUp60Seq2,
+                            kDiagUp60ToRightBankedUp60Seq3 } },
+    };
+
+    static constexpr SequenceDescriptor kDiagLeftBankedUp60ToUp60Seq0 = {
+        .clearance = { 0, 0, 0, 80, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagLeftBankedUp60ToUp60Seq1 = {
+        .clearance = { 0, 32, 0, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagLeftBankedUp60ToUp60Seq2 = {
+        .clearance = { -32, 0, 0, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagLeftBankedUp60ToUp60Seq3 = {
+        .clearance = { -32, 32, 32, 48, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDDiagLeftBankedUp60ToUp60 = TrackElementDescriptor{
+        .description = STR_DS_DIAG_LEFT_BANKED_UP60_TO_UP60,
+        .coordinates = { 4, 4, 0, 64, -32, 32 },
+        .pieceLength = 78,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 262144,
+        .mirrorElement = TrackElemType::diagRightBankedUp60ToUp60,
+        .flags = { TrackElementFlag::up, TrackElementFlag::banked, TrackElementFlag::isSteepUp },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::none, TrackRoll::left, 0 },
+        .sequenceData = { 4,
+                          { kDiagLeftBankedUp60ToUp60Seq0, kDiagLeftBankedUp60ToUp60Seq1, kDiagLeftBankedUp60ToUp60Seq2,
+                            kDiagLeftBankedUp60ToUp60Seq3 } },
+    };
+
+    static constexpr SequenceDescriptor kDiagRightBankedUp60ToUp60Seq0 = {
+        .clearance = { 0, 0, 0, 80, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagRightBankedUp60ToUp60Seq1 = {
+        .clearance = { 0, 32, 0, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagRightBankedUp60ToUp60Seq2 = {
+        .clearance = { -32, 0, 0, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagRightBankedUp60ToUp60Seq3 = {
+        .clearance = { -32, 32, 32, 48, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDDiagRightBankedUp60ToUp60 = TrackElementDescriptor{
+        .description = STR_DS_DIAG_RIGHT_BANKED_UP60_TO_UP60,
+        .coordinates = { 4, 4, 0, 64, -32, 32 },
+        .pieceLength = 78,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 262144,
+        .mirrorElement = TrackElemType::diagLeftBankedUp60ToUp60,
+        .flags = { TrackElementFlag::up, TrackElementFlag::banked, TrackElementFlag::isSteepUp },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::none, TrackRoll::right,
+                        0 },
+        .sequenceData = { 4,
+                          { kDiagRightBankedUp60ToUp60Seq0, kDiagRightBankedUp60ToUp60Seq1, kDiagRightBankedUp60ToUp60Seq2,
+                            kDiagRightBankedUp60ToUp60Seq3 } },
+    };
+
+    static constexpr SequenceDescriptor kDiagLeftBankedUp60Seq0 = {
+        .clearance = { 0, 0, 0, 64, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagLeftBankedUp60Seq1 = {
+        .clearance = { 0, 32, 0, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagLeftBankedUp60Seq2 = {
+        .clearance = { -32, 0, 0, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagLeftBankedUp60Seq3 = {
+        .clearance = { -32, 32, 24, 56, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDDiagLeftBankedUp60 = TrackElementDescriptor{
+        .description = STR_DS_DIAG_LEFT_BANKED_UP60,
+        .coordinates = { 4, 4, 0, 64, -32, 32 },
+        .pieceLength = 78,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 262144,
+        .mirrorElement = TrackElemType::diagRightBankedUp60,
+        .flags = { TrackElementFlag::up, TrackElementFlag::banked, TrackElementFlag::isSteepUp },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::left, TrackRoll::left, 0 },
+        .sequenceData = { 4,
+                          { kDiagLeftBankedUp60Seq0, kDiagLeftBankedUp60Seq1, kDiagLeftBankedUp60Seq2,
+                            kDiagLeftBankedUp60Seq3 } },
+    };
+
+    static constexpr SequenceDescriptor kDiagRightBankedUp60Seq0 = {
+        .clearance = { 0, 0, 0, 64, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagRightBankedUp60Seq1 = {
+        .clearance = { 0, 32, 0, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagRightBankedUp60Seq2 = {
+        .clearance = { -32, 0, 0, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagRightBankedUp60Seq3 = {
+        .clearance = { -32, 32, 24, 56, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDDiagRightBankedUp60 = TrackElementDescriptor{
+        .description = STR_DS_DIAG_RIGHT_BANKED_UP60,
+        .coordinates = { 4, 4, 0, 64, -32, 32 },
+        .pieceLength = 78,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 262144,
+        .mirrorElement = TrackElemType::diagLeftBankedUp60,
+        .flags = { TrackElementFlag::up, TrackElementFlag::banked, TrackElementFlag::isSteepUp },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::up60, TrackPitch::up60, TrackRoll::right, TrackRoll::right,
+                        0 },
+        .sequenceData = { 4,
+                          { kDiagRightBankedUp60Seq0, kDiagRightBankedUp60Seq1, kDiagRightBankedUp60Seq2,
+                            kDiagRightBankedUp60Seq3 } },
+    };
+
+    static constexpr SequenceDescriptor kDiagDown60ToLeftBankedDown60Seq0 = {
+        .clearance = { 0, 0, -32, 48, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagDown60ToLeftBankedDown60Seq1 = {
+        .clearance = { 0, 32, -64, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagDown60ToLeftBankedDown60Seq2 = {
+        .clearance = { -32, 0, -64, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagDown60ToLeftBankedDown60Seq3 = {
+        .clearance = { -32, 32, -64, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDDiagDown60ToLeftBankedDown60 = TrackElementDescriptor{
+        .description = STR_DS_DIAG_DOWN60_TO_LEFT_BANKED_DOWN60,
+        .coordinates = { 4, 4, 0, -64, -32, 32 },
+        .pieceLength = 78,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 262144,
+        .mirrorElement = TrackElemType::diagDown60ToRightBankedDown60,
+        .flags = { TrackElementFlag::down, TrackElementFlag::banked },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::left, TrackRoll::none,
+                        0 },
+        .sequenceData = { 4,
+                          { kDiagDown60ToLeftBankedDown60Seq0, kDiagDown60ToLeftBankedDown60Seq1,
+                            kDiagDown60ToLeftBankedDown60Seq2, kDiagDown60ToLeftBankedDown60Seq3 } },
+    };
+
+    static constexpr SequenceDescriptor kDiagDown60ToRightBankedDown60Seq0 = {
+        .clearance = { 0, 0, -32, 48, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagDown60ToRightBankedDown60Seq1 = {
+        .clearance = { 0, 32, -64, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagDown60ToRightBankedDown60Seq2 = {
+        .clearance = { -32, 0, -64, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagDown60ToRightBankedDown60Seq3 = {
+        .clearance = { -32, 32, -64, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDDiagDown60ToRightBankedDown60 = TrackElementDescriptor{
+        .description = STR_DS_DIAG_DOWN60_TO_RIGHT_BANKED_DOWN60,
+        .coordinates = { 4, 4, 0, -64, -32, 32 },
+        .pieceLength = 78,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 262144,
+        .mirrorElement = TrackElemType::diagDown60ToLeftBankedDown60,
+        .flags = { TrackElementFlag::down, TrackElementFlag::banked },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::right, TrackRoll::none,
+                        0 },
+        .sequenceData = { 4,
+                          { kDiagDown60ToRightBankedDown60Seq0, kDiagDown60ToRightBankedDown60Seq1,
+                            kDiagDown60ToRightBankedDown60Seq2, kDiagDown60ToRightBankedDown60Seq3 } },
+    };
+
+    static constexpr SequenceDescriptor kDiagLeftBankedDown60ToDown60Seq0 = {
+        .clearance = { 0, 0, -32, 48, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagLeftBankedDown60ToDown60Seq1 = {
+        .clearance = { 0, 32, -64, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagLeftBankedDown60ToDown60Seq2 = {
+        .clearance = { -32, 0, -64, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagLeftBankedDown60ToDown60Seq3 = {
+        .clearance = { -32, 32, -64, 64, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDDiagLeftBankedDown60ToDown60 = TrackElementDescriptor{
+        .description = STR_DS_DIAG_LEFT_BANKED_DOWN60_TO_DOWN60,
+        .coordinates = { 4, 4, 0, -64, -32, 32 },
+        .pieceLength = 78,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 262144,
+        .mirrorElement = TrackElemType::diagRightBankedDown60ToDown60,
+        .flags = { TrackElementFlag::down, TrackElementFlag::banked },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::none, TrackRoll::left,
+                        0 },
+        .sequenceData = { 4,
+                          { kDiagLeftBankedDown60ToDown60Seq0, kDiagLeftBankedDown60ToDown60Seq1,
+                            kDiagLeftBankedDown60ToDown60Seq2, kDiagLeftBankedDown60ToDown60Seq3 } },
+    };
+
+    static constexpr SequenceDescriptor kDiagRightBankedDown60ToDown60Seq0 = {
+        .clearance = { 0, 0, -32, 48, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagRightBankedDown60ToDown60Seq1 = {
+        .clearance = { 0, 32, -64, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagRightBankedDown60ToDown60Seq2 = {
+        .clearance = { -32, 0, -64, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagRightBankedDown60ToDown60Seq3 = {
+        .clearance = { -32, 32, -64, 64, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDDiagRightBankedDown60ToDown60 = TrackElementDescriptor{
+        .description = STR_DS_DIAG_RIGHT_BANKED_DOWN60_TO_DOWN60,
+        .coordinates = { 4, 4, 0, -64, -32, 32 },
+        .pieceLength = 78,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 262144,
+        .mirrorElement = TrackElemType::diagLeftBankedDown60ToDown60,
+        .flags = { TrackElementFlag::down, TrackElementFlag::banked },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::none, TrackRoll::right,
+                        0 },
+        .sequenceData = { 4,
+                          { kDiagRightBankedDown60ToDown60Seq0, kDiagRightBankedDown60ToDown60Seq1,
+                            kDiagRightBankedDown60ToDown60Seq2, kDiagRightBankedDown60ToDown60Seq3 } },
+    };
+
+    static constexpr SequenceDescriptor kDiagLeftBankedDown60Seq0 = {
+        .clearance = { 0, 0, -40, 56, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagLeftBankedDown60Seq1 = {
+        .clearance = { 0, 32, -64, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagLeftBankedDown60Seq2 = {
+        .clearance = { -32, 0, -64, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagLeftBankedDown60Seq3 = {
+        .clearance = { -32, 32, -64, 64, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDDiagLeftBankedDown60 = TrackElementDescriptor{
+        .description = STR_DS_DIAG_LEFT_BANKED_DOWN60,
+        .coordinates = { 4, 4, 0, -64, -32, 32 },
+        .pieceLength = 78,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 262144,
+        .mirrorElement = TrackElemType::diagRightBankedDown60,
+        .flags = { TrackElementFlag::down, TrackElementFlag::banked },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::left, TrackRoll::left,
+                        0 },
+        .sequenceData = { 4,
+                          { kDiagLeftBankedDown60Seq0, kDiagLeftBankedDown60Seq1, kDiagLeftBankedDown60Seq2,
+                            kDiagLeftBankedDown60Seq3 } },
+    };
+
+    static constexpr SequenceDescriptor kDiagRightBankedDown60Seq0 = {
+        .clearance = { 0, 0, -40, 56, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagRightBankedDown60Seq1 = {
+        .clearance = { 0, 32, -64, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagRightBankedDown60Seq2 = {
+        .clearance = { -32, 0, -64, 80, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kDiagRightBankedDown60Seq3 = {
+        .clearance = { -32, 32, -64, 64, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDDiagRightBankedDown60 = TrackElementDescriptor{
+        .description = STR_DS_DIAG_RIGHT_BANKED_DOWN60,
+        .coordinates = { 4, 4, 0, -64, -32, 32 },
+        .pieceLength = 78,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 262144,
+        .mirrorElement = TrackElemType::diagLeftBankedDown60,
+        .flags = { TrackElementFlag::down, TrackElementFlag::banked },
+        .definition = { TrackGroup::slopeSteepBanked, TrackPitch::down60, TrackPitch::down60, TrackRoll::right,
+                        TrackRoll::right, 0 },
+        .sequenceData = { 4,
+                          { kDiagRightBankedDown60Seq0, kDiagRightBankedDown60Seq1, kDiagRightBankedDown60Seq2,
+                            kDiagRightBankedDown60Seq3 } },
+    };
+
 } // namespace OpenRCT2::TrackMetadata

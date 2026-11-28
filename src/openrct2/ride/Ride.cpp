@@ -4734,7 +4734,8 @@ namespace OpenRCT2
             { SpriteGroupType::slopes25, SpritePrecision::sprites4, SpriteGroupType::slopes12Banked22,
               SpritePrecision::sprites4, SpriteGroupType::slopes25Banked22, SpritePrecision::sprites4,
               SpriteGroupType::slopes25Banked45, SpritePrecision::sprites4, SpriteGroupType::inlineTwists,
-              SpritePrecision::sprites4, SpriteGroupType::slopeInverted, SpritePrecision::sprites4 }, // TrackGroup::zeroGStall
+              SpritePrecision::sprites4, SpriteGroupType::slopeInverted,
+              SpritePrecision::sprites4 }, // TrackGroup::invertedStraight
             { SpriteGroupType::slopes25, SpritePrecision::sprites4, SpriteGroupType::slopes12Banked22,
               SpritePrecision::sprites4, SpriteGroupType::slopes25Banked22, SpritePrecision::sprites4,
               SpriteGroupType::slopes25Banked45, SpritePrecision::sprites4, SpriteGroupType::inlineTwists,

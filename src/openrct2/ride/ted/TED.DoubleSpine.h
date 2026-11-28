@@ -57,92 +57,22 @@ namespace OpenRCT2::TrackMetadata
         .sequenceData = { 2, { kFlatToDown90TopHatSeq0, kFlatToDown90TopHatSeq1 } },
     };
 
-    static constexpr SequenceDescriptor kLeftZeroGStallSeq0 = {
-        .clearance = { 0, 0, 0, 40, { 0b1111, 0 }, {} },
+    static constexpr SequenceDescriptor kInvertedStraightSeq0 = {
+        .clearance = { 0, 0, -32, 32, { 0b1111, 0 }, {} },
         .flags = { SequenceFlag::hasHeightMarker },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
-    static constexpr SequenceDescriptor kLeftZeroGStallSeq1 = {
-        .clearance = { -32, 0, 8, 40, { 0b1111, 0 }, {} },
-        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
-    };
-    static constexpr SequenceDescriptor kLeftZeroGStallSeq2 = {
-        .clearance = { -64, 0, 16, 40, { 0b1111, 0 }, {} },
-        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
-    };
-    static constexpr SequenceDescriptor kLeftZeroGStallSeq3 = {
-        .clearance = { -96, 0, 16, 32, { 0b1111, 0 }, {} },
-        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
-    };
-    static constexpr SequenceDescriptor kLeftZeroGStallSeq4 = {
-        .clearance = { -128, 0, 16, 32, { 0b1111, 0 }, {} },
-        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
-    };
-    static constexpr SequenceDescriptor kLeftZeroGStallSeq5 = {
-        .clearance = { -160, 0, 8, 40, { 0b1111, 0 }, {} },
-        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
-    };
-    static constexpr SequenceDescriptor kLeftZeroGStallSeq6 = {
-        .clearance = { -192, 0, 0, 40, { 0b1111, 0 }, {} },
-        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
-    };
-    constexpr auto kTEDLeftZeroGStall = TrackElementDescriptor{
-        .description = STR_DS_LEFT_ZERO_G_STALL,
-        .coordinates = { 0, 0, 0, 0, -192, 0 },
-        .pieceLength = 255,
+    constexpr auto kTEDInvertedStraight = TrackElementDescriptor{
+        .description = STR_DS_INVERTED_STRAIGHT,
+        .coordinates = { 0, 0, 0, 0, 0, 0 },
+        .pieceLength = 32,
         .curveChain = { TrackCurve::none, TrackCurve::none },
-        .priceModifier = 458752,
-        .mirrorElement = TrackElemType::rightZeroGStall,
-        .flags = { TrackElementFlag::up, TrackElementFlag::down, TrackElementFlag::normalToInversion,
-                   TrackElementFlag::inversionToNormal },
-        .definition = { TrackGroup::zeroGStall, TrackPitch::down25, TrackPitch::up25, TrackRoll::none, TrackRoll::none, 0 },
-        .sequenceData = { 7,
-                          { kLeftZeroGStallSeq0, kLeftZeroGStallSeq1, kLeftZeroGStallSeq2, kLeftZeroGStallSeq3,
-                            kLeftZeroGStallSeq4, kLeftZeroGStallSeq5, kLeftZeroGStallSeq6 } },
-    };
-
-    static constexpr SequenceDescriptor kRightZeroGStallSeq0 = {
-        .clearance = { 0, 0, 0, 40, { 0b1111, 0 }, {} },
-        .flags = { SequenceFlag::hasHeightMarker },
-        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
-    };
-    static constexpr SequenceDescriptor kRightZeroGStallSeq1 = {
-        .clearance = { -32, 0, 8, 40, { 0b1111, 0 }, {} },
-        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
-    };
-    static constexpr SequenceDescriptor kRightZeroGStallSeq2 = {
-        .clearance = { -64, 0, 16, 40, { 0b1111, 0 }, {} },
-        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
-    };
-    static constexpr SequenceDescriptor kRightZeroGStallSeq3 = {
-        .clearance = { -96, 0, 16, 32, { 0b1111, 0 }, {} },
-        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
-    };
-    static constexpr SequenceDescriptor kRightZeroGStallSeq4 = {
-        .clearance = { -128, 0, 16, 32, { 0b1111, 0 }, {} },
-        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
-    };
-    static constexpr SequenceDescriptor kRightZeroGStallSeq5 = {
-        .clearance = { -160, 0, 8, 40, { 0b1111, 0 }, {} },
-        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
-    };
-    static constexpr SequenceDescriptor kRightZeroGStallSeq6 = {
-        .clearance = { -192, 0, 0, 40, { 0b1111, 0 }, {} },
-        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
-    };
-    constexpr auto kTEDRightZeroGStall = TrackElementDescriptor{
-        .description = STR_DS_RIGHT_ZERO_G_STALL,
-        .coordinates = { 0, 0, 0, 0, -192, 0 },
-        .pieceLength = 255,
-        .curveChain = { TrackCurve::none, TrackCurve::none },
-        .priceModifier = 458752,
-        .mirrorElement = TrackElemType::leftZeroGStall,
-        .flags = { TrackElementFlag::up, TrackElementFlag::down, TrackElementFlag::normalToInversion,
-                   TrackElementFlag::inversionToNormal },
-        .definition = { TrackGroup::zeroGStall, TrackPitch::down25, TrackPitch::up25, TrackRoll::none, TrackRoll::none, 0 },
-        .sequenceData = { 7,
-                          { kRightZeroGStallSeq0, kRightZeroGStallSeq1, kRightZeroGStallSeq2, kRightZeroGStallSeq3,
-                            kRightZeroGStallSeq4, kRightZeroGStallSeq5, kRightZeroGStallSeq6 } },
+        .priceModifier = 65536,
+        .mirrorElement = TrackElemType::invertedStraight,
+        .flags = { TrackElementFlag::banked },
+        .definition = { TrackGroup::invertedStraight, TrackPitch::none, TrackPitch::none, TrackRoll::upsideDown,
+                        TrackRoll::upsideDown, 0 },
+        .sequenceData = { 1, { kInvertedStraightSeq0 } },
     };
 
     static constexpr SequenceDescriptor kLeftOutwardBankedHillSeq0 = {

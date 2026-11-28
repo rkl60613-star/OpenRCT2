@@ -225,8 +225,7 @@ namespace OpenRCT2
         // Double spine
         TrackElemType::up90ToFlatTopHat,
         TrackElemType::flatToDown90TopHat,
-        TrackElemType::leftZeroGStall,
-        TrackElemType::rightZeroGStall,
+        TrackElemType::invertedStraight,
         TrackElemType::leftOutwardBankedHill,
         TrackElemType::rightOutwardBankedHill,
         TrackElemType::xlDown90ToFlat,
@@ -254,7 +253,7 @@ namespace OpenRCT2
     };
 
     // Update the magic number with the current number of track elements to silence
-    static_assert(EnumValue(TrackElemType::count) == 378, "Reminder to add new track element to special dropdown list");
+    static_assert(EnumValue(TrackElemType::count) == 377, "Reminder to add new track element to special dropdown list");
 
     /**
      *

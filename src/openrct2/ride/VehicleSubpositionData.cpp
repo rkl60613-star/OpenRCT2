@@ -39689,8 +39689,7 @@ static constexpr const VehicleInfoList *TrackVehicleInfoListDefault[] = {
     // Double spine pieces
     &TrackVehicleInfoDSUp90ToFlatTopHat0, &TrackVehicleInfoDSUp90ToFlatTopHat1, &TrackVehicleInfoDSUp90ToFlatTopHat2, &TrackVehicleInfoDSUp90ToFlatTopHat3,
     &TrackVehicleInfoDSFlatToDown90TopHat0, &TrackVehicleInfoDSFlatToDown90TopHat1, &TrackVehicleInfoDSFlatToDown90TopHat2, &TrackVehicleInfoDSFlatToDown90TopHat3,
-    &TrackVehicleInfoDSLeftZeroGStall0, &TrackVehicleInfoDSLeftZeroGStall1, &TrackVehicleInfoDSLeftZeroGStall2, &TrackVehicleInfoDSLeftZeroGStall3,
-    &TrackVehicleInfoDSRightZeroGStall0, &TrackVehicleInfoDSRightZeroGStall1, &TrackVehicleInfoDSRightZeroGStall2, &TrackVehicleInfoDSRightZeroGStall3,
+    &TrackVehicleInfoDSInvertedStraight0, &TrackVehicleInfoDSInvertedStraight1, &TrackVehicleInfoDSInvertedStraight2, &TrackVehicleInfoDSInvertedStraight3,
     &TrackVehicleInfoDSLeftOutwardBankedHill0, &TrackVehicleInfoDSLeftOutwardBankedHill1, &TrackVehicleInfoDSLeftOutwardBankedHill2, &TrackVehicleInfoDSLeftOutwardBankedHill3,
     &TrackVehicleInfoDSRightOutwardBankedHill0, &TrackVehicleInfoDSRightOutwardBankedHill1, &TrackVehicleInfoDSRightOutwardBankedHill2, &TrackVehicleInfoDSRightOutwardBankedHill3,
     &TrackVehicleInfoDSXlDown90ToFlat0, &TrackVehicleInfoDSXlDown90ToFlat1, &TrackVehicleInfoDSXlDown90ToFlat2, &TrackVehicleInfoDSXlDown90ToFlat3,

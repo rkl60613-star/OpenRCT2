@@ -118,7 +118,7 @@ namespace OpenRCT2
 
         // Double spine
         topHat,
-        zeroGStall,
+        invertedStraight,
         outwardBankedHill,
         slopeVerticalLarge,
         slopeSteepBanked,

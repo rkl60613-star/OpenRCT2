@@ -7284,8 +7284,7 @@ namespace OpenRCT2::TrackMetadata
         // Double spine pieces
         kTEDUp90ToFlatTopHat,
         kTEDFlatToDown90TopHat,
-        kTEDLeftZeroGStall,
-        kTEDRightZeroGStall,
+        kTEDInvertedStraight,
         kTEDLeftOutwardBankedHill,
         kTEDRightOutwardBankedHill,
         kTEDXlDown90ToFlat,

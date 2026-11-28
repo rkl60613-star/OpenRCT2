@@ -84,14 +84,46 @@ def path_inverting(sub, name, extend=0.5):
         wn = unit(wn); nt = N[i]
         ang = math.atan2(np.dot(np.cross(nt, wn), t), np.dot(nt, wn))
         # unwrap toward the previous known twist
-        # the game can show the same pose as 'upright facing back' or 'inverted facing forward',
-        # so readings are only trusted up to a half turn: take the one closest to the last
-        while ang - prev > math.pi / 2: ang -= math.pi
-        while ang - prev < -math.pi / 2: ang += math.pi
+        gap = s[i] - (anc_s[-1] if anc_s else 0.0)
+        if gap < 6.0:
+            # close readings: the game can show the same pose as 'upright facing back' or
+            # 'inverted facing forward', so trust them only up to a half turn
+            while ang - prev > math.pi / 2: ang -= math.pi
+            while ang - prev < -math.pi / 2: ang += math.pi
+        else:
+            # a long stretch with no readings (corkscrews): the track really turns over,
+            # so keep the full angle; a dead-even half turn rolls the way the piece turns
+            while ang - prev > math.pi: ang -= 2 * math.pi
+            while ang - prev < -math.pi: ang += 2 * math.pi
+            if abs(abs(ang - prev) - math.pi) < 0.6:
+                ang = prev + (-math.pi if name.lower().startswith('left') else math.pi) * (1 if 'Up' in name else -1)
         anc_s.append(s[i]); anc_a.append(ang); prev = ang
-    # the game's roll comes in 22.5 degree steps; smooth it along the track before interpolating
-    anc_a = G.gauss_smooth(anc_a, 5.0)
-    tw = np.interp(s, anc_s, anc_a)
+    # the game holds each 22.5 degree roll step for a long stretch; ramp evenly between the
+    # middles of those steps instead of jumping at their edges
+    runs = []
+    for x, a in zip(anc_s, anc_a):
+        if runs and abs(a - runs[-1][2]) < math.radians(2):
+            runs[-1][1] = x; runs[-1][3].append(a)
+        else:
+            runs.append([x, x, a, [a]])
+    ks = [anc_s[0]]; ka = [anc_a[0]]
+    for r0, r1, a, al in runs:
+        mid = 0.5 * (r0 + r1)
+        if mid > ks[-1] + 1e-6:
+            ks.append(mid); ka.append(float(np.mean(al)))
+    if anc_s[-1] > ks[-1] + 1e-6:
+        ks.append(anc_s[-1]); ka.append(anc_a[-1])
+    else:
+        ka[-1] = anc_a[-1]
+    tw = np.interp(s, ks, ka)
+    # the game's roll comes in 22.5 degree steps: smooth along the track's length (about 4 units),
+    # reflecting at the ends so the end values and the pieces either side still line up
+    step = s[1] - s[0] if len(s) > 1 else 1.0
+    sig = max(1, int(4.0 / step)); r = 3 * sig
+    k = np.exp(-0.5 * (np.arange(-r, r + 1) / sig) ** 2); k /= k.sum()
+    pad_l = 2 * tw[0] - tw[1:r + 1][::-1] if len(tw) > r else np.full(r, tw[0])
+    pad_r = 2 * tw[-1] - tw[-r - 1:-1][::-1] if len(tw) > r else np.full(r, tw[-1])
+    tw = np.convolve(np.concatenate([pad_l, tw, pad_r]), k, mode='same')[r:r + len(s)]
     out = []
     for i in range(m):
         t = Td[i]; nt = N[i]

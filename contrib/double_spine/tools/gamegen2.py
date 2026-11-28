@@ -5,7 +5,7 @@ import gamegen as G
 import numpy as np
 import npgeom as NG
 import invpath
-INV_GROUPS={'verticalLoop','halfLoop','halfLoopMedium','halfLoopLarge','corkscrew','corkscrewLarge','barrelRoll','heartlineRoll','zeroGRoll','zeroGRollLarge','diveLoop'}
+INV_GROUPS={'verticalLoop','halfLoop','halfLoopMedium','halfLoopLarge','corkscrew','corkscrewLarge','barrelRoll','heartlineRoll','zeroGRoll','zeroGRollLarge','diveLoop','quarterLoop'}
 from PIL import Image
 from dsr import pal
 

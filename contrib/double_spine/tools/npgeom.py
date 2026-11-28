@@ -4,6 +4,9 @@ import numpy as np
 from dsr import pal, PRIMARY, SECONDARY, GREY, L, VIEW, GAUGE, RR, US, UZ, LS, LZ, SS
 
 C_PRI, C_SEC, C_GRY, C_DRK = 0, 1, 2, 3
+# running rails: thicker round tubes (radius 1.5), sitting on the ties
+RAIL_R = 1.5
+RAIL_Z = 1.9
 RAMPS = {C_PRI: PRIMARY, C_SEC: SECONDARY, C_GRY: GREY, C_DRK: GREY[:7]}
 Lv = np.array(L)
 
@@ -29,7 +32,7 @@ def frames(path):
 def tubes(pts, p, lat, Nn, step_idx):
     sel = slice(None, None, step_idx)
     p = p[sel]; lat = lat[sel]; Nn = Nn[sel]
-    for off, zc, r, c, n in ((-GAUGE, 1.5, RR, C_PRI, 40), (GAUGE, 1.5, RR, C_PRI, 40), (0, UZ, US, C_SEC, 72), (0, LZ, LS, C_SEC, 72)):
+    for off, zc, r, c, n in ((-GAUGE, RAIL_Z, RAIL_R, C_PRI, 56), (GAUGE, RAIL_Z, RAIL_R, C_PRI, 56), (0, UZ, US, C_SEC, 72), (0, LZ, LS, C_SEC, 72)):
         th = np.linspace(0, 2 * math.pi, n, endpoint=False)
         cs = np.cos(th)[None, :, None]; sn = np.sin(th)[None, :, None]
         nrm = lat[:, None, :] * cs + Nn[:, None, :] * sn

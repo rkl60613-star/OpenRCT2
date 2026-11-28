@@ -11,6 +11,7 @@
 
 #include "../../Diagnostic.h"
 #include "../../management/Finance.h"
+#include "../../ride/Ride.h"
 #include "../../ride/RideConstruction.h"
 #include "../../ride/Track.h"
 #include "../../world/Map.h"
@@ -74,7 +75,9 @@ namespace OpenRCT2::GameActions
             return Result(Status::invalidParameters, STR_ERR_INVALID_PARAMETER, STR_ERR_TILE_ELEMENT_NOT_FOUND);
         }
 
-        if (_brakeSpeed > kMaximumTrackSpeed)
+        const auto* speedRide = GetRide(tileElement->asTrack()->getRideIndex());
+        const auto maxSpeed = speedRide != nullptr ? GetMaximumTrackSpeed(speedRide->type) : kMaximumTrackSpeed;
+        if (_brakeSpeed > maxSpeed)
         {
             LOG_WARNING("Invalid speed for track, speed = %d", _brakeSpeed);
             return Result(Status::invalidParameters, STR_SPEED_TOO_HIGH, kStringIdNone);

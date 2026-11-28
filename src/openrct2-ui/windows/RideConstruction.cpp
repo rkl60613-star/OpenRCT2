@@ -1475,6 +1475,8 @@ namespace OpenRCT2::Ui::Windows
                 {
                     RideConstructionInvalidateCurrentTrack();
                     auto trackSpeedMaximum = kMaximumTrackSpeed;
+                    if (auto* speedRide = GetRide(_currentRideIndex); speedRide != nullptr)
+                        trackSpeedMaximum = GetMaximumTrackSpeed(speedRide->type);
                     auto trackSpeedIncrement = kDefaultSpeedIncrement;
                     uint8_t brakesSpeed = std::min<int16_t>(trackSpeedMaximum, _currentBrakeSpeed + trackSpeedIncrement);
                     if (brakesSpeed != _currentBrakeSpeed)

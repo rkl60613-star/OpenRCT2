@@ -486,3 +486,8 @@ bool TrackGetIsSheltered(const CoordsXYZ& input)
 
     return false;
 }
+
+uint8_t GetMaximumTrackSpeed(ride_type_t rideType)
+{
+    return rideType == RIDE_TYPE_DOUBLE_SPINE_COASTER ? kMaximumTrackSpeedDoubleSpine : kMaximumTrackSpeed;
+}

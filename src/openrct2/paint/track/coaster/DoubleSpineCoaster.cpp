@@ -97,7 +97,8 @@ namespace OpenRCT2::DoubleSpineRC
 
         int32_t z = ground;
         const int32_t span = top - ground;
-        if (span >= kDSAFrameMin)
+        // bit 4 of supOrient: the piece's own track is in the way of the A-frame legs, so stay a single column
+        if (span >= kDSAFrameMin && !(entry.supOrient & 0x10))
         {
             const int32_t index = std::min<int32_t>((span - kDSAFrameMin) / kDSAFrameStep, kDSAFrameCount - 1);
             const int32_t aframeHeight = kDSAFrameMin + index * kDSAFrameStep;

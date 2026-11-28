@@ -116,7 +116,7 @@ namespace OpenRCT2::GameActions
                 Status::invalidParameters, STR_RIDE_CONSTRUCTION_CANT_CONSTRUCT_THIS_HERE, STR_ERR_VALUE_OUT_OF_RANGE);
         }
 
-        if (_brakeSpeed > kMaximumTrackSpeed)
+        if (_brakeSpeed > GetMaximumTrackSpeed(_rideType))
         {
             LOG_WARNING("Invalid speed for track placement, speed = %d", _brakeSpeed);
             return Result(Status::invalidParameters, STR_RIDE_CONSTRUCTION_CANT_CONSTRUCT_THIS_HERE, STR_SPEED_TOO_HIGH);

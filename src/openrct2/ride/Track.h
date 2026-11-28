@@ -22,10 +22,14 @@ constexpr int32_t kBlockBrakeSpeedOffset = kBlockBrakeBaseSpeed - (kRCT2DefaultB
 constexpr auto kTrackDirectionDiagonalMask = 0b0100;
 
 constexpr uint8_t kMaximumTrackSpeed = 30;
+// The double spine coaster's launches go faster than the game's usual brake and booster limit
+constexpr uint8_t kMaximumTrackSpeedDoubleSpine = 60;
 
 constexpr int8_t kMaxStationPlatformLength = 32;
 constexpr uint16_t kMaximumTrackHeight = 254 * kCoordsZStep;
 constexpr uint8_t kDefaultSeatRotation = 4;
+
+uint8_t GetMaximumTrackSpeed(ride_type_t rideType);
 
 namespace OpenRCT2
 {

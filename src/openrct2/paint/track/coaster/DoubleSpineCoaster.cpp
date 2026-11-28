@@ -12,11 +12,14 @@
 // (see DoubleSpineCoasterData.h), so this file only has to place sprites, supports, tunnels and segments.
 
 #include "../../../SpriteIds.h"
+#include "../../../interface/ViewportFlags.h"
 #include "../../../ride/Ride.h"
 #include "../../../ride/TrackData.h"
 #include "../../../ride/TrackPaint.h"
 #include "../../../ride/ted/TrackElementDescriptor.h"
+#include "../../../world/tile_element/Slope.h"
 #include "../../../world/tile_element/TrackElement.h"
+#include "../../Paint.SessionFlags.h"
 #include "../../Paint.h"
 #include "../../support/MetalSupports.h"
 #include "../../tile_element/Paint.TileElement.h"
@@ -28,13 +31,11 @@
 
 using namespace OpenRCT2;
 using namespace OpenRCT2::TrackMetadata;
+using namespace OpenRCT2::Drawing;
 
 namespace OpenRCT2::DoubleSpineRC
 {
     static constexpr TunnelGroup kTunnelGroup = TunnelGroup::square;
-
-    // The lower spine hangs this far below the rails, so supports stop here instead of poking through the track.
-    static constexpr int32_t kSpineDrop = 12;
 
     enum : uint8_t
     {
@@ -60,41 +61,70 @@ namespace OpenRCT2::DoubleSpineRC
         return &kDSEntries[start + (direction & 3) * numSequences + trackSequence];
     }
 
-    static void PaintSupports(
-        PaintSession& session, uint8_t direction, int32_t height, const TrackElementDescriptor& ted,
-        const SequenceDescriptor& sequence, const DSEntry& entry, SupportType supportType)
+    // Custom supports: a round column on a concrete footer under the track, turning into a light A-frame
+    // on tall sections, topped by a Y-fork head that follows the track's bank. Upside-down track gets a
+    // C-shaped arm on a post beside it instead. The head and arm sprites come per piece from the data table;
+    // the columns, footers and A-frames are a shared kit stacked to whatever height is needed.
+    static void PaintSupports(PaintSession& session, int32_t height, const DSEntry& entry)
     {
+        if (entry.supKind == 0 || entry.supHead < 0)
+            return;
         if (!TrackPaintUtilShouldPaintSupports(session.MapPosition))
             return;
+        if (!(session.Flags & PaintSessionFlags::PassedSurface))
+            return;
 
-        // Use the game's own support placement where this piece has it, otherwise a centre support
-        // under any tile the track crosses near its middle.
-        bool tedHasSupports = false;
-        for (uint8_t i = 0; i < ted.sequenceData.numSequences; i++)
+        ImageId imageTemplate = session.SupportColours;
+        if (session.ViewFlags.has(ViewportFlag::hideSupports))
         {
-            if (ted.sequenceData.sequences[i].metalSupports.place != MetalSupportPlace::none)
-            {
-                tedHasSupports = true;
-                break;
-            }
-        }
-
-        if (tedHasSupports)
-        {
-            if (sequence.metalSupports.place == MetalSupportPlace::none)
+            if (session.ViewFlags.has(ViewportFlag::invisibleSupports))
                 return;
-            const Direction supportRotation = (direction + sequence.extraSupportRotation) & 3;
-            const int32_t extra = std::max<int32_t>(0, entry.supportZ - sequence.metalSupports.height);
-            MetalASupportsPaintSetupRotated(
-                session, supportType.metal, sequence.metalSupports.place, supportRotation, extra,
-                height + sequence.metalSupports.height - kSpineDrop, session.SupportColours);
+            imageTemplate = ImageId(0).WithTransparency(FilterPaletteID::paletteDarken1);
         }
-        else if (entry.supportNear)
+
+        auto& centre = session.SupportSegments[EnumValue(MetalSupportPlace::centre)];
+        const int32_t ground = centre.height;
+        const int32_t top = height + entry.supZ;
+        const int32_t x = entry.supX;
+        const int32_t y = entry.supY;
+        if (ground >= top)
+            return;
+
+        // Head: drawn from the tile corner like the track itself
+        PaintAddImageAsParent(
+            session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + entry.supHead), { 0, 0, height },
+            { { x - 2, y - 2, top }, { 4, 4, std::max<int32_t>(1, entry.supHeadZ) } });
+
+        int32_t z = ground;
+        const int32_t span = top - ground;
+        if (span >= kDSAFrameMin)
         {
-            MetalASupportsPaintSetup(
-                session, supportType.metal, MetalSupportPlace::centre, std::max<int32_t>(0, entry.supportZ),
-                height - kSpineDrop, session.SupportColours);
+            const int32_t index = std::min<int32_t>((span - kDSAFrameMin) / kDSAFrameStep, kDSAFrameCount - 1);
+            const int32_t aframeHeight = kDSAFrameMin + index * kDSAFrameStep;
+            PaintAddImageAsParent(
+                session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + kDSAFrame[entry.supOrient & 3][index]),
+                { x, y, z }, { { x - 1, y - 1, z }, { 2, 2, aframeHeight - 1 } });
+            z += aframeHeight;
         }
+        else if (span > kDSFooterTop + 2)
+        {
+            PaintAddImageAsParent(
+                session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + kDSFooter), { x, y, z },
+                { { x - 1, y - 1, z }, { 2, 2, kDSFooterTop - 1 } });
+            z += kDSFooterTop;
+        }
+
+        while (z < top)
+        {
+            const int32_t length = std::min<int32_t>(16, top - z);
+            PaintAddImageAsParent(
+                session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + kDSColumn[length - 1]), { x, y, z },
+                { { x - 1, y - 1, z }, { 2, 2, std::max<int32_t>(1, length - 1) } });
+            z += length;
+        }
+
+        centre.height = 0xFFFF;
+        centre.slope = kTileSlopeAboveTrackOrScenery;
     }
 
     static void PaintPiece(
@@ -147,7 +177,7 @@ namespace OpenRCT2::DoubleSpineRC
         }
 
         if (entry != nullptr)
-            PaintSupports(session, direction, height, ted, sequence, *entry, supportType);
+            PaintSupports(session, height, *entry);
 
         for (const auto& tunnel : sequence.tunnels)
         {

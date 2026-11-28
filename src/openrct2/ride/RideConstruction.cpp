@@ -67,7 +67,7 @@ namespace OpenRCT2
     };
 
     // clang-format off
-    static constexpr TrackDescriptor kNextSelectedPiece[186] = {
+    static constexpr TrackDescriptor kNextSelectedPiece[206] = {
         {   true,   TrackPitch::down60,     TrackRoll::none,    TrackCurve::none,             TrackPitch::down60,   TrackRoll::none,    TrackElemType::diagDown60                              },
         {   true,   TrackPitch::down60,     TrackRoll::none,    TrackCurve::none,             TrackPitch::down25,   TrackRoll::none,    TrackElemType::diagDown60ToDown25                      },
         {   true,   TrackPitch::down60,     TrackRoll::none,    TrackCurve::none,             TrackPitch::none,     TrackRoll::none,    TrackElemType::diagDown60ToFlat                        },
@@ -254,6 +254,27 @@ namespace OpenRCT2
         {   true,   TrackPitch::up25,       TrackRoll::right,   TrackCurve::rightLarge,       TrackPitch::up25,     TrackRoll::right,   TrackElemType::rightEighthBankToOrthogonalUp25         },
         {   true,   TrackPitch::down25,     TrackRoll::left,    TrackCurve::leftLarge,        TrackPitch::down25,   TrackRoll::left,    TrackElemType::leftEighthBankToOrthogonalDown25        },
         {   true,   TrackPitch::down25,     TrackRoll::right,   TrackCurve::rightLarge,       TrackPitch::down25,   TrackRoll::right,   TrackElemType::rightEighthBankToOrthogonalDown25       },
+        // double spine: steep banked track, chosen with the roll buttons while steep
+        { false, TrackPitch::up60, TrackRoll::none, TrackCurve::none, TrackPitch::up60, TrackRoll::left, TrackElemType::up60ToLeftBankedUp60 },
+        { false, TrackPitch::up60, TrackRoll::left, TrackCurve::none, TrackPitch::up60, TrackRoll::none, TrackElemType::leftBankedUp60ToUp60 },
+        { false, TrackPitch::up60, TrackRoll::left, TrackCurve::none, TrackPitch::up60, TrackRoll::left, TrackElemType::leftBankedUp60 },
+        { false, TrackPitch::up60, TrackRoll::left, TrackCurve::leftVerySmall, TrackPitch::up60, TrackRoll::left, TrackElemType::leftBankedQuarterTurn1TileUp60 },
+        { false, TrackPitch::up60, TrackRoll::left, TrackCurve::leftSmall, TrackPitch::up60, TrackRoll::left, TrackElemType::leftBankedQuarterTurn3TileUp60 },
+        { false, TrackPitch::up60, TrackRoll::none, TrackCurve::none, TrackPitch::up60, TrackRoll::right, TrackElemType::up60ToRightBankedUp60 },
+        { false, TrackPitch::up60, TrackRoll::right, TrackCurve::none, TrackPitch::up60, TrackRoll::none, TrackElemType::rightBankedUp60ToUp60 },
+        { false, TrackPitch::up60, TrackRoll::right, TrackCurve::none, TrackPitch::up60, TrackRoll::right, TrackElemType::rightBankedUp60 },
+        { false, TrackPitch::up60, TrackRoll::right, TrackCurve::rightVerySmall, TrackPitch::up60, TrackRoll::right, TrackElemType::rightBankedQuarterTurn1TileUp60 },
+        { false, TrackPitch::up60, TrackRoll::right, TrackCurve::rightSmall, TrackPitch::up60, TrackRoll::right, TrackElemType::rightBankedQuarterTurn3TileUp60 },
+        { false, TrackPitch::down60, TrackRoll::none, TrackCurve::none, TrackPitch::down60, TrackRoll::left, TrackElemType::down60ToLeftBankedDown60 },
+        { false, TrackPitch::down60, TrackRoll::left, TrackCurve::none, TrackPitch::down60, TrackRoll::none, TrackElemType::leftBankedDown60ToDown60 },
+        { false, TrackPitch::down60, TrackRoll::left, TrackCurve::none, TrackPitch::down60, TrackRoll::left, TrackElemType::leftBankedDown60 },
+        { false, TrackPitch::down60, TrackRoll::left, TrackCurve::leftVerySmall, TrackPitch::down60, TrackRoll::left, TrackElemType::leftBankedQuarterTurn1TileDown60 },
+        { false, TrackPitch::down60, TrackRoll::left, TrackCurve::leftSmall, TrackPitch::down60, TrackRoll::left, TrackElemType::leftBankedQuarterTurn3TileDown60 },
+        { false, TrackPitch::down60, TrackRoll::none, TrackCurve::none, TrackPitch::down60, TrackRoll::right, TrackElemType::down60ToRightBankedDown60 },
+        { false, TrackPitch::down60, TrackRoll::right, TrackCurve::none, TrackPitch::down60, TrackRoll::none, TrackElemType::rightBankedDown60ToDown60 },
+        { false, TrackPitch::down60, TrackRoll::right, TrackCurve::none, TrackPitch::down60, TrackRoll::right, TrackElemType::rightBankedDown60 },
+        { false, TrackPitch::down60, TrackRoll::right, TrackCurve::rightVerySmall, TrackPitch::down60, TrackRoll::right, TrackElemType::rightBankedQuarterTurn1TileDown60 },
+        { false, TrackPitch::down60, TrackRoll::right, TrackCurve::rightSmall, TrackPitch::down60, TrackRoll::right, TrackElemType::rightBankedQuarterTurn3TileDown60 },
     };
     // clang-format on
 

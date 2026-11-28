@@ -249,7 +249,10 @@ namespace OpenRCT2::DoubleSpineRC
             const auto imageId = session.TrackColours.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + entry->sprite);
             PaintAddImageAsParent(
                 session, imageId, { 0, 0, height },
-                { { entry->bbX, entry->bbY, height + entry->bbZ }, { entry->bbLenX, entry->bbLenY, entry->bbLenZ } });
+                // a thin slab at the bottom of the track, like the game's own coasters, so the trains riding on it
+                // sort in front of it instead of being cut through by the track sprites
+                { { entry->bbX, entry->bbY, height + entry->bbZ },
+                  { entry->bbLenX, entry->bbLenY, std::min<int32_t>(entry->bbLenZ, 4) } });
         }
 
         const bool isStation = type == TrackElemType::endStation || type == TrackElemType::beginStation

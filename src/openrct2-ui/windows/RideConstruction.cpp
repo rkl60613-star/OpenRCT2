@@ -711,7 +711,10 @@ namespace OpenRCT2::Ui::Windows
                         }
                         else
                         {
-                            if (_currentTrackPitchEnd != TrackPitch::up25 && _currentTrackPitchEnd != TrackPitch::down25)
+                            const bool steepBanked = IsTrackEnabled(TrackGroup::slopeSteepBanked)
+                                && (_currentTrackPitchEnd == TrackPitch::up60 || _currentTrackPitchEnd == TrackPitch::down60);
+                            if (_currentTrackPitchEnd != TrackPitch::up25 && _currentTrackPitchEnd != TrackPitch::down25
+                                && !steepBanked)
                             {
                                 newDisabledWidgets |= (1uLL << WIDX_BANK_LEFT) | (1uLL << WIDX_BANK_RIGHT);
                             }
@@ -725,8 +728,16 @@ namespace OpenRCT2::Ui::Windows
             }
             if (_currentTrackRollEnd != TrackRoll::none || _previousTrackRollEnd != TrackRoll::none)
             {
-                newDisabledWidgets |= (1uLL << WIDX_SLOPE_DOWN_STEEP) | (1uLL << WIDX_SLOPE_UP_STEEP)
-                    | (1uLL << WIDX_CHAIN_LIFT) | (1uLL << WIDX_LEFT_CURVE_VERY_SMALL) | (1uLL << WIDX_RIGHT_CURVE_VERY_SMALL);
+                // steep banked track (double spine) keeps the steep slope and the small steep turns available
+                const bool steepBanked = IsTrackEnabled(TrackGroup::slopeSteepBanked)
+                    && (_previousTrackPitchEnd == TrackPitch::up60 || _previousTrackPitchEnd == TrackPitch::down60)
+                    && _currentTrackPitchEnd == _previousTrackPitchEnd;
+                if (steepBanked)
+                    newDisabledWidgets |= (1uLL << WIDX_CHAIN_LIFT);
+                else
+                    newDisabledWidgets |= (1uLL << WIDX_SLOPE_DOWN_STEEP) | (1uLL << WIDX_SLOPE_UP_STEEP)
+                        | (1uLL << WIDX_CHAIN_LIFT) | (1uLL << WIDX_LEFT_CURVE_VERY_SMALL)
+                        | (1uLL << WIDX_RIGHT_CURVE_VERY_SMALL);
             }
             if (_currentlySelectedTrack != TrackCurve::none)
             {

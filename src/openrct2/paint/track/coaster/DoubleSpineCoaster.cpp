@@ -93,8 +93,10 @@ namespace OpenRCT2::DoubleSpineRC
                 if (element->asSurface()->getSlope() != kTileSlopeFlat)
                     ground += 8;
             }
-            else if (element != self && !element->isInvisible() && element->getBaseZ() < top)
+            else if (element != self && !element->isInvisible() && element->getClearanceZ() <= top)
             {
+                // only things wholly under the column count: diagonal track shares tiles corner to corner, so the
+                // next piece's block on this tile sits level with the track, not under it
                 blockedAbove = std::max<int32_t>(blockedAbove, element->getClearanceZ());
             }
         } while (!(element++)->isLastForTile());

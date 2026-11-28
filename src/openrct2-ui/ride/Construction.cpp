@@ -220,10 +220,41 @@ namespace OpenRCT2
         TrackElemType::leftFlyerTwistDown,
         TrackElemType::rightFlyerTwistUp,
         TrackElemType::rightFlyerTwistDown,
+        kSeparator,
+
+        // Double spine
+        TrackElemType::up90ToFlatTopHat,
+        TrackElemType::flatToDown90TopHat,
+        TrackElemType::leftZeroGStall,
+        TrackElemType::rightZeroGStall,
+        TrackElemType::leftOutwardBankedHill,
+        TrackElemType::rightOutwardBankedHill,
+        TrackElemType::xlDown90ToFlat,
+        TrackElemType::xlFlatToUp90,
+        TrackElemType::up60ToLeftBankedUp60,
+        TrackElemType::up60ToRightBankedUp60,
+        TrackElemType::leftBankedUp60ToUp60,
+        TrackElemType::rightBankedUp60ToUp60,
+        TrackElemType::leftBankedUp60,
+        TrackElemType::rightBankedUp60,
+        TrackElemType::leftBankedQuarterTurn1TileUp60,
+        TrackElemType::rightBankedQuarterTurn1TileUp60,
+        TrackElemType::leftBankedQuarterTurn3TileUp60,
+        TrackElemType::rightBankedQuarterTurn3TileUp60,
+        TrackElemType::down60ToLeftBankedDown60,
+        TrackElemType::down60ToRightBankedDown60,
+        TrackElemType::leftBankedDown60ToDown60,
+        TrackElemType::rightBankedDown60ToDown60,
+        TrackElemType::leftBankedDown60,
+        TrackElemType::rightBankedDown60,
+        TrackElemType::leftBankedQuarterTurn1TileDown60,
+        TrackElemType::rightBankedQuarterTurn1TileDown60,
+        TrackElemType::leftBankedQuarterTurn3TileDown60,
+        TrackElemType::rightBankedQuarterTurn3TileDown60,
     };
 
     // Update the magic number with the current number of track elements to silence
-    static_assert(EnumValue(TrackElemType::count) == 350, "Reminder to add new track element to special dropdown list");
+    static_assert(EnumValue(TrackElemType::count) == 378, "Reminder to add new track element to special dropdown list");
 
     /**
      *

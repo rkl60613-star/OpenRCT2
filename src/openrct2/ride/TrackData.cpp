@@ -13,6 +13,7 @@
 #include "../localisation/StringIds.h"
 #include "ted/TED.Corkscrew.h"
 #include "ted/TED.DiveLoop.h"
+#include "ted/TED.DoubleSpine.h"
 #include "ted/TED.FlatRide.h"
 #include "ted/TED.HalfHelix.h"
 #include "ted/TED.Heartline.h"
@@ -7279,6 +7280,37 @@ namespace OpenRCT2::TrackMetadata
         kTEDLeftEighthDiveLoopDownToDiag,
         kTEDRightEighthDiveLoopDownToDiag,
         kTEDDiagDown25Brakes,
+
+        // Double spine pieces
+        kTEDUp90ToFlatTopHat,
+        kTEDFlatToDown90TopHat,
+        kTEDLeftZeroGStall,
+        kTEDRightZeroGStall,
+        kTEDLeftOutwardBankedHill,
+        kTEDRightOutwardBankedHill,
+        kTEDXlDown90ToFlat,
+        kTEDXlFlatToUp90,
+        kTEDUp60ToLeftBankedUp60,
+        kTEDUp60ToRightBankedUp60,
+        kTEDLeftBankedUp60ToUp60,
+        kTEDRightBankedUp60ToUp60,
+        kTEDLeftBankedUp60,
+        kTEDRightBankedUp60,
+        kTEDLeftBankedQuarterTurn1TileUp60,
+        kTEDRightBankedQuarterTurn1TileUp60,
+        kTEDLeftBankedQuarterTurn3TileUp60,
+        kTEDRightBankedQuarterTurn3TileUp60,
+        kTEDDown60ToLeftBankedDown60,
+        kTEDDown60ToRightBankedDown60,
+        kTEDLeftBankedDown60ToDown60,
+        kTEDRightBankedDown60ToDown60,
+        kTEDLeftBankedDown60,
+        kTEDRightBankedDown60,
+        kTEDLeftBankedQuarterTurn1TileDown60,
+        kTEDRightBankedQuarterTurn1TileDown60,
+        kTEDLeftBankedQuarterTurn3TileDown60,
+        kTEDRightBankedQuarterTurn3TileDown60,
+
     });
     static_assert(kTrackElementDescriptors.size() == EnumValue(TrackElemType::count));
 

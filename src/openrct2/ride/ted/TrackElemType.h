@@ -381,7 +381,37 @@ namespace OpenRCT2
 
         diagDown25Brakes = 349,
 
-        count = 350,
+        // Double spine pieces
+        up90ToFlatTopHat = 350,
+        flatToDown90TopHat = 351,
+        leftZeroGStall = 352,
+        rightZeroGStall = 353,
+        leftOutwardBankedHill = 354,
+        rightOutwardBankedHill = 355,
+        xlDown90ToFlat = 356,
+        xlFlatToUp90 = 357,
+        up60ToLeftBankedUp60 = 358,
+        up60ToRightBankedUp60 = 359,
+        leftBankedUp60ToUp60 = 360,
+        rightBankedUp60ToUp60 = 361,
+        leftBankedUp60 = 362,
+        rightBankedUp60 = 363,
+        leftBankedQuarterTurn1TileUp60 = 364,
+        rightBankedQuarterTurn1TileUp60 = 365,
+        leftBankedQuarterTurn3TileUp60 = 366,
+        rightBankedQuarterTurn3TileUp60 = 367,
+        down60ToLeftBankedDown60 = 368,
+        down60ToRightBankedDown60 = 369,
+        leftBankedDown60ToDown60 = 370,
+        rightBankedDown60ToDown60 = 371,
+        leftBankedDown60 = 372,
+        rightBankedDown60 = 373,
+        leftBankedQuarterTurn1TileDown60 = 374,
+        rightBankedQuarterTurn1TileDown60 = 375,
+        leftBankedQuarterTurn3TileDown60 = 376,
+        rightBankedQuarterTurn3TileDown60 = 377,
+
+        count = 378,
 
         none = 65535,
     };

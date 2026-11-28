@@ -39330,6 +39330,8 @@ CREATE_VEHICLE_INFO(TrackVehicleInfo_000000, {
     { 0, 0, 0, 0, flat, unbanked },
 })
 
+#include "VehicleSubpositionDataDoubleSpine.h"
+
 static constexpr const VehicleInfoList *TrackVehicleInfoListDefault[] = {
     &TrackVehicleInfo_8BE57A, &TrackVehicleInfo_8BE69C, &TrackVehicleInfo_8BE7BE, &TrackVehicleInfo_8BE8E0,  // Flat
     &TrackVehicleInfo_8BE57A, &TrackVehicleInfo_8BE69C, &TrackVehicleInfo_8BE7BE, &TrackVehicleInfo_8BE8E0,  // EndStation
@@ -39684,6 +39686,35 @@ static constexpr const VehicleInfoList *TrackVehicleInfoListDefault[] = {
     &TrackVehicleInfoLeftEighthDiveLoopDownToOrthogonal0 , &TrackVehicleInfoLeftEighthDiveLoopDownToOrthogonal1 , &TrackVehicleInfoLeftEighthDiveLoopDownToOrthogonal2 , &TrackVehicleInfoLeftEighthDiveLoopDownToOrthogonal3 ,  //TrackElemType::leftEighthDiveLoopDownToOrthogonal
     &TrackVehicleInfoRightEighthDiveLoopDownToOrthogonal0, &TrackVehicleInfoRightEighthDiveLoopDownToOrthogonal1, &TrackVehicleInfoRightEighthDiveLoopDownToOrthogonal2, &TrackVehicleInfoRightEighthDiveLoopDownToOrthogonal3,  //TrackElemType::rightEighthDiveLoopDownToOrthogonal
     &TrackVehicleInfo_916BF6, &TrackVehicleInfo_916D18, &TrackVehicleInfo_916E3A, &TrackVehicleInfo_916F5C,  // DiagDown25Brakes
+    // Double spine pieces
+    &TrackVehicleInfoDSUp90ToFlatTopHat0, &TrackVehicleInfoDSUp90ToFlatTopHat1, &TrackVehicleInfoDSUp90ToFlatTopHat2, &TrackVehicleInfoDSUp90ToFlatTopHat3,
+    &TrackVehicleInfoDSFlatToDown90TopHat0, &TrackVehicleInfoDSFlatToDown90TopHat1, &TrackVehicleInfoDSFlatToDown90TopHat2, &TrackVehicleInfoDSFlatToDown90TopHat3,
+    &TrackVehicleInfoDSLeftZeroGStall0, &TrackVehicleInfoDSLeftZeroGStall1, &TrackVehicleInfoDSLeftZeroGStall2, &TrackVehicleInfoDSLeftZeroGStall3,
+    &TrackVehicleInfoDSRightZeroGStall0, &TrackVehicleInfoDSRightZeroGStall1, &TrackVehicleInfoDSRightZeroGStall2, &TrackVehicleInfoDSRightZeroGStall3,
+    &TrackVehicleInfoDSLeftOutwardBankedHill0, &TrackVehicleInfoDSLeftOutwardBankedHill1, &TrackVehicleInfoDSLeftOutwardBankedHill2, &TrackVehicleInfoDSLeftOutwardBankedHill3,
+    &TrackVehicleInfoDSRightOutwardBankedHill0, &TrackVehicleInfoDSRightOutwardBankedHill1, &TrackVehicleInfoDSRightOutwardBankedHill2, &TrackVehicleInfoDSRightOutwardBankedHill3,
+    &TrackVehicleInfoDSXlDown90ToFlat0, &TrackVehicleInfoDSXlDown90ToFlat1, &TrackVehicleInfoDSXlDown90ToFlat2, &TrackVehicleInfoDSXlDown90ToFlat3,
+    &TrackVehicleInfoDSXlFlatToUp900, &TrackVehicleInfoDSXlFlatToUp901, &TrackVehicleInfoDSXlFlatToUp902, &TrackVehicleInfoDSXlFlatToUp903,
+    &TrackVehicleInfoDSUp60ToLeftBankedUp600, &TrackVehicleInfoDSUp60ToLeftBankedUp601, &TrackVehicleInfoDSUp60ToLeftBankedUp602, &TrackVehicleInfoDSUp60ToLeftBankedUp603,
+    &TrackVehicleInfoDSUp60ToRightBankedUp600, &TrackVehicleInfoDSUp60ToRightBankedUp601, &TrackVehicleInfoDSUp60ToRightBankedUp602, &TrackVehicleInfoDSUp60ToRightBankedUp603,
+    &TrackVehicleInfoDSLeftBankedUp60ToUp600, &TrackVehicleInfoDSLeftBankedUp60ToUp601, &TrackVehicleInfoDSLeftBankedUp60ToUp602, &TrackVehicleInfoDSLeftBankedUp60ToUp603,
+    &TrackVehicleInfoDSRightBankedUp60ToUp600, &TrackVehicleInfoDSRightBankedUp60ToUp601, &TrackVehicleInfoDSRightBankedUp60ToUp602, &TrackVehicleInfoDSRightBankedUp60ToUp603,
+    &TrackVehicleInfoDSLeftBankedUp600, &TrackVehicleInfoDSLeftBankedUp601, &TrackVehicleInfoDSLeftBankedUp602, &TrackVehicleInfoDSLeftBankedUp603,
+    &TrackVehicleInfoDSRightBankedUp600, &TrackVehicleInfoDSRightBankedUp601, &TrackVehicleInfoDSRightBankedUp602, &TrackVehicleInfoDSRightBankedUp603,
+    &TrackVehicleInfoDSLeftBankedQuarterTurn1TileUp600, &TrackVehicleInfoDSLeftBankedQuarterTurn1TileUp601, &TrackVehicleInfoDSLeftBankedQuarterTurn1TileUp602, &TrackVehicleInfoDSLeftBankedQuarterTurn1TileUp603,
+    &TrackVehicleInfoDSRightBankedQuarterTurn1TileUp600, &TrackVehicleInfoDSRightBankedQuarterTurn1TileUp601, &TrackVehicleInfoDSRightBankedQuarterTurn1TileUp602, &TrackVehicleInfoDSRightBankedQuarterTurn1TileUp603,
+    &TrackVehicleInfoDSLeftBankedQuarterTurn3TileUp600, &TrackVehicleInfoDSLeftBankedQuarterTurn3TileUp601, &TrackVehicleInfoDSLeftBankedQuarterTurn3TileUp602, &TrackVehicleInfoDSLeftBankedQuarterTurn3TileUp603,
+    &TrackVehicleInfoDSRightBankedQuarterTurn3TileUp600, &TrackVehicleInfoDSRightBankedQuarterTurn3TileUp601, &TrackVehicleInfoDSRightBankedQuarterTurn3TileUp602, &TrackVehicleInfoDSRightBankedQuarterTurn3TileUp603,
+    &TrackVehicleInfoDSDown60ToLeftBankedDown600, &TrackVehicleInfoDSDown60ToLeftBankedDown601, &TrackVehicleInfoDSDown60ToLeftBankedDown602, &TrackVehicleInfoDSDown60ToLeftBankedDown603,
+    &TrackVehicleInfoDSDown60ToRightBankedDown600, &TrackVehicleInfoDSDown60ToRightBankedDown601, &TrackVehicleInfoDSDown60ToRightBankedDown602, &TrackVehicleInfoDSDown60ToRightBankedDown603,
+    &TrackVehicleInfoDSLeftBankedDown60ToDown600, &TrackVehicleInfoDSLeftBankedDown60ToDown601, &TrackVehicleInfoDSLeftBankedDown60ToDown602, &TrackVehicleInfoDSLeftBankedDown60ToDown603,
+    &TrackVehicleInfoDSRightBankedDown60ToDown600, &TrackVehicleInfoDSRightBankedDown60ToDown601, &TrackVehicleInfoDSRightBankedDown60ToDown602, &TrackVehicleInfoDSRightBankedDown60ToDown603,
+    &TrackVehicleInfoDSLeftBankedDown600, &TrackVehicleInfoDSLeftBankedDown601, &TrackVehicleInfoDSLeftBankedDown602, &TrackVehicleInfoDSLeftBankedDown603,
+    &TrackVehicleInfoDSRightBankedDown600, &TrackVehicleInfoDSRightBankedDown601, &TrackVehicleInfoDSRightBankedDown602, &TrackVehicleInfoDSRightBankedDown603,
+    &TrackVehicleInfoDSLeftBankedQuarterTurn1TileDown600, &TrackVehicleInfoDSLeftBankedQuarterTurn1TileDown601, &TrackVehicleInfoDSLeftBankedQuarterTurn1TileDown602, &TrackVehicleInfoDSLeftBankedQuarterTurn1TileDown603,
+    &TrackVehicleInfoDSRightBankedQuarterTurn1TileDown600, &TrackVehicleInfoDSRightBankedQuarterTurn1TileDown601, &TrackVehicleInfoDSRightBankedQuarterTurn1TileDown602, &TrackVehicleInfoDSRightBankedQuarterTurn1TileDown603,
+    &TrackVehicleInfoDSLeftBankedQuarterTurn3TileDown600, &TrackVehicleInfoDSLeftBankedQuarterTurn3TileDown601, &TrackVehicleInfoDSLeftBankedQuarterTurn3TileDown602, &TrackVehicleInfoDSLeftBankedQuarterTurn3TileDown603,
+    &TrackVehicleInfoDSRightBankedQuarterTurn3TileDown600, &TrackVehicleInfoDSRightBankedQuarterTurn3TileDown601, &TrackVehicleInfoDSRightBankedQuarterTurn3TileDown602, &TrackVehicleInfoDSRightBankedQuarterTurn3TileDown603,
 };
 static_assert(std::size(TrackVehicleInfoListDefault) == VehicleTrackSubpositionSizeDefault);
 

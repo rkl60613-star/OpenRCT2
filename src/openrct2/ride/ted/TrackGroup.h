@@ -116,6 +116,13 @@ namespace OpenRCT2
         diagSlopeSteepUp,
         diagSlopeSteepDown,
 
+        // Double spine
+        topHat,
+        zeroGStall,
+        outwardBankedHill,
+        slopeVerticalLarge,
+        slopeSteepBanked,
+
         count,
     };
 } // namespace OpenRCT2

@@ -7309,10 +7309,14 @@ namespace OpenRCT2::TrackMetadata
         kTEDRightBankedQuarterTurn1TileDown60,
         kTEDLeftBankedQuarterTurn3TileDown60,
         kTEDRightBankedQuarterTurn3TileDown60,
-        kTEDLeftBankedTurnLarge,
-        kTEDRightBankedTurnLarge,
-        kTEDLeftBankedTurnXL,
-        kTEDRightBankedTurnXL,
+        kTEDLeftEighthBankToDiagLarge,
+        kTEDRightEighthBankToDiagLarge,
+        kTEDLeftEighthBankToOrthogonalLarge,
+        kTEDRightEighthBankToOrthogonalLarge,
+        kTEDLeftEighthBankToDiagXL,
+        kTEDRightEighthBankToDiagXL,
+        kTEDLeftEighthBankToOrthogonalXL,
+        kTEDRightEighthBankToOrthogonalXL,
 
     });
     static_assert(kTrackElementDescriptors.size() == EnumValue(TrackElemType::count));

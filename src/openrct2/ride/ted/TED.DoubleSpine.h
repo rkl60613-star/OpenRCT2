@@ -214,11 +214,11 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kXlFlatToUp90Seq1 = {
-        .clearance = { -32, 0, 0, 40, { 0b1111, 0 }, {} },
+        .clearance = { -32, 0, 0, 32, { 0b1111, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kXlFlatToUp90Seq2 = {
-        .clearance = { -64, 0, 0, 48, { 0b1111, 0 }, {} },
+        .clearance = { -64, 0, 0, 40, { 0b1111, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kXlFlatToUp90Seq3 = {
@@ -226,42 +226,47 @@ namespace OpenRCT2::TrackMetadata
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kXlFlatToUp90Seq4 = {
-        .clearance = { -128, 0, 24, 56, { 0b1111, 0 }, {} },
+        .clearance = { -128, 0, 16, 48, { 0b1111, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kXlFlatToUp90Seq5 = {
-        .clearance = { -160, 0, 40, 64, { 0b1111, 0 }, {} },
+        .clearance = { -160, 0, 32, 56, { 0b1111, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kXlFlatToUp90Seq6 = {
-        .clearance = { -192, 0, 64, 72, { 0b1111, 0 }, {} },
+        .clearance = { -192, 0, 48, 72, { 0b1111, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kXlFlatToUp90Seq7 = {
-        .clearance = { -224, 0, 88, 88, { 0b1111, 0 }, {} },
+        .clearance = { -224, 0, 72, 80, { 0b1111, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kXlFlatToUp90Seq8 = {
-        .clearance = { -256, 0, 128, 136, { 0b1111, 0 }, {} },
+        .clearance = { -256, 0, 104, 112, { 0b1111, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     static constexpr SequenceDescriptor kXlFlatToUp90Seq9 = {
-        .clearance = { -288, 0, 176, 152, { 0b1111, 0 }, {} },
+        .clearance = { -320, 0, 216, 112, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kXlFlatToUp90Seq10 = {
+        .clearance = { -288, 0, 144, 184, { 0b1111, 0 }, {} },
         .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
     };
     constexpr auto kTEDXlFlatToUp90 = TrackElementDescriptor{
         .description = STR_DS_XL_FLAT_TO_UP90,
-        .coordinates = { 0, 0, 0, 320, -256, 0 },
+        .coordinates = { 0, 0, 0, 320, -288, 0 },
         .pieceLength = 255,
         .curveChain = { TrackCurve::none, TrackCurve::none },
-        .priceModifier = 655360,
+        .priceModifier = 720896,
         .mirrorElement = TrackElemType::xlFlatToUp90,
         .flags = { TrackElementFlag::up },
         .definition = { TrackGroup::slopeVerticalLarge, TrackPitch::up90, TrackPitch::none, TrackRoll::none, TrackRoll::none,
                         0 },
-        .sequenceData = { 10,
+        .sequenceData = { 11,
                           { kXlFlatToUp90Seq0, kXlFlatToUp90Seq1, kXlFlatToUp90Seq2, kXlFlatToUp90Seq3, kXlFlatToUp90Seq4,
-                            kXlFlatToUp90Seq5, kXlFlatToUp90Seq6, kXlFlatToUp90Seq7, kXlFlatToUp90Seq8, kXlFlatToUp90Seq9 } },
+                            kXlFlatToUp90Seq5, kXlFlatToUp90Seq6, kXlFlatToUp90Seq7, kXlFlatToUp90Seq8, kXlFlatToUp90Seq9,
+                            kXlFlatToUp90Seq10 } },
     };
 
     static constexpr SequenceDescriptor kUp60ToLeftBankedUp60Seq0 = {

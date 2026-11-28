@@ -105,6 +105,23 @@ namespace OpenRCT2::DoubleSpineRC
         return ground;
     }
 
+    // Tall supports stand on every other tile along the track, not every tile: wider and heavier, but fewer.
+    // orient is the axis the legs spread along, across the track, so the track runs along the other one.
+    static bool TallSupportOnTile(const CoordsXY& mapPos, int32_t orient)
+    {
+        const int32_t tx = mapPos.x / kCoordsXYStep;
+        const int32_t ty = mapPos.y / kCoordsXYStep;
+        switch (orient)
+        {
+            case 0:
+                return (ty & 1) == 0;
+            case 1:
+                return (tx & 1) == 0;
+            default:
+                return ((tx + ty) & 1) == 0;
+        }
+    }
+
     // legsOnly: draw just the A-frame and twin legs. Their feet stand out on the neighbouring tiles, further
     // across the screen than the game draws a tile's own sprites, so the neighbouring columns draw them again.
     static void PaintSupports(
@@ -131,6 +148,8 @@ namespace OpenRCT2::DoubleSpineRC
         const int32_t x = entry.supX;
         const int32_t y = entry.supY;
         if (ground < 0 || ground >= top)
+            return;
+        if (top - ground >= kDSAFrameMin && !TallSupportOnTile(session.MapPosition, entry.supOrient & 3))
             return;
 
         // Head: drawn from the tile corner like the track itself
@@ -180,6 +199,24 @@ namespace OpenRCT2::DoubleSpineRC
                     }
                     leg(kDSAFrameTop[orient][side], at, aframeBase, kDSAFrameMax);
                 }
+                // cross bracing between the two legs: X panels down from the A-frame, stopping above the flares
+                const int32_t braceLow = z + kDSFooterTop + kDSFlareH;
+                const auto brace = [&](int16_t sprite, int32_t z0, int32_t height) {
+                    PaintAddImageAsParent(
+                        session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + sprite), { x, y, z0 },
+                        { { x - 1, y - 1, z0 }, { 2, 2, std::max<int32_t>(1, height - 1) } });
+                };
+                int32_t panelTop = aframeBase;
+                while (panelTop - kDSBraceH >= braceLow)
+                {
+                    brace(kDSBrace[orient], panelTop - kDSBraceH, kDSBraceH);
+                    panelTop -= kDSBraceH;
+                }
+                // a tie where the legs meet the A-frame, or halfway up when the legs are too short for a panel
+                if (panelTop < aframeBase)
+                    brace(kDSTie[orient], aframeBase, 2);
+                else if (aframeBase - braceLow >= 16)
+                    brace(kDSTie[orient], (braceLow + aframeBase) / 2, 2);
                 z = top;
             }
             else

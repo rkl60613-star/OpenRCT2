@@ -659,4 +659,250 @@ namespace OpenRCT2::TrackMetadata
                             kRightBankedQuarterTurn3TileDown60Seq2 } },
     };
 
+    static constexpr SequenceDescriptor kLeftBankedTurnLargeSeq0 = {
+        .clearance = { 0, 0, -8, 40, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnLargeSeq1 = {
+        .clearance = { -32, 0, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnLargeSeq2 = {
+        .clearance = { -64, 0, 0, 8, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnLargeSeq3 = {
+        .clearance = { -64, -32, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnLargeSeq4 = {
+        .clearance = { -96, -32, -8, 24, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnLargeSeq5 = {
+        .clearance = { -96, -64, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnLargeSeq6 = {
+        .clearance = { -128, -64, 0, 8, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnLargeSeq7 = {
+        .clearance = { -128, -96, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnLargeSeq8 = {
+        .clearance = { -128, -128, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDLeftBankedTurnLarge = TrackElementDescriptor{
+        .description = STR_DS_LEFT_BANKED_TURN_LARGE,
+        .coordinates = { 0, 3, 0, 0, -128, -128 },
+        .pieceLength = 226,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 589824,
+        .mirrorElement = TrackElemType::rightBankedTurnLarge,
+        .flags = { TrackElementFlag::turnLeft, TrackElementFlag::banked },
+        .definition = { TrackGroup::outwardBankedHill, TrackPitch::none, TrackPitch::none, TrackRoll::left, TrackRoll::left,
+                        0 },
+        .sequenceData = { 9,
+                          { kLeftBankedTurnLargeSeq0, kLeftBankedTurnLargeSeq1, kLeftBankedTurnLargeSeq2,
+                            kLeftBankedTurnLargeSeq3, kLeftBankedTurnLargeSeq4, kLeftBankedTurnLargeSeq5,
+                            kLeftBankedTurnLargeSeq6, kLeftBankedTurnLargeSeq7, kLeftBankedTurnLargeSeq8 } },
+    };
+
+    static constexpr SequenceDescriptor kRightBankedTurnLargeSeq0 = {
+        .clearance = { 0, 0, -8, 40, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnLargeSeq1 = {
+        .clearance = { -32, 0, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnLargeSeq2 = {
+        .clearance = { -64, 0, 0, 8, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnLargeSeq3 = {
+        .clearance = { -64, 32, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnLargeSeq4 = {
+        .clearance = { -96, 32, -8, 24, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnLargeSeq5 = {
+        .clearance = { -96, 64, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnLargeSeq6 = {
+        .clearance = { -128, 64, 0, 8, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnLargeSeq7 = {
+        .clearance = { -128, 96, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnLargeSeq8 = {
+        .clearance = { -128, 128, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDRightBankedTurnLarge = TrackElementDescriptor{
+        .description = STR_DS_RIGHT_BANKED_TURN_LARGE,
+        .coordinates = { 0, 1, 0, 0, -128, 128 },
+        .pieceLength = 226,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 589824,
+        .mirrorElement = TrackElemType::leftBankedTurnLarge,
+        .flags = { TrackElementFlag::turnRight, TrackElementFlag::banked },
+        .definition = { TrackGroup::outwardBankedHill, TrackPitch::none, TrackPitch::none, TrackRoll::right, TrackRoll::right,
+                        0 },
+        .sequenceData = { 9,
+                          { kRightBankedTurnLargeSeq0, kRightBankedTurnLargeSeq1, kRightBankedTurnLargeSeq2,
+                            kRightBankedTurnLargeSeq3, kRightBankedTurnLargeSeq4, kRightBankedTurnLargeSeq5,
+                            kRightBankedTurnLargeSeq6, kRightBankedTurnLargeSeq7, kRightBankedTurnLargeSeq8 } },
+    };
+
+    static constexpr SequenceDescriptor kLeftBankedTurnXLSeq0 = {
+        .clearance = { 0, 0, -8, 40, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnXLSeq1 = {
+        .clearance = { -32, 0, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnXLSeq2 = {
+        .clearance = { -64, 0, 0, 16, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnXLSeq3 = {
+        .clearance = { -64, -32, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnXLSeq4 = {
+        .clearance = { -96, -32, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnXLSeq5 = {
+        .clearance = { -128, -32, 0, 16, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnXLSeq6 = {
+        .clearance = { -128, -64, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnXLSeq7 = {
+        .clearance = { -160, -64, 0, 16, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnXLSeq8 = {
+        .clearance = { -160, -96, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnXLSeq9 = {
+        .clearance = { -160, -128, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnXLSeq10 = {
+        .clearance = { -192, -128, 0, 16, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnXLSeq11 = {
+        .clearance = { -192, -160, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftBankedTurnXLSeq12 = {
+        .clearance = { -192, -192, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDLeftBankedTurnXL = TrackElementDescriptor{
+        .description = STR_DS_LEFT_BANKED_TURN_X_L,
+        .coordinates = { 0, 3, 0, 0, -192, -192 },
+        .pieceLength = 255,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 851968,
+        .mirrorElement = TrackElemType::rightBankedTurnXL,
+        .flags = { TrackElementFlag::turnLeft, TrackElementFlag::banked },
+        .definition = { TrackGroup::outwardBankedHill, TrackPitch::none, TrackPitch::none, TrackRoll::left, TrackRoll::left,
+                        0 },
+        .sequenceData = { 13,
+                          { kLeftBankedTurnXLSeq0, kLeftBankedTurnXLSeq1, kLeftBankedTurnXLSeq2, kLeftBankedTurnXLSeq3,
+                            kLeftBankedTurnXLSeq4, kLeftBankedTurnXLSeq5, kLeftBankedTurnXLSeq6, kLeftBankedTurnXLSeq7,
+                            kLeftBankedTurnXLSeq8, kLeftBankedTurnXLSeq9, kLeftBankedTurnXLSeq10, kLeftBankedTurnXLSeq11,
+                            kLeftBankedTurnXLSeq12 } },
+    };
+
+    static constexpr SequenceDescriptor kRightBankedTurnXLSeq0 = {
+        .clearance = { 0, 0, -8, 40, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnXLSeq1 = {
+        .clearance = { -32, 0, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnXLSeq2 = {
+        .clearance = { -64, 0, 0, 16, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnXLSeq3 = {
+        .clearance = { -64, 32, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnXLSeq4 = {
+        .clearance = { -96, 32, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnXLSeq5 = {
+        .clearance = { -128, 32, 0, 16, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnXLSeq6 = {
+        .clearance = { -128, 64, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnXLSeq7 = {
+        .clearance = { -160, 64, 0, 16, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnXLSeq8 = {
+        .clearance = { -160, 96, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnXLSeq9 = {
+        .clearance = { -160, 128, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnXLSeq10 = {
+        .clearance = { -192, 128, 0, 16, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnXLSeq11 = {
+        .clearance = { -192, 160, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightBankedTurnXLSeq12 = {
+        .clearance = { -192, 192, -8, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDRightBankedTurnXL = TrackElementDescriptor{
+        .description = STR_DS_RIGHT_BANKED_TURN_X_L,
+        .coordinates = { 0, 1, 0, 0, -192, 192 },
+        .pieceLength = 255,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 851968,
+        .mirrorElement = TrackElemType::leftBankedTurnXL,
+        .flags = { TrackElementFlag::turnRight, TrackElementFlag::banked },
+        .definition = { TrackGroup::outwardBankedHill, TrackPitch::none, TrackPitch::none, TrackRoll::right, TrackRoll::right,
+                        0 },
+        .sequenceData = { 13,
+                          { kRightBankedTurnXLSeq0, kRightBankedTurnXLSeq1, kRightBankedTurnXLSeq2, kRightBankedTurnXLSeq3,
+                            kRightBankedTurnXLSeq4, kRightBankedTurnXLSeq5, kRightBankedTurnXLSeq6, kRightBankedTurnXLSeq7,
+                            kRightBankedTurnXLSeq8, kRightBankedTurnXLSeq9, kRightBankedTurnXLSeq10, kRightBankedTurnXLSeq11,
+                            kRightBankedTurnXLSeq12 } },
+    };
+
 } // namespace OpenRCT2::TrackMetadata

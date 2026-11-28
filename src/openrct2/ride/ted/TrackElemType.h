@@ -409,8 +409,12 @@ namespace OpenRCT2
         rightBankedQuarterTurn1TileDown60 = 374,
         leftBankedQuarterTurn3TileDown60 = 375,
         rightBankedQuarterTurn3TileDown60 = 376,
+        leftBankedTurnLarge = 377,
+        rightBankedTurnLarge = 378,
+        leftBankedTurnXL = 379,
+        rightBankedTurnXL = 380,
 
-        count = 377,
+        count = 381,
 
         none = 65535,
     };

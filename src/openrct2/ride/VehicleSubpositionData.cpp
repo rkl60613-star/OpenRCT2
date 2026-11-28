@@ -39714,6 +39714,10 @@ static constexpr const VehicleInfoList *TrackVehicleInfoListDefault[] = {
     &TrackVehicleInfoDSRightBankedQuarterTurn1TileDown600, &TrackVehicleInfoDSRightBankedQuarterTurn1TileDown601, &TrackVehicleInfoDSRightBankedQuarterTurn1TileDown602, &TrackVehicleInfoDSRightBankedQuarterTurn1TileDown603,
     &TrackVehicleInfoDSLeftBankedQuarterTurn3TileDown600, &TrackVehicleInfoDSLeftBankedQuarterTurn3TileDown601, &TrackVehicleInfoDSLeftBankedQuarterTurn3TileDown602, &TrackVehicleInfoDSLeftBankedQuarterTurn3TileDown603,
     &TrackVehicleInfoDSRightBankedQuarterTurn3TileDown600, &TrackVehicleInfoDSRightBankedQuarterTurn3TileDown601, &TrackVehicleInfoDSRightBankedQuarterTurn3TileDown602, &TrackVehicleInfoDSRightBankedQuarterTurn3TileDown603,
+    &TrackVehicleInfoDSLeftBankedTurnLarge0, &TrackVehicleInfoDSLeftBankedTurnLarge1, &TrackVehicleInfoDSLeftBankedTurnLarge2, &TrackVehicleInfoDSLeftBankedTurnLarge3,
+    &TrackVehicleInfoDSRightBankedTurnLarge0, &TrackVehicleInfoDSRightBankedTurnLarge1, &TrackVehicleInfoDSRightBankedTurnLarge2, &TrackVehicleInfoDSRightBankedTurnLarge3,
+    &TrackVehicleInfoDSLeftBankedTurnXL0, &TrackVehicleInfoDSLeftBankedTurnXL1, &TrackVehicleInfoDSLeftBankedTurnXL2, &TrackVehicleInfoDSLeftBankedTurnXL3,
+    &TrackVehicleInfoDSRightBankedTurnXL0, &TrackVehicleInfoDSRightBankedTurnXL1, &TrackVehicleInfoDSRightBankedTurnXL2, &TrackVehicleInfoDSRightBankedTurnXL3,
 };
 static_assert(std::size(TrackVehicleInfoListDefault) == VehicleTrackSubpositionSizeDefault);
 

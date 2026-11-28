@@ -250,10 +250,14 @@ namespace OpenRCT2
         TrackElemType::rightBankedQuarterTurn1TileDown60,
         TrackElemType::leftBankedQuarterTurn3TileDown60,
         TrackElemType::rightBankedQuarterTurn3TileDown60,
+        TrackElemType::leftBankedTurnLarge,
+        TrackElemType::rightBankedTurnLarge,
+        TrackElemType::leftBankedTurnXL,
+        TrackElemType::rightBankedTurnXL,
     };
 
     // Update the magic number with the current number of track elements to silence
-    static_assert(EnumValue(TrackElemType::count) == 377, "Reminder to add new track element to special dropdown list");
+    static_assert(EnumValue(TrackElemType::count) == 381, "Reminder to add new track element to special dropdown list");
 
     /**
      *

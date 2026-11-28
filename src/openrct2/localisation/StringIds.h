@@ -1830,6 +1830,10 @@ enum : StringId
     STR_DS_RIGHT_BANKED_QUARTER_TURN1_TILE_DOWN60 = 7926,
     STR_DS_LEFT_BANKED_QUARTER_TURN3_TILE_DOWN60 = 7927,
     STR_DS_RIGHT_BANKED_QUARTER_TURN3_TILE_DOWN60 = 7928,
+    STR_DS_LEFT_BANKED_TURN_LARGE = 7929,
+    STR_DS_RIGHT_BANKED_TURN_LARGE = 7930,
+    STR_DS_LEFT_BANKED_TURN_X_L = 7931,
+    STR_DS_RIGHT_BANKED_TURN_X_L = 7932,
 
     // Have to include resource strings (from scenarios and objects) for the time being now that language is partially working
     /* MAX_STR_COUNT = 32768 */ // MAX_STR_COUNT - upper limit for number of strings, not the current count strings

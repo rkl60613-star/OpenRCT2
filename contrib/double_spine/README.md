@@ -7,8 +7,11 @@ plus LSM launches, the large banked sloped curves and the vertical drop brake.
 ## Playing it
 
 1. Download the Mac app from this fork's Actions tab (latest CI run, "macOS universal" artifact).
-2. Copy `riley.ride.double_spine_train.parkobj` into your OpenRCT2 `object` folder
-   (Documents/OpenRCT2/object). It puts the Intamin giga trains on the new track.
+2. Copy both `.parkobj` files into your OpenRCT2 `object` folder (Documents/OpenRCT2/object).
+   - `riley.ride.double_spine_train` puts the Intamin giga trains on the new track. These trains
+     have no upside-down art, so inversions are hidden with them.
+   - `riley.ride.double_spine_looping_train` uses the B&M twister trains, which do have it, so the
+     zero-g rolls, heartline rolls, loops, corkscrews and dive loops become available.
 3. In the game the ride shows up as "Intamin Double Spine Coaster".
 
 Parks that contain this ride only open in this build.

@@ -4,6 +4,8 @@ ARGS=sys.argv[1:]
 import gamegen as G
 import numpy as np
 import npgeom as NG
+import invpath
+INV_GROUPS={'verticalLoop','halfLoop','halfLoopMedium','halfLoopLarge','corkscrew','corkscrewLarge','barrelRoll','heartlineRoll','zeroGRoll','zeroGRollLarge','diveLoop'}
 from PIL import Image
 from dsr import pal
 
@@ -24,7 +26,8 @@ def do_element(eid, variant):
     for d in range(4):
         sub=E['sub'][d]
         if len(sub)<2: return None
-        path=G.path_from_sub(sub)
+        grp=G.EN_GROUPNAME[E['group']]
+        path=invpath.path_inverting(sub,name) if grp in INV_GROUPS else G.path_from_sub(sub)
         brake,tyre,feat=feature_spec(name,variant)
         rng=None
         if name=='cableLiftHill' and feat is NG.cable: rng=(0,int(len(path)*0.25))

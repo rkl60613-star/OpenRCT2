@@ -19,6 +19,7 @@ DUMP=json.load(open('../dstool/dump.json'))
 EN=json.load(open('../dstool/enums.json'))
 ENAME={v:k for k,v in EN['elem'].items() if k!='count'}
 GNAME={v:k for k,v in EN['group'].items()}
+EN_GROUPNAME=GNAME
 OUTDIR=os.environ.get('OUTDIR','game')
 os.makedirs(OUTDIR+'/img',exist_ok=True)
 

@@ -32,6 +32,8 @@
 #include "../TrackPaintGeneric.h"
 #include "DoubleSpineCoasterData.h"
 
+#include <limits>
+
 using namespace OpenRCT2;
 using namespace OpenRCT2::TrackMetadata;
 using namespace OpenRCT2::Drawing;
@@ -109,12 +111,15 @@ namespace OpenRCT2::DoubleSpineRC
 
     // The game already puts supports on every other tile (TrackPaintUtilShouldPaintSupports, a checkerboard).
     // Tall supports skip every other one of those again, so they stand every fourth tile along a straight:
-    // wider and heavier, but fewer. orient is the axis the legs spread along, across the track, so the track runs
-    // along the other one; on a diagonal the checkerboard tiles are every second step, so x alone decides.
-    static bool TallSupportOnTile(const CoordsXY& mapPos, int32_t orient)
+    // wider and heavier, but fewer. orient is the axis the legs spread along, across the track, in the rotated
+    // view the track is drawn in, so it is turned back to the map's axes first; on a diagonal the checkerboard tiles
+    // are every second step, so x alone decides.
+    static bool TallSupportOnTile(const CoordsXY& mapPos, int32_t orient, uint8_t rotation)
     {
         const int32_t tx = mapPos.x / kCoordsXYStep;
         const int32_t ty = mapPos.y / kCoordsXYStep;
+        if (orient < 2 && (rotation & 1))
+            orient ^= 1;
         switch (orient)
         {
             case 0:
@@ -126,10 +131,22 @@ namespace OpenRCT2::DoubleSpineRC
         }
     }
 
+    // Steep track climbs or drops a long way in a few tiles, so tall supports there go on every checkerboard tile,
+    // or a short steep run could miss out on supports altogether.
+    static bool IsSteep(TrackElemType type)
+    {
+        const auto& definition = GetTrackElementDescriptor(type).definition;
+        const auto steep = [](TrackPitch pitch) {
+            return pitch == TrackPitch::up60 || pitch == TrackPitch::down60 || pitch == TrackPitch::up90
+                || pitch == TrackPitch::down90;
+        };
+        return steep(definition.pitchStart) || steep(definition.pitchEnd);
+    }
+
     // legsOnly: draw just the A-frame and twin legs. Their feet stand out on the neighbouring tiles, further
     // across the screen than the game draws a tile's own sprites, so the neighbouring columns draw them again.
     static void PaintSupports(
-        PaintSession& session, int32_t height, const DSEntry& entry, const TileElement* self, bool legsOnly = false)
+        PaintSession& session, int32_t height, const DSEntry& entry, const TileElement* self, bool steep, bool legsOnly = false)
     {
         if (entry.supKind == 0 || entry.supHead < 0)
             return;
@@ -153,7 +170,8 @@ namespace OpenRCT2::DoubleSpineRC
         const int32_t y = entry.supY;
         if (ground < 0 || ground >= top)
             return;
-        if (top - ground >= kDSAFrameMin && !TallSupportOnTile(session.MapPosition, entry.supOrient & 3))
+        if (top - ground >= kDSAFrameMin && !steep
+            && !TallSupportOnTile(session.MapPosition, entry.supOrient & 3, session.CurrentRotation))
             return;
 
         // Head: drawn from the tile corner like the track itself
@@ -270,6 +288,149 @@ namespace OpenRCT2::DoubleSpineRC
         centre.slope = kTileSlopeAboveTrackOrScenery;
     }
 
+    // Vertical track has no room for a support under it, so it gets a braced tower instead: two legs either side
+    // of the track, set back behind the spine, with X bracing between them, from the ground to the top of the
+    // vertical. Up verticals have the spine on the far side (the train rides the near face), down verticals the
+    // other way round.
+    enum : int32_t
+    {
+        kTowerNone = 0,
+        kTowerUp = 1,
+        kTowerDown = 2,
+    };
+    static constexpr int32_t kTowerSetback = 12;
+
+    static int32_t TowerKind(const TileElement* element)
+    {
+        if (element->getType() != TileElementType::track || element->isInvisible())
+            return kTowerNone;
+        const auto& track = *element->asTrack();
+        if (track.getRideType() != RIDE_TYPE_DOUBLE_SPINE_COASTER)
+            return kTowerNone;
+        int32_t kind = kTowerNone;
+        switch (track.getTrackType())
+        {
+            case TrackElemType::up90:
+            case TrackElemType::up60ToUp90:
+            case TrackElemType::up90ToUp60:
+            case TrackElemType::xlFlatToUp90:
+            case TrackElemType::leftQuarterTurn1TileUp90:
+            case TrackElemType::rightQuarterTurn1TileUp90:
+                kind = kTowerUp;
+                break;
+            case TrackElemType::down90:
+            case TrackElemType::down60ToDown90:
+            case TrackElemType::down90ToDown60:
+            case TrackElemType::xlDown90ToFlat:
+            case TrackElemType::leftQuarterTurn1TileDown90:
+            case TrackElemType::rightQuarterTurn1TileDown90:
+                kind = kTowerDown;
+                break;
+            default:
+                return kTowerNone;
+        }
+        // only the blocks of those pieces that have no support of their own: the vertical part
+        const DSEntry* entry = FindEntry(track.getTrackType(), kVariantPlain, 0, track.getSequenceIndex());
+        if (entry == nullptr || (entry->supKind != 0 && entry->supHead >= 0))
+            return kTowerNone;
+        return kind;
+    }
+
+    static void PaintTower(
+        PaintSession& session, const TileElement* self, int32_t kind, uint8_t direction, bool legsOnly = false)
+    {
+        if (!legsOnly && !(session.Flags & PaintSessionFlags::PassedSurface))
+            return;
+
+        ImageId imageTemplate = session.SupportColours;
+        if (session.ViewFlags.has(ViewportFlag::hideSupports))
+        {
+            if (session.ViewFlags.has(ViewportFlag::invisibleSupports))
+                return;
+            imageTemplate = ImageId(0).WithTransparency(FilterPaletteID::paletteDarken1);
+        }
+
+        // a vertical is usually several blocks stacked on one tile: the lowest one stands the tower on the ground,
+        // each one carries it up to the next, and the top one finishes it
+        const int32_t base = self->getBaseZ();
+        bool below = false;
+        int32_t nextAbove = std::numeric_limits<int32_t>::max();
+        const TileElement* element = MapGetFirstElementAt(session.MapPosition);
+        if (element == nullptr)
+            return;
+        do
+        {
+            if (element == self || TowerKind(element) == kTowerNone)
+                continue;
+            if (element->getBaseZ() < base)
+                below = true;
+            else if (element->getBaseZ() > base)
+                nextAbove = std::min<int32_t>(nextAbove, element->getBaseZ());
+        } while (!(element++)->isLastForTile());
+
+        int32_t zLow = base;
+        if (!below)
+        {
+            const int32_t ground = SupportGround(session.MapPosition, self, base);
+            if (ground < 0 || ground + kDSFooterTop >= base)
+                return;
+            zLow = ground;
+        }
+        const bool topmost = nextAbove == std::numeric_limits<int32_t>::max();
+        const int32_t zHigh = topmost ? self->getClearanceZ() : nextAbove;
+        if (zHigh <= zLow)
+            return;
+
+        static constexpr int32_t kForward[4][2] = { { -1, 0 }, { 0, 1 }, { 1, 0 }, { 0, -1 } };
+        const int32_t setback = kind == kTowerUp ? kTowerSetback : -kTowerSetback;
+        const int32_t x = 16 + kForward[direction & 3][0] * setback;
+        const int32_t y = 16 + kForward[direction & 3][1] * setback;
+        // the legs spread across the track
+        const int32_t orient = (direction & 1) ? 0 : 1;
+        const int32_t spread = kDSTwinSpread[orient];
+
+        const auto part = [&](int16_t sprite, CoordsXY at, int32_t z0, int32_t height) {
+            PaintAddImageAsParent(
+                session, imageTemplate.WithIndex(SPR_TRACKS_DOUBLE_SPINE_BEGIN + sprite), { x, y, z0 },
+                { { at.x - 1, at.y - 1, z0 }, { 2, 2, std::max<int32_t>(1, height - 1) } });
+        };
+        for (int32_t side = 0; side < 2; side++)
+        {
+            const int32_t s = side == 0 ? -spread : spread;
+            const CoordsXY at = orient == 0 ? CoordsXY{ x + s, y } : CoordsXY{ x, y + s };
+            int32_t z = zLow;
+            if (!below)
+            {
+                part(kDSTwinFooter[orient][side], at, z, kDSFooterTop);
+                z += kDSFooterTop;
+                if (zHigh - z >= kDSFlareH)
+                {
+                    part(kDSTwinFlare[orient][side], at, z, kDSFlareH);
+                    z += kDSFlareH;
+                }
+            }
+            while (z < zHigh)
+            {
+                const int32_t length = std::min<int32_t>(16, zHigh - z);
+                part(kDSTwin[orient][side][length - 1], at, z, length);
+                z += length;
+            }
+        }
+
+        // X panels on a fixed grid of heights, so the blocks of a tall vertical line up with each other; each block
+        // draws the panels that start within it
+        const CoordsXY centre{ x, y };
+        const int32_t braceLow = below ? zLow : zLow + kDSFooterTop + kDSFlareH;
+        for (int32_t z = ((braceLow + kDSBraceH - 1) / kDSBraceH) * kDSBraceH; z < zHigh; z += kDSBraceH)
+        {
+            if (topmost && z + kDSBraceH > zHigh)
+                break;
+            part(kDSBrace[orient], centre, z, kDSBraceH);
+        }
+        if (topmost)
+            part(kDSTie[orient], centre, zHigh - 4, 2);
+    }
+
     static void PaintPiece(
         PaintSession& session, const Ride& ride, uint8_t trackSequence, uint8_t direction, int32_t height,
         const TrackElement& trackElement, SupportType supportType)
@@ -323,7 +484,12 @@ namespace OpenRCT2::DoubleSpineRC
         }
 
         if (entry != nullptr)
-            PaintSupports(session, height, *entry, reinterpret_cast<const TileElement*>(&trackElement));
+        {
+            const auto* self = reinterpret_cast<const TileElement*>(&trackElement);
+            PaintSupports(session, height, *entry, self, IsSteep(type));
+            if (const auto tower = TowerKind(self); tower != kTowerNone)
+                PaintTower(session, self, tower, direction);
+        }
 
         for (const auto& tunnel : sequence.tunnels)
         {
@@ -442,7 +608,9 @@ void PaintDoubleSpineSupportOverflow(PaintSession& session, const CoordsXY& mapC
                     { { entry->bbX, entry->bbY, height + entry->bbZ },
                       { entry->bbLenX, entry->bbLenY, std::min<int32_t>(entry->bbLenZ, 4) } });
             }
-            PaintSupports(session, element->getBaseZ(), *entry, element, true);
+            PaintSupports(session, element->getBaseZ(), *entry, element, IsSteep(trackElement.getTrackType()), true);
+            if (const auto tower = TowerKind(element); tower != kTowerNone)
+                PaintTower(session, element, tower, direction, true);
         }
     } while (!(element++)->isLastForTile());
 

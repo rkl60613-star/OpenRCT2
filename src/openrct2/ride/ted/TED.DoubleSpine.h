@@ -3674,4 +3674,78 @@ namespace OpenRCT2::TrackMetadata
                             kRightEighthBankToOrthogonalDown60Seq2, kRightEighthBankToOrthogonalDown60Seq3 } },
     };
 
+    static constexpr SequenceDescriptor kLeftOverbankedTurnSeq0 = {
+        .clearance = { 0, 0, 0, 48, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftOverbankedTurnSeq1 = {
+        .clearance = { -32, 0, 8, 48, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftOverbankedTurnSeq2 = {
+        .clearance = { -32, -32, 16, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftOverbankedTurnSeq3 = {
+        .clearance = { -64, -32, 8, 48, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kLeftOverbankedTurnSeq4 = {
+        .clearance = { -64, -64, 0, 48, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDLeftOverbankedTurn = TrackElementDescriptor{
+        .description = STR_DS_LEFT_OVERBANKED_TURN,
+        .coordinates = { 0, 3, 0, 0, -64, -64 },
+        .pieceLength = 163,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 327680,
+        .mirrorElement = TrackElemType::rightOverbankedTurn,
+        .flags = { TrackElementFlag::turnLeft, TrackElementFlag::banked },
+        .definition = { TrackGroup::overbankedTurn, TrackPitch::none, TrackPitch::none, TrackRoll::none, TrackRoll::none, 0 },
+        .verticalFactor = EvaluatorConst<70>,
+        .lateralFactor = EvaluatorConst<132>,
+        .sequenceData = { 5,
+                          { kLeftOverbankedTurnSeq0, kLeftOverbankedTurnSeq1, kLeftOverbankedTurnSeq2, kLeftOverbankedTurnSeq3,
+                            kLeftOverbankedTurnSeq4 } },
+    };
+
+    static constexpr SequenceDescriptor kRightOverbankedTurnSeq0 = {
+        .clearance = { 0, 0, 0, 48, { 0b1111, 0 }, {} },
+        .flags = { SequenceFlag::hasHeightMarker },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightOverbankedTurnSeq1 = {
+        .clearance = { -32, 0, 8, 48, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightOverbankedTurnSeq2 = {
+        .clearance = { -32, 32, 16, 40, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightOverbankedTurnSeq3 = {
+        .clearance = { -64, 32, 8, 48, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    static constexpr SequenceDescriptor kRightOverbankedTurnSeq4 = {
+        .clearance = { -64, 64, 0, 48, { 0b1111, 0 }, {} },
+        .blockedSegments = { { kSegmentsAll, kSegmentsAll, kSegmentsAll } },
+    };
+    constexpr auto kTEDRightOverbankedTurn = TrackElementDescriptor{
+        .description = STR_DS_RIGHT_OVERBANKED_TURN,
+        .coordinates = { 0, 1, 0, 0, -64, 64 },
+        .pieceLength = 163,
+        .curveChain = { TrackCurve::none, TrackCurve::none },
+        .priceModifier = 327680,
+        .mirrorElement = TrackElemType::leftOverbankedTurn,
+        .flags = { TrackElementFlag::turnRight, TrackElementFlag::banked },
+        .definition = { TrackGroup::overbankedTurn, TrackPitch::none, TrackPitch::none, TrackRoll::none, TrackRoll::none, 0 },
+        .verticalFactor = EvaluatorConst<70>,
+        .lateralFactor = EvaluatorConst<-132>,
+        .sequenceData = { 5,
+                          { kRightOverbankedTurnSeq0, kRightOverbankedTurnSeq1, kRightOverbankedTurnSeq2,
+                            kRightOverbankedTurnSeq3, kRightOverbankedTurnSeq4 } },
+    };
+
 } // namespace OpenRCT2::TrackMetadata

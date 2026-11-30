@@ -12,6 +12,7 @@
 #include "drawing/ImageIndexType.h"
 #include "drawing/ScrollingText.h"
 #include "paint/track/coaster/DoubleSpineCoasterSpriteCount.h"
+#include "paint/track/coaster/MultiDimensionCoasterSpriteCount.h"
 #include "rct1/Limits.h"
 
 #include <cstddef>
@@ -2249,7 +2250,8 @@ enum : ImageIndex
     SPR_TRACKS_HYBRID_GENTLE_DIAG_BRAKE,
     SPR_TRACKS_SINGLE_RAIL_GENTLE_DIAG_BRAKE = SPR_TRACKS_HYBRID_GENTLE_DIAG_BRAKE + 4,
     SPR_TRACKS_DOUBLE_SPINE_BEGIN = SPR_TRACKS_SINGLE_RAIL_GENTLE_DIAG_BRAKE + 4,
-    SPR_TRACKS_END = SPR_TRACKS_DOUBLE_SPINE_BEGIN + OpenRCT2::DoubleSpineRC::kDSSpriteCount,
+    SPR_TRACKS_MULTI_DIMENSION_BEGIN = SPR_TRACKS_DOUBLE_SPINE_BEGIN + OpenRCT2::DoubleSpineRC::kDSSpriteCount,
+    SPR_TRACKS_END = SPR_TRACKS_MULTI_DIMENSION_BEGIN + OpenRCT2::MultiDimensionRC::kMDSpriteCount,
 
     SPR_CSG_BEGIN = SPR_TRACKS_END,
     SPR_CSG_END = SPR_CSG_BEGIN + OpenRCT2::RCT1::Limits::kNumLLCsgEntries,

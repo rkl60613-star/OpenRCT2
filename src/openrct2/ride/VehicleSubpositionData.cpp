@@ -39792,6 +39792,8 @@ static constexpr const VehicleInfoList *TrackVehicleInfoListDefault[] = {
     &TrackVehicleInfoDSRightEighthBankToDiagDown600, &TrackVehicleInfoDSRightEighthBankToDiagDown601, &TrackVehicleInfoDSRightEighthBankToDiagDown602, &TrackVehicleInfoDSRightEighthBankToDiagDown603,
     &TrackVehicleInfoDSLeftEighthBankToOrthogonalDown600, &TrackVehicleInfoDSLeftEighthBankToOrthogonalDown601, &TrackVehicleInfoDSLeftEighthBankToOrthogonalDown602, &TrackVehicleInfoDSLeftEighthBankToOrthogonalDown603,
     &TrackVehicleInfoDSRightEighthBankToOrthogonalDown600, &TrackVehicleInfoDSRightEighthBankToOrthogonalDown601, &TrackVehicleInfoDSRightEighthBankToOrthogonalDown602, &TrackVehicleInfoDSRightEighthBankToOrthogonalDown603,
+    &TrackVehicleInfoDSLeftOverbankedTurn0, &TrackVehicleInfoDSLeftOverbankedTurn1, &TrackVehicleInfoDSLeftOverbankedTurn2, &TrackVehicleInfoDSLeftOverbankedTurn3,
+    &TrackVehicleInfoDSRightOverbankedTurn0, &TrackVehicleInfoDSRightOverbankedTurn1, &TrackVehicleInfoDSRightOverbankedTurn2, &TrackVehicleInfoDSRightOverbankedTurn3,
 };
 static_assert(std::size(TrackVehicleInfoListDefault) == VehicleTrackSubpositionSizeDefault);
 

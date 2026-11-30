@@ -312,6 +312,8 @@ void PaintSessionGenerateRotate(PaintSession& session)
         // double spine A-frame legs reach further across the screen than a tile's own columns
         PaintDoubleSpineSupportOverflow(session, loc1);
         PaintDoubleSpineSupportOverflow(session, loc3);
+        PaintMultiDimensionSupportOverflow(session, loc1);
+        PaintMultiDimensionSupportOverflow(session, loc3);
 
         mapTile += nextVerticalTile;
     }

@@ -1912,6 +1912,8 @@ enum : StringId
     STR_DS_RIGHT_EIGHTH_BANK_TO_DIAG_DOWN60 = 8004,
     STR_DS_LEFT_EIGHTH_BANK_TO_ORTHOGONAL_DOWN60 = 8005,
     STR_DS_RIGHT_EIGHTH_BANK_TO_ORTHOGONAL_DOWN60 = 8006,
+    STR_DS_LEFT_OVERBANKED_TURN = 8007,
+    STR_DS_RIGHT_OVERBANKED_TURN = 8008,
 
     // Have to include resource strings (from scenarios and objects) for the time being now that language is partially working
     /* MAX_STR_COUNT = 32768 */ // MAX_STR_COUNT - upper limit for number of strings, not the current count strings

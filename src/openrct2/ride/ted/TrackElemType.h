@@ -487,8 +487,10 @@ namespace OpenRCT2
         rightEighthBankToDiagDown60 = 452,
         leftEighthBankToOrthogonalDown60 = 453,
         rightEighthBankToOrthogonalDown60 = 454,
+        leftOverbankedTurn = 455,
+        rightOverbankedTurn = 456,
 
-        count = 455,
+        count = 457,
 
         none = 65535,
     };

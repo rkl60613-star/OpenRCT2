@@ -122,6 +122,7 @@ namespace OpenRCT2
         outwardBankedHill,
         slopeVerticalLarge,
         slopeSteepBanked,
+        overbankedTurn,
 
         count,
     };

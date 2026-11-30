@@ -232,10 +232,12 @@ namespace OpenRCT2
         TrackElemType::xlFlatToUp90,
         TrackElemType::xlDown60ToFlat,
         TrackElemType::xlFlatToUp60,
+        TrackElemType::leftOverbankedTurn,
+        TrackElemType::rightOverbankedTurn,
     };
 
     // Update the magic number with the current number of track elements to silence
-    static_assert(EnumValue(TrackElemType::count) == 455, "Reminder to add new track element to special dropdown list");
+    static_assert(EnumValue(TrackElemType::count) == 457, "Reminder to add new track element to special dropdown list");
 
     /**
      *

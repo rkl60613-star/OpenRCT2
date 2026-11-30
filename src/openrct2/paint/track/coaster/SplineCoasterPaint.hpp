@@ -11,7 +11,8 @@
 // multi-dimension coaster): track sprites, the custom supports, braced towers under verticals,
 // tunnels and segments. Included inside each ride's own namespace, after it defines:
 //   the data table (DSEntry, kDSIndex, kDSEntries and the support kit), kSpriteBegin,
-//   kVariantPlain, kFallBackToPlain[3], IsThisRide(ride_type_t) and VariantOf(const TrackElement&).
+//   kVariantPlain, kFallBackToPlain[3], IsThisRide(ride_type_t), VariantOf(const TrackElement&), and
+//   kPortalFrames / kPortalNeck (tall supports as portal frames rather than A-frames).
 // No include guard: each ride includes it once, in its own namespace.
 
 static constexpr TunnelGroup kTunnelGroup = TunnelGroup::square;
@@ -149,8 +150,13 @@ static void PaintSupports(
 
     int32_t z = ground;
     const int32_t span = top - ground;
-    // bit 4 of supOrient: the piece's own track is in the way of the A-frame legs, so stay a single column
-    if (span >= kDSAFrameMin && !(entry.supOrient & 0x10))
+    // bit 4 of supOrient: the piece's own track is in the way of the A-frame legs, so stay a single column.
+    // Steep track gets a support on every checkerboard tile, so up to A-frame heights those stay single
+    // columns too, or the flanks of a hill fill up with A-frames side by side.
+    bool wide = span >= kDSAFrameMin && !(entry.supOrient & 0x10);
+    if (wide && steep && span <= kDSAFrameMax + kDSFooterTop)
+        wide = false;
+    if (wide)
     {
         // Wide A-frames: each leg is its own sprite, sorted on the spot where its foot stands, so the feet
         // and their footers can sit out on the neighbouring tiles.
@@ -165,10 +171,12 @@ static void PaintSupports(
                 session, imageTemplate.WithIndex(kSpriteBegin + sprite), { x, y, z0 },
                 { { at.x - 1, at.y - 1, z0 }, { 2, 2, std::max<int32_t>(1, height - 1) } });
         };
-        if (span > kDSAFrameMax + kDSFooterTop)
+        if (kPortalFrames || span > kDSAFrameMax + kDSFooterTop)
         {
-            // very tall: twin legs on their own footers up to the tallest A-frame, which carries the head
-            const int32_t aframeBase = top - kDSAFrameMax;
+            // very tall: twin legs on their own footers up to the tallest A-frame, which carries the head.
+            // Portal frames (the multi-dimension's S&S style) instead run the legs straight up to a heavy
+            // cross beam just under the track, with a short column from the beam to the head.
+            const int32_t aframeBase = kPortalFrames ? top - kPortalNeck : top - kDSAFrameMax;
             for (int32_t side = 0; side < 2; side++)
             {
                 const auto at = foot(kDSTwinSpread[orient], side);
@@ -186,7 +194,8 @@ static void PaintSupports(
                     leg(kDSTwin[orient][side][length - 1], at, zz, length);
                     zz += length;
                 }
-                leg(kDSAFrameTop[orient][side], at, aframeBase, kDSAFrameMax);
+                if (!kPortalFrames)
+                    leg(kDSAFrameTop[orient][side], at, aframeBase, kDSAFrameMax);
             }
             // cross bracing between the two legs: X panels down from the A-frame, stopping above the flares
             const int32_t braceLow = z + kDSFooterTop + kDSFlareH;
@@ -202,11 +211,20 @@ static void PaintSupports(
                 panelTop -= kDSBraceH;
             }
             // a tie where the legs meet the A-frame, or halfway up when the legs are too short for a panel
-            if (panelTop < aframeBase)
-                brace(kDSTie[orient], aframeBase, 2);
-            else if (aframeBase - braceLow >= 16)
-                brace(kDSTie[orient], (braceLow + aframeBase) / 2, 2);
-            z = top;
+            if (kPortalFrames)
+            {
+                // the cross beam the track's column stands on
+                brace(kDSTie[orient], aframeBase - 2, 4);
+                z = aframeBase;
+            }
+            else
+            {
+                if (panelTop < aframeBase)
+                    brace(kDSTie[orient], aframeBase, 2);
+                else if (aframeBase - braceLow >= 16)
+                    brace(kDSTie[orient], (braceLow + aframeBase) / 2, 2);
+                z = top;
+            }
         }
         else
         {

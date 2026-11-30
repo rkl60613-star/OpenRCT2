@@ -52,6 +52,9 @@ namespace OpenRCT2::MultiDimensionRC
     // the hanging variant has its own drawings for every piece it can build; never the upright ones
     static constexpr bool kFallBackToPlain[3] = { true, true, false };
     static constexpr ImageIndex kSpriteBegin = SPR_TRACKS_MULTI_DIMENSION_BEGIN;
+    // S&S style: tall supports are goalpost frames, two legs and a heavy cross beam under the track
+    static constexpr bool kPortalFrames = true;
+    static constexpr int32_t kPortalNeck = 14;
 
     static bool IsThisRide(ride_type_t rideType)
     {

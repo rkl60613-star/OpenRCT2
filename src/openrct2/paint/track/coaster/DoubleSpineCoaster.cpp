@@ -48,6 +48,8 @@ namespace OpenRCT2::DoubleSpineRC
     };
     static constexpr bool kFallBackToPlain[3] = { true, true, true };
     static constexpr ImageIndex kSpriteBegin = SPR_TRACKS_DOUBLE_SPINE_BEGIN;
+    static constexpr bool kPortalFrames = false;
+    static constexpr int32_t kPortalNeck = 0;
 
     static bool IsThisRide(ride_type_t rideType)
     {

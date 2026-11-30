@@ -166,10 +166,10 @@ static void PaintSupports(
             const int32_t s = side == 0 ? -spread : spread;
             return CoordsXY{ x + (kAxis[orient][0] * s) / 1000, y + (kAxis[orient][1] * s) / 1000 };
         };
-        const auto leg = [&](int16_t sprite, CoordsXY at, int32_t z0, int32_t height) {
+        const auto leg = [&](int16_t sprite, CoordsXY at, int32_t z0, int32_t len) {
             PaintAddImageAsParent(
                 session, imageTemplate.WithIndex(kSpriteBegin + sprite), { x, y, z0 },
-                { { at.x - 1, at.y - 1, z0 }, { 2, 2, std::max<int32_t>(1, height - 1) } });
+                { { at.x - 1, at.y - 1, z0 }, { 2, 2, std::max<int32_t>(1, len - 1) } });
         };
         if (kPortalFrames || span > kDSAFrameMax + kDSFooterTop)
         {
@@ -199,10 +199,10 @@ static void PaintSupports(
             }
             // cross bracing between the two legs: X panels down from the A-frame, stopping above the flares
             const int32_t braceLow = z + kDSFooterTop + kDSFlareH;
-            const auto brace = [&](int16_t sprite, int32_t z0, int32_t height) {
+            const auto brace = [&](int16_t sprite, int32_t z0, int32_t len) {
                 PaintAddImageAsParent(
                     session, imageTemplate.WithIndex(kSpriteBegin + sprite), { x, y, z0 },
-                    { { x - 1, y - 1, z0 }, { 2, 2, std::max<int32_t>(1, height - 1) } });
+                    { { x - 1, y - 1, z0 }, { 2, 2, std::max<int32_t>(1, len - 1) } });
             };
             int32_t panelTop = aframeBase;
             while (panelTop - kDSBraceH >= braceLow)

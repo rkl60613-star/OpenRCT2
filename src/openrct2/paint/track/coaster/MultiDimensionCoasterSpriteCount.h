@@ -14,5 +14,5 @@
 
 namespace OpenRCT2::MultiDimensionRC
 {
-    constexpr int32_t kMDSpriteCount = 6933;
+    constexpr int32_t kMDSpriteCount = 6885;
 } // namespace OpenRCT2::MultiDimensionRC

@@ -12,7 +12,7 @@
 // flyer half loops, zero-g rolls and the tall drops. Both variants come from one data table generated from the
 // game's own vehicle paths (see MultiDimensionCoasterData.h), the hanging one with the track turned over above
 // the train. The supports follow the S&S 4D supports on Eejanaika. The painting itself is shared with the
-// double spine (SplineCoasterPaint.hpp).
+// double spine (SplineCoasterPaint.inc).
 
 #include "../../../SpriteIds.h"
 #include "../../../interface/Viewport.h"
@@ -70,7 +70,7 @@ namespace OpenRCT2::MultiDimensionRC
         return kVariantPlain;
     }
 
-#include "SplineCoasterPaint.hpp"
+#include "SplineCoasterPaint.inc"
 } // namespace OpenRCT2::MultiDimensionRC
 
 void PaintMultiDimensionSupportOverflow(PaintSession& session, const CoordsXY& mapCoords)

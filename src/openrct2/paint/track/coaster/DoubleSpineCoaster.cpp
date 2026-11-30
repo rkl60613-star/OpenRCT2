@@ -65,7 +65,7 @@ namespace OpenRCT2::DoubleSpineRC
         return kVariantPlain;
     }
 
-#include "SplineCoasterPaint.hpp"
+#include "SplineCoasterPaint.inc"
 } // namespace OpenRCT2::DoubleSpineRC
 
 void PaintDoubleSpineSupportOverflow(PaintSession& session, const CoordsXY& mapCoords)

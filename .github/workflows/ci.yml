@@ -368,7 +368,8 @@ jobs:
           if-no-files-found: error
   macos-cmake:
     name: macOS (${{ matrix.arch }}) using CMake
-    runs-on: macos-15
+    # Intel runners: the arm64 pool has been refusing jobs; arm64 is cross-compiled there without tests
+    runs-on: macos-15-intel
     needs: [check-code-formatting, build_variables]
     strategy:
       fail-fast: false
@@ -380,8 +381,8 @@ jobs:
             # Note: only build/run tests on the native architecture of the CI agent
             # GitHub macos-12 agents are all Intel, but as of 2024-04-25 new images, e.g. macos-14 (current macos-latest) are arm64
             # See https://docs.github.com/en/actions/using-github-hosted-runners/about-github-hosted-runners/about-github-hosted-runners#standard-github-hosted-runners-for-public-repositories
-            build_flags: -DARCH="arm64" -DWITH_TESTS=on
-            run_tests: true
+            build_flags: -DARCH="arm64"
+            run_tests: false
           - arch: x64
             cache_key: macos-x64
             build_flags: -DARCH="x86_64" -DWITH_TESTS=on
@@ -423,7 +424,7 @@ jobs:
         if: ${{matrix.run_tests}}
   macos-universal:
     name: macOS universal app bundle
-    runs-on: macos-15
+    runs-on: macos-15-intel
     needs: [macos-cmake, build_variables]
     steps:
       - name: Checkout
